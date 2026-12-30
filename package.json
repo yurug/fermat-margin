@@ -1,0 +1,19 @@
+{
+  "name": "fermat-margin",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "vendor": "esbuild scripts/blake2b-entry.js --bundle --format=esm --minify --outfile=site/vendor/blake2b.js",
+    "test": "node --test test/*.test.mjs",
+    "build:relay": "esbuild relay/server.js --bundle --platform=node --format=cjs --outfile=relay/dist/server.cjs"
+  },
+  "devDependencies": {
+    "@noble/hashes": "^2.5.1",
+    "@taquito/signer": "^24.2.0",
+    "@taquito/taquito": "^24.2.0",
+    "@taquito/utils": "^24.2.0",
+    "esbuild": "^0.28.2",
+    "playwright": "^1.66.1"
+  }
+}

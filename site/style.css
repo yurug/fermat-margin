@@ -1,0 +1,38 @@
+:root { color-scheme: light dark; --paper: light-dark(#fff, #14181f); --ink: light-dark(#1b2a49, #dfe5f0); --soft: light-dark(#5a6680, #9aa5ba); --line: light-dark(#cbd3e1, #38425a); --margin: light-dark(#c8372d, #e8695f); --ok: light-dark(#17693c, #6fd09a); }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 1.0625rem/1.55 system-ui, sans-serif; }
+main { max-width: 40rem; margin: 0 0 0 clamp(.75rem, 18vw - 3.5rem, 16rem); padding: 3.5rem 1.25rem 3rem clamp(1.25rem, 4vw, 2.5rem); border-left: 2px solid var(--margin); min-height: 100vh; }
+h1 { font: italic 2.5rem/1.1 Georgia, serif; margin: 0 0 .5rem; }
+h2 { font-size: 1.25rem; margin: 0 0 .25rem; }
+p { margin: 0 0 1rem; }
+section { margin-top: 3rem; }
+section > p, footer { color: var(--soft); }
+.drop { position: relative; display: block; margin-bottom: .75rem; padding: 1rem; border: 1px dashed var(--soft); border-radius: 4px; overflow-wrap: anywhere; }
+.drop:hover, .drop.over { border-color: var(--ink); }
+.drop.set { border-style: solid; }
+.drop:focus-within { outline: 2px solid var(--ink); outline-offset: 2px; }
+.drop:has(:disabled) { opacity: .5; }
+.drop input { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer; }
+button { font: inherit; font-weight: 600; padding: .6rem 1.4rem; border: 0; border-radius: 4px; background: var(--ink); color: var(--paper); cursor: pointer; }
+button:disabled { background: var(--line); color: var(--soft); cursor: default; }
+button:focus-visible, a:focus-visible { outline: 2px solid var(--margin); outline-offset: 2px; }
+.out { margin-top: 1rem; overflow-wrap: anywhere; }
+.out p { margin-bottom: .5rem; }
+.out.ok p:first-child { color: var(--ok); font-weight: 600; }
+.out.bad { color: var(--margin); }
+a { color: inherit; }
+footer { margin-top: 4rem; padding-top: 1rem; border-top: 1px solid var(--line); font-size: .9375rem; }
+.lead { font-size: 1.25rem; color: var(--ink); }
+blockquote { margin: 1.5rem 0 0; color: var(--soft); }
+blockquote p:first-child { font: italic 1.0625rem/1.5 Georgia, serif; color: var(--ink); margin-bottom: .5rem; }
+h3 { font-size: 1.0625rem; margin: 0 0 .25rem; }
+.steps { padding-left: 1.5rem; margin: 1rem 0 0; }
+.steps li { margin-bottom: 1.25rem; }
+.steps li::marker { font-weight: 600; color: var(--margin); }
+.demo { display: block; font-size: .9375rem; color: var(--soft); margin-bottom: .75rem; }
+.demo input, .demo output { display: block; width: 100%; margin-top: .25rem; padding: .5rem .6rem; border: 1px solid var(--line); border-radius: 4px; background: none; color: var(--ink); font: inherit; }
+.demo output { font: .875rem/1.5 ui-monospace, monospace; overflow-wrap: anywhere; min-height: 2.5rem; border-style: dashed; }
+details { border-top: 1px solid var(--line); padding: .75rem 0; }
+summary { cursor: pointer; font-weight: 600; }
+summary:focus-visible, .demo input:focus-visible { outline: 2px solid var(--margin); outline-offset: 2px; }
+details p { margin: .5rem 0 0; }

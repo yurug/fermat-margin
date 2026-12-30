@@ -1,0 +1,40 @@
+# Fermat Margin: knowledge base
+
+Notarize a research file on Tezos X without revealing it. Sized as a light socrask project:
+this page is the whole specification. Risks are in [risks.md](risks.md).
+
+## Architecture
+
+- `site/`: static page (GitHub Pages). Hashes, talks to the relay, reads the chain.
+- `relay/`: small Node server in a container. Signs and pays. Holds the only key.
+- `contract/notary.mich`: Michelson contract on Etherlink mainnet, Michelson interface.
+
+## Formats
+
+- `commitment = SHA-256(salt || SHA-256(file))`, `salt` = 32 random bytes.
+- Contract storage: `big_map bytes timestamp`, commitment to block time.
+- Receipt (JSON): `version, file, sha256, salt, commitment, date, network, contract, operation`.
+- Relay: `POST /` with `{"commitment": "<64 hex>"}` returns `{"operation": "o..." | null}`.
+
+## Properties
+
+| ID | Property | Check |
+|---|---|---|
+| P1 | An entry is never changed or removed. A second call with the same commitment fails | `test/contract.test.mjs` |
+| P2 | The contract accepts only 32-byte commitments, from anyone. It has no admin | `test/contract.test.mjs` |
+| P3 | The file, its name and its plain hash never leave the browser. Only the commitment does | `test/core.test.mjs`, end-to-end test |
+| P4 | Verification uses the date on chain and the contract in `site/config.js`, never those in the receipt | `test/core.test.mjs` |
+| P5 | A changed file or receipt never verifies | `test/core.test.mjs` |
+| P6 | Verification needs neither the relay nor an indexer, only a Michelson RPC | end-to-end test |
+| P7 | The relay sends one operation at a time and stops at its daily limit | `test/relay.test.mjs` |
+
+## Limits (stated to the user)
+
+- It proves that a file existed at a date. It does not prove authorship or absence of AI.
+- A lost receipt is a lost proof: nobody can recover the salt.
+- The date comes from the Etherlink sequencer clock.
+- Every entry is signed by the relay: the chain does not say who notarized.
+
+## Out of scope for v1
+
+Merkle batching, co-signature, AI-use declaration, Git/PLMlab/Jupyter integration.

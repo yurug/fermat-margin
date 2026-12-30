@@ -1,0 +1,12 @@
+# Maps a 32-byte commitment to the time of the block that first recorded it.
+parameter (bytes %notarize);
+storage (big_map bytes timestamp);
+code { UNPAIR ;
+       # Exactly 32 bytes
+       DUP ; SIZE ; PUSH nat 32 ; COMPARE ; EQ ;
+       IF {} { PUSH string "BAD_LENGTH" ; FAILWITH } ;
+       # Never overwrite
+       DUP 2 ; DUP 2 ; MEM ;
+       IF { PUSH string "ALREADY_NOTARIZED" ; FAILWITH } {} ;
+       NOW ; SOME ; SWAP ; UPDATE ;
+       NIL operation ; PAIR }

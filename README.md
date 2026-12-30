@@ -1,0 +1,56 @@
+# Fermat Margin
+
+Prouver qu’un travail de recherche existait à une date donnée, sans le dévoiler.
+
+**Site : https://yurug.github.io/fermat-margin/**
+
+Le navigateur calcule une empreinte salée du fichier. Un relais l’inscrit, à ses frais, dans un
+contrat Michelson sur Tezos X (Etherlink mainnet). Le chercheur garde le fichier et un reçu.
+Il n’a besoin ni de compte, ni de wallet.
+
+La preuve établit que le fichier existait au plus tard à cette date. Elle n’établit ni sa
+paternité, ni l’absence de recours à l’IA.
+
+## Vérifier sans ce site
+
+Il faut le fichier, son reçu, et un nœud Etherlink qui expose l’interface Michelson.
+
+1. Calculer l’empreinte inscrite. Elle doit être égale au champ `commitment` du reçu :
+
+   ```sh
+   salt=$(jq -r .salt recu.json)
+   { printf %s "$salt" | xxd -r -p; sha256sum < fichier | cut -c1-64 | xxd -r -p; } | sha256sum
+   ```
+
+2. La chercher dans le contrat. Il doit être celui de [`site/config.js`](site/config.js), et non
+   seulement celui qu’indique le reçu :
+
+   ```sh
+   octez-client --endpoint https://michelson.etherlink.mainnet.octez.io hash data "0x<commitment>" of type bytes
+   curl https://michelson.etherlink.mainnet.octez.io/chains/main/blocks/head/context/big_maps/<bigMap>/<script-expression-id-hash>
+   ```
+
+   La réponse est la date d’inscription.
+
+## Organisation
+
+| Dossier | Rôle |
+|---|---|
+| `contract/` | Le contrat : un point d’entrée, `notarize`. Ni administrateur, ni modification, ni effacement |
+| `site/` | La page statique, sans étape de build |
+| `relay/` | Le serveur qui signe et paie. Il ne reçoit que l’empreinte |
+| `kb/` | Spécification, propriétés et risques |
+
+## Développer
+
+```sh
+npm ci
+npm test                                   # OCTEZ_CLIENT=<chemin> active les tests du contrat
+npm run build:relay                        # relay/dist/server.cjs
+```
+
+`test/e2e.mjs` parcourt la page dans Chrome contre une sandbox Etherlink locale.
+
+## Licence
+
+[MIT](LICENSE)

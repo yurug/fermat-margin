@@ -1,0 +1,73 @@
+// Full journey in Chrome: real page, real relay, real contract on a local Etherlink sandbox.
+// Usage: SANDBOX=http://localhost:18545/tezlink KEY_FILE=... CONTRACT=KT1... BIG_MAP=0 node test/e2e.mjs
+import assert from 'node:assert/strict';
+import { spawn } from 'node:child_process';
+import { readFileSync, mkdtempSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { chromium } from 'playwright';
+import config from '../site/config.js';
+
+const { SANDBOX, CONTRACT, BIG_MAP, SHOTS } = process.env;
+const dir = mkdtempSync(`${tmpdir()}/fm-e2e-`);
+const relay = spawn('node', ['relay/dist/server.cjs'], { stdio: 'inherit', env: { ...process.env, PORT: '18080', RPC: SANDBOX, ORIGIN: 'https://site.test', STATE_FILE: `${dir}/state.json` } });
+const browser = await chromium.launch({ channel: 'chrome' });
+try {
+  const page = await (await browser.newContext({ acceptDownloads: true, viewport: { width: 1100, height: 900 } })).newPage();
+  const errors = [], sent = [];
+  let rpcDown = false;
+  page.on('pageerror', (e) => errors.push(e.message));
+  page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
+  const forward = (base, prefix) => async (route) => {
+    if (rpcDown) return route.abort();
+    const r = route.request();
+    if (r.method() === 'POST') sent.push(r.postData());
+    const res = await fetch(base + r.url().slice(prefix.length), { method: r.method(), body: r.postData() ?? undefined, headers: { 'Content-Type': 'application/json' } });
+    await route.fulfill({ status: res.status, body: await res.text(), headers: { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': '*' } });
+  };
+  await page.route(`${config.rpc}/**`, forward(SANDBOX, config.rpc));
+  await page.route(`${config.relay}**`, forward('http://localhost:18080/', config.relay));
+  await page.route('https://site.test/**', (route) => {
+    const path = new URL(route.request().url()).pathname.replace(/\/$/, '/index.html');
+    let body = readFileSync(`site${path}`, 'utf8');
+    if (path === '/config.js') body = body.replace(/contract: '.*'/, `contract: '${CONTRACT}'`).replace(/bigMap: '.*'/, `bigMap: '${BIG_MAP}'`);
+    route.fulfill({ body, contentType: { html: 'text/html', js: 'text/javascript', css: 'text/css' }[path.split('.').pop()] });
+  });
+
+  await page.goto('https://site.test/');
+  await page.waitForFunction(() => document.getElementById('d-hash').textContent.length === 64);
+  if (SHOTS) await page.screenshot({ path: `${SHOTS}/home.png`, fullPage: true });
+
+  const secret = 'SECRET lemma ' + Date.now();
+  writeFileSync(`${dir}/preuve secrète.tex`, secret);
+  writeFileSync(`${dir}/changed.tex`, secret + '.');
+  await page.setInputFiles('#n-file', `${dir}/preuve secrète.tex`);
+  const [download] = await Promise.all([page.waitForEvent('download', { timeout: 30000 }), page.click('#n-go')]);
+  assert.equal(download.suggestedFilename(), 'preuve secrète.tex.recu.json');
+  await download.saveAs(`${dir}/recu.json`);
+  const receipt = JSON.parse(readFileSync(`${dir}/recu.json`, 'utf8'));
+
+  // P3: only the commitment left the page
+  assert.deepEqual(sent, [JSON.stringify({ commitment: receipt.commitment })]);
+
+  relay.kill(); // P6: verification does not need the relay
+  const check = async (file, rec, expected) => {
+    await page.setInputFiles('#v-file', file);
+    await page.setInputFiles('#v-receipt', rec);
+    await page.click('#v-go');
+    await page.locator('#v-out', { hasText: expected }).waitFor({ timeout: 8000 });
+  };
+  await check(`${dir}/preuve secrète.tex`, `${dir}/recu.json`, 'Preuve valide');
+  if (SHOTS) await page.screenshot({ path: `${SHOTS}/done.png`, fullPage: true });
+  assert.deepEqual(errors, []);
+  await check(`${dir}/changed.tex`, `${dir}/recu.json`, 'ne correspondent pas');
+  await check(`${dir}/changed.tex`, `${dir}/changed.tex`, 'illisible');
+  rpcDown = true;
+  await check(`${dir}/preuve secrète.tex`, `${dir}/recu.json`, 'réseau ne répond pas');
+  await page.setViewportSize({ width: 375, height: 800 });
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= 375), 'horizontal scroll on mobile');
+  if (SHOTS) await page.screenshot({ path: `${SHOTS}/mobile.png` });
+  console.log('e2e ok');
+} finally {
+  relay.kill();
+  await browser.close();
+}
