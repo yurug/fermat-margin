@@ -17,7 +17,7 @@ function link(text, href, download) {
   const a = document.createElement('a');
   a.textContent = text;
   a.href = href;
-  if (download) a.download = download;
+  if (download) { a.download = download; a.className = 'go'; }
   return a;
 }
 
@@ -42,8 +42,16 @@ if (!config.contract) {
   for (const id of ['n-out', 'v-out']) show($(id), '', 'Le service n’est pas encore ouvert. Revenez bientôt.');
 }
 
+function fingerprint(hex) {
+  const span = document.createElement('span');
+  span.className = 'hash';
+  span.textContent = hex;
+  return span;
+}
+
 async function busy(button, out, message, action) {
   button.disabled = true;
+  inMargin(null);
   show(out, '', message);
   try {
     await action();
@@ -56,12 +64,48 @@ async function busy(button, out, message, action) {
 
 const failure = (userMessage) => Object.assign(new Error(userMessage), { userMessage });
 
-// Live demonstration of a fingerprint
-const demo = async () => { $('d-hash').textContent = toHex(await hashFile(new Blob([$('d-text').value]))); };
+// Live demonstration: count how much of the fingerprint one edit changes.
+let first;
+async function demo() {
+  const hash = toHex(await hashFile(new Blob([$('d-text').value])));
+  $('d-hash').textContent = hash;
+  first ??= hash;
+  const changed = [...hash].filter((c, i) => c !== first[i]).length;
+  $('d-diff').textContent = changed
+    ? `${changed} caractères sur 64 ont changé.`
+    : 'Voici l’empreinte de cette phrase.';
+}
 $('d-text').addEventListener('input', demo);
 demo();
 
-const nFile = picker('n-file', () => { $('n-go').disabled = !nFile.files[0]; $('n-out').replaceChildren(); });
+// Tabs
+const tabs = [$('tab-notarize'), $('tab-verify')];
+function select(tab) {
+  for (const t of tabs) {
+    t.setAttribute('aria-selected', String(t === tab));
+    t.tabIndex = t === tab ? 0 : -1;
+    $(t.getAttribute('aria-controls')).hidden = t !== tab;
+  }
+  inMargin(null);
+}
+for (const t of tabs) {
+  t.addEventListener('click', () => select(t));
+  t.addEventListener('keydown', (e) => {
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+    const other = tabs.find((x) => x !== t);
+    select(other);
+    other.focus();
+  });
+}
+
+// The proven date is written in the margin.
+function inMargin(date) {
+  $('margin-date').hidden = !date;
+  $('margin-quote').hidden = Boolean(date);
+  if (date) $('margin-date').textContent = date.toLocaleString('fr-FR', { dateStyle: 'long', timeStyle: 'short' });
+}
+
+const nFile = picker('n-file', () => { $('n-go').disabled = !nFile.files[0]; $('n-out').replaceChildren(); inMargin(null); });
 
 $('n-go').addEventListener('click', () => busy($('n-go'), $('n-out'), 'Inscription en cours, quelques secondes…', async () => {
   const file = nFile.files[0];
@@ -87,14 +131,14 @@ $('n-go').addEventListener('click', () => busy($('n-go'), $('n-out'), 'Inscripti
   };
   const url = URL.createObjectURL(new Blob([JSON.stringify(receipt, null, 2)], { type: 'application/json' }));
   const download = link('Télécharger le reçu', url, `${file.name}.recu.json`);
+  inMargin(date);
   show($('n-out'), 'ok', `Notarisé le ${when(date)}.`,
-    `Seule cette empreinte a été publiée : ${receipt.commitment}`,
-    'À faire maintenant : rangez le reçu à côté de ce fichier exact. Sans l’un ou l’autre, la preuve est perdue.',
-    download);
+    'Rangez maintenant le reçu avec ce fichier exact. Sans l’un ou l’autre, la preuve est perdue.',
+    download, 'Seule cette empreinte a été publiée :', fingerprint(receipt.commitment));
   download.click();
 }));
 
-const ready = () => { $('v-go').disabled = !(vFile.files[0] && vReceipt.files[0]); $('v-out').replaceChildren(); };
+const ready = () => { $('v-go').disabled = !(vFile.files[0] && vReceipt.files[0]); $('v-out').replaceChildren(); inMargin(null); };
 const vFile = picker('v-file', ready);
 const vReceipt = picker('v-receipt', ready);
 
@@ -109,6 +153,7 @@ $('v-go').addEventListener('click', () => busy($('v-go'), $('v-out'), 'Vérifica
   const receipt = await vReceipt.files[0].text().then(JSON.parse).catch(() => null);
   const r = await verify(config, vFile.files[0], receipt);
   if (r.status !== 'ok') return show($('v-out'), 'bad', PROBLEMS[r.status]);
+  inMargin(r.date);
   show($('v-out'), 'ok', `Preuve valide : ce fichier existait le ${when(r.date)}.`,
     'La date a été lue à l’instant dans le registre public, pas dans le reçu.',
     link('Voir le registre sur la blockchain', `${config.explorer}/${config.contract}`));

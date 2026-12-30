@@ -1,38 +1,109 @@
-:root { color-scheme: light dark; --paper: light-dark(#fff, #14181f); --ink: light-dark(#1b2a49, #dfe5f0); --soft: light-dark(#5a6680, #9aa5ba); --line: light-dark(#cbd3e1, #38425a); --margin: light-dark(#c8372d, #e8695f); --ok: light-dark(#17693c, #6fd09a); }
-* { box-sizing: border-box; }
-body { margin: 0; background: var(--paper); color: var(--ink); font: 1.0625rem/1.55 system-ui, sans-serif; }
-main { max-width: 40rem; margin: 0 0 0 clamp(.75rem, 18vw - 3.5rem, 16rem); padding: 3.5rem 1.25rem 3rem clamp(1.25rem, 4vw, 2.5rem); border-left: 2px solid var(--margin); min-height: 100vh; }
-h1 { font: italic 2.5rem/1.1 Georgia, serif; margin: 0 0 .5rem; }
-h2 { font-size: 1.25rem; margin: 0 0 .25rem; }
-p { margin: 0 0 1rem; }
-section { margin-top: 3rem; }
-section > p, footer { color: var(--soft); }
-.drop { position: relative; display: block; margin-bottom: .75rem; padding: 1rem; border: 1px dashed var(--soft); border-radius: 4px; overflow-wrap: anywhere; }
-.drop:hover, .drop.over { border-color: var(--ink); }
-.drop.set { border-style: solid; }
-.drop:focus-within { outline: 2px solid var(--ink); outline-offset: 2px; }
-.drop:has(:disabled) { opacity: .5; }
+/* A French exercise book: Séyès ruling, violet ink, red margin. */
+@font-face { font-family: Stix; src: url(fonts/stix-Regular.woff2); font-display: swap; }
+@font-face { font-family: Stix; src: url(fonts/stix-Italic.woff2); font-style: italic; font-display: swap; }
+@font-face { font-family: Stix; src: url(fonts/stix-SemiBold.woff2); font-weight: 600; font-display: swap; }
+
+:root {
+  color-scheme: light dark;
+  --page: light-dark(#ffffff, #171733);
+  --ink: light-dark(#25235c, #e4e4f7);
+  --soft: light-dark(#5b5a80, #aeaed2);
+  --rule: light-dark(#e6e5f6, #24244a);
+  --line: light-dark(#c3c1e6, #383868);
+  --red: light-dark(#c2264b, #ff8aa0);
+  --ok: light-dark(#14653f, #7fd8a8);
+  --cell: 2rem;
+  --margin: clamp(12rem, 24vw, 19rem);
+}
+
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+body {
+  color: var(--ink); font: 1.1875rem/1.6 Stix, 'STIX Two Text', Cambria, serif;
+  min-height: 100vh;
+  background: linear-gradient(var(--red), var(--red)) var(--margin) 0 / 2px 100% no-repeat var(--page);
+}
+h1, h2, h3, strong, summary, button { font-weight: 600; }
+h1 { font-size: clamp(1.9rem, 1.2rem + 2.4vw, 2.75rem); line-height: 1.15; letter-spacing: -.01em; text-wrap: balance; }
+h2 { font-size: 1.375rem; line-height: 1.3; }
+h3 { font-size: 1.1875rem; line-height: 1.4; }
+a { color: inherit; text-underline-offset: .15em; }
+:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+
+/* Every row: the margin, then the page. */
+.row { display: grid; grid-template-columns: var(--margin) minmax(0, 42rem); padding-block: 2.5rem; }
+.row > :first-child:not(:only-child) { padding: 0 1.5rem; text-align: right; }
+.row > :last-child { padding: 0 1.5rem 0 2rem; }
+.end { grid-column: 2; }
+header.row { padding-block: 3rem 2rem; }
+.name { font-size: 1.375rem; font-style: italic; line-height: 2.2; }
+.lead { margin-top: .75rem; color: var(--soft); }
+
+/* The tool sits on Séyès ruling. */
+.tool {
+  padding-block: var(--cell);
+  background:
+    linear-gradient(var(--red), var(--red)) var(--margin) 0 / 2px 100% no-repeat,
+    linear-gradient(var(--line) 1px, transparent 1px) 0 0 / 100% var(--cell),
+    linear-gradient(var(--rule) 1px, transparent 1px) 0 0 / 100% calc(var(--cell) / 4),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px) var(--margin) 0 / var(--cell) 100%;
+}
+.note { font-size: 1.0625rem; line-height: 1.5; color: var(--soft); }
+.note { text-wrap: pretty; }
+.note > * { background: var(--page); padding: .75rem; border-radius: 4px; }
+.note q { quotes: '«\202F' '\202F»'; font-style: italic; color: var(--ink); }
+.note div p + p { margin-top: .5rem; font-size: 1rem; }
+.stamp { color: var(--red); font-size: 1.5rem; font-style: italic; line-height: 1.25; animation: write .7s ease-out; }
+@keyframes write { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+@media (prefers-reduced-motion: reduce) { .stamp { animation: none; } }
+
+.tabs { display: flex; gap: .25rem; }
+.tabs button { font: inherit; font-weight: 600; padding: .5rem 1.25rem; color: var(--soft); background: var(--page); border: 1px solid var(--soft); border-bottom: 0; border-radius: 6px 6px 0 0; cursor: pointer; }
+.tabs [aria-selected=true] { color: var(--page); background: var(--ink); border-color: var(--ink); }
+[role=tabpanel] { background: var(--page); border: 2px solid var(--ink); border-radius: 0 6px 6px 6px; padding: 1.5rem; }
+.drop { position: relative; display: grid; place-items: center; min-height: 6rem; margin: 1rem 0; padding: 1rem; text-align: center; overflow-wrap: anywhere; border: 2px dashed var(--soft); border-radius: 6px; }
+.drop:hover, .drop.over { border-color: var(--red); }
+.drop.set { border-style: solid; border-color: var(--ink); font-weight: 600; }
+.drop:focus-within { outline: 3px solid var(--red); outline-offset: 2px; }
+.drop:has(:disabled) { opacity: .55; }
 .drop input { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer; }
-button { font: inherit; font-weight: 600; padding: .6rem 1.4rem; border: 0; border-radius: 4px; background: var(--ink); color: var(--paper); cursor: pointer; }
-button:disabled { background: var(--line); color: var(--soft); cursor: default; }
-button:focus-visible, a:focus-visible { outline: 2px solid var(--margin); outline-offset: 2px; }
-.out { margin-top: 1rem; overflow-wrap: anywhere; }
-.out p { margin-bottom: .5rem; }
+.go { display: inline-block; font: inherit; font-weight: 600; padding: .6rem 1.5rem; color: var(--page); background: var(--ink); border: 2px solid var(--ink); border-radius: 6px; text-decoration: none; cursor: pointer; }
+.go:hover:enabled, a.go:hover { box-shadow: 0 0 0 3px var(--line); }
+.go:disabled { color: var(--soft); background: none; border-color: var(--line); cursor: default; }
+.out:not(:empty) { margin-top: 1.25rem; }
+.out p + p { margin-top: .75rem; }
 .out.ok p:first-child { color: var(--ok); font-weight: 600; }
-.out.bad { color: var(--margin); }
-a { color: inherit; }
-footer { margin-top: 4rem; padding-top: 1rem; border-top: 1px solid var(--line); font-size: .9375rem; }
-.lead { font-size: 1.25rem; color: var(--ink); }
-blockquote { margin: 1.5rem 0 0; color: var(--soft); }
-blockquote p:first-child { font: italic 1.0625rem/1.5 Georgia, serif; color: var(--ink); margin-bottom: .5rem; }
-h3 { font-size: 1.0625rem; margin: 0 0 .25rem; }
-.steps { padding-left: 1.5rem; margin: 1rem 0 0; }
-.steps li { margin-bottom: 1.25rem; }
-.steps li::marker { font-weight: 600; color: var(--margin); }
-.demo { display: block; font-size: .9375rem; color: var(--soft); margin-bottom: .75rem; }
-.demo input, .demo output { display: block; width: 100%; margin-top: .25rem; padding: .5rem .6rem; border: 1px solid var(--line); border-radius: 4px; background: none; color: var(--ink); font: inherit; }
-.demo output { font: .875rem/1.5 ui-monospace, monospace; overflow-wrap: anywhere; min-height: 2.5rem; border-style: dashed; }
-details { border-top: 1px solid var(--line); padding: .75rem 0; }
-summary { cursor: pointer; font-weight: 600; }
-summary:focus-visible, .demo input:focus-visible { outline: 2px solid var(--margin); outline-offset: 2px; }
-details p { margin: .5rem 0 0; }
+.out.bad { color: var(--red); font-weight: 600; }
+.hash { display: block; max-width: 32ch; font: 1rem/1.5 ui-monospace, 'DejaVu Sans Mono', monospace; word-break: break-all; }
+
+.pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1rem 1.5rem; }
+.pair:has(.drop) { margin: 1rem 0; }
+.pair .drop { margin: 0; }
+.steps { list-style-position: outside; }
+.steps > li { margin-left: 1.25rem; padding-left: .5rem; }
+.steps > li + li { margin-top: 2rem; }
+.steps > li::marker { color: var(--red); font-weight: 600; }
+.steps p { margin-top: .35rem; }
+.demo { margin-top: 1rem; padding-left: 1.25rem; border-left: 3px solid var(--line); }
+.demo input { display: block; width: 100%; margin: .4rem 0 .75rem; padding: .5rem .75rem; font: inherit; color: inherit; background: none; border: 1px solid var(--soft); border-radius: 6px; }
+.demo p { color: var(--soft); }
+.pair ul { padding-left: 1.1rem; }
+.tip { margin-top: 1.5rem; }
+details { border-bottom: 1px solid var(--line); padding: .75rem 0; }
+details:first-child { padding-top: 0; }
+summary { cursor: pointer; }
+details p { margin-top: .5rem; }
+footer { font-size: 1rem; color: var(--soft); }
+
+/* Narrow screens: the margin becomes a red edge and its notes join the text. */
+@media (max-width: 48rem) {
+  :root { --margin: .5rem; }
+  body { font-size: 1.125rem; }
+  .row { display: block; padding: 1.5rem 1rem 1.5rem 1.5rem; }
+  header.row { padding-top: 1.25rem; }
+  .row > :first-child:not(:only-child) { padding: 0; text-align: left; margin-bottom: .75rem; }
+  .row > :last-child { padding: 0; }
+  .name { line-height: 1.6; }
+  #margin-quote { display: none; }
+  [role=tabpanel] { padding: 1rem; }
+}
