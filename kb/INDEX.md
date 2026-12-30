@@ -27,6 +27,7 @@ this page is the whole specification. Risks are in [risks.md](risks.md).
 | P5 | A changed file or receipt never verifies | `test/core.test.mjs` |
 | P6 | Verification needs neither the relay nor an indexer, only a Michelson RPC | end-to-end test |
 | P7 | The relay sends one operation at a time and stops at its daily limit | `test/relay.test.mjs` |
+| P8 | A flood of refused requests does not delay other users. At most 20 requests wait | `test/relay.test.mjs` |
 
 ## Limits (stated to the user)
 
@@ -34,6 +35,9 @@ this page is the whole specification. Risks are in [risks.md](risks.md).
 - A lost receipt is a lost proof: nobody can recover the salt.
 - The date comes from the Etherlink sequencer clock.
 - Every entry is signed by the relay: the chain does not say who notarized.
+- One person can notarize many versions, even contradictory ones, and show only one.
+- Many IP addresses together can use up the daily limit: the service then stops until the next day.
+- Whoever controls the page, its GitHub account or the RPC can show a false result. The manual check in the README avoids the page.
 
 ## Out of scope for v1
 

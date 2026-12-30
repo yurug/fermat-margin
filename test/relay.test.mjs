@@ -40,6 +40,18 @@ test('the per-IP limit does not block other addresses', async () => {
   assert.equal((await s.notarize(C(2), 'a')).status, 429);
   assert.equal((await s.notarize(C(3), 'b')).status, 200);
 });
+test('P8: refused requests never enter the queue, and the queue is bounded', async () => {
+  const s = setup({ perIp: 1 });
+  let calls = 0;
+  const chain = globalThis.fetch;
+  globalThis.fetch = (...a) => { calls++; return chain(...a); };
+  const flood = await Promise.all(Array.from({ length: 200 }, (_, i) => s.notarize(C(i + 1), 'attacker')));
+  assert.equal(flood.filter((r) => r.status === 429).length, 199);
+  assert.ok(calls <= 3);
+  const many = await Promise.all(Array.from({ length: 50 }, (_, i) => s.notarize(C(i + 500), 'ip' + i)));
+  assert.equal(many.filter((r) => r.status === 503).length, 30);
+  assert.equal((await s.notarize(C(999), 'later')).status, 200);
+});
 test('a failure is reported and does not block the queue', async () => {
   const s = setup({ fail: true });
   assert.equal((await s.notarize(C(1), 'a')).status, 502);
