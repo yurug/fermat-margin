@@ -33,7 +33,7 @@ this page is the whole specification. Risks are in [risks.md](risks.md).
 
 ## Limits (stated to the user)
 
-- It proves that a file existed at a date. It does not prove authorship or absence of AI.
+- It proves that a file existed at a date. It does not prove authorship or absence of AI. The page suggests signing the file with GPG first: this ties the file to a key, not the work to its author.
 - A lost receipt is a lost proof: nobody can recover the salt.
 - The date comes from the Etherlink sequencer clock.
 - Every entry is signed by the relay: the chain does not say who notarized.

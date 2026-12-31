@@ -2,14 +2,15 @@
 
 Prouver qu’un travail de recherche existait à une date donnée, sans le dévoiler.
 
-**Site : https://yurug.github.io/fermat-margin/**
+**Site : https://fermat-margin.eu/**
 
 Le navigateur calcule une empreinte salée du fichier. Un relais l’inscrit, grâce à des dons, dans un
 contrat Michelson sur Tezos X (Etherlink mainnet). Le chercheur garde le fichier et un reçu.
 Il n’a besoin ni de compte, ni de wallet.
 
 La preuve établit que le fichier existait au plus tard à cette date. Elle n’établit ni sa
-paternité, ni l’absence de recours à l’IA.
+paternité, ni l’absence de recours à l’IA. Pour lier le fichier à une clé, le signer avant
+de le notariser : `gpg --sign these.pdf`, puis notariser `these.pdf.gpg`.
 
 ## Vérifier sans ce site
 
@@ -35,7 +36,7 @@ Il faut le fichier, son reçu, et un nœud Etherlink qui expose l’interface Mi
 ## Financement
 
 Chaque inscription coûte environ 0,001 tez, payés par `tz1bEciq2GRNjUXqwuF3XkzhHF3rRV4RVxZH`.
-[Faire un don](https://yurug.github.io/fermat-margin/financer.html). Les dons arrivent sur Tezos (layer 1) ;
+[Faire un don](https://fermat-margin.eu/financer.html). Les dons arrivent sur Tezos (layer 1) ;
 le relais les transfère chaque heure à la même adresse sur Etherlink (`relay/topup.js`).
 
 ## Organisation

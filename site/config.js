@@ -5,7 +5,7 @@ export default {
   explorer: 'https://etherlink.tzkt.io',
   contract: 'KT1Q1VUWPzfjY5H6qw43VyUXGttdBtabfHHW',
   bigMap: '86',
-  relay: 'https://fermat-margin.137-74-40-211.sslip.io/',
+  relay: 'https://relais.fermat-margin.eu/',
   payer: 'tz1bEciq2GRNjUXqwuF3XkzhHF3rRV4RVxZH', // pays every entry
   entryCost: 950, // mutez per entry, fee and storage: 941 measured on 2026-12-31
   quotes: 'https://api.tzkt.io/v1/quotes/last', // current price of tez

@@ -88,6 +88,9 @@ header.row { padding-block: 3rem 2rem; }
 .demo input { display: block; width: 100%; margin: .4rem 0 .75rem; padding: .5rem .75rem; font: inherit; color: inherit; background: none; border: 1px solid var(--soft); border-radius: 6px; }
 .demo p { color: var(--soft); }
 .pair ul { padding-left: 1.1rem; }
+details pre { margin-top: .5rem; padding: .5rem .75rem; font: 1rem/1.5 ui-monospace, 'DejaVu Sans Mono', monospace; background: var(--rule); border-radius: 6px; overflow-x: auto; }
+code { font: .9em ui-monospace, 'DejaVu Sans Mono', monospace; }
+code.hash { font-size: 1rem; }
 .tip { margin-top: 1.5rem; }
 details { border-bottom: 1px solid var(--line); padding: .75rem 0; }
 details:first-child { padding-top: 0; }

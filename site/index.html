@@ -4,8 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Datez vos travaux de recherche sans les dévoiler.">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src https://michelson.etherlink.mainnet.octez.io https://fermat-margin.137-74-40-211.sslip.io https://api.tzkt.io; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src https://michelson.etherlink.mainnet.octez.io https://relais.fermat-margin.eu https://api.tzkt.io; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Fermat Margin : dater un travail de recherche sans le dévoiler</title>
+<link rel="canonical" href="https://fermat-margin.eu/">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M5 0v16' stroke='%23c8372d' stroke-width='2'/><path d='M8 5h6M8 9h6' stroke='%231b2a49' stroke-width='1.5'/></svg>">
 <link rel="stylesheet" href="style.css">
 <script type="module" src="app.js"></script>
@@ -88,7 +89,7 @@
         <div>
           <h3>Elle ne prouve pas</h3>
           <ul>
-            <li>que vous en êtes l’auteur,</li>
+            <li>que vous en êtes l’auteur (mais vous pouvez <a href="#signer">signer le fichier</a>),</li>
             <li>que son contenu est juste,</li>
             <li>qu’il a été écrit sans IA,</li>
             <li>que vous n’avez pas notarisé d’autres versions, même contradictoires.</li>
@@ -106,6 +107,18 @@
         <summary>Et si je modifie le fichier, ou si je perds le reçu ?</summary>
         <p>La preuve ne fonctionne plus, et personne ne peut la reconstituer. Gardez une copie intacte du fichier avec son reçu, par exemple dans votre dépôt Git ou vos sauvegardes. Attention : ouvrir puis réenregistrer un document suffit souvent à le modifier.</p>
         <p>Notarisez chaque nouvelle version à son tour. L’ancienne preuve reste valable avec l’ancien fichier.</p>
+      </details>
+      <details>
+        <summary>Comment montrer que j’en suis l’auteur ?</summary>
+        <div id="signer">
+          <p>Signez le fichier avant de le notariser, par exemple avec <a href="https://gnupg.org">GPG</a>, un logiciel libre de signature :</p>
+          <pre>gpg --sign these.pdf</pre>
+          <p>Notarisez ensuite le fichier obtenu, <code>these.pdf.gpg</code>. Il contient à la fois votre document et votre signature : gardez-le avec son reçu.</p>
+          <p>Le jour venu, votre lecteur vérifie la signature et récupère le document :</p>
+          <pre>gpg --output these.pdf --decrypt these.pdf.gpg</pre>
+          <p>Vous prouvez ainsi que le détenteur de votre clé avait ce document, et l’avait signé, au plus tard à la date inscrite. Ce n’est pas une preuve absolue : on peut signer le travail d’un autre. Mais quelqu’un qui le signerait après vous aurait une date plus tardive.</p>
+          <p>Il faut aussi que votre clé soit reconnue comme la vôtre. Publiez-la dès maintenant, par exemple sur votre page professionnelle. Et ne perdez pas votre clé privée.</p>
+        </div>
       </details>
       <details>
         <summary>Que voient les autres ?</summary>
