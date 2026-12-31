@@ -206,3 +206,6 @@ $('v-go').addEventListener('click', () => busy($('v-go'), $('v-out'), t.checking
     t.source,
     operationLink(receipt.operation));
 }));
+
+// A file chosen while the scripts were loading counts too.
+for (const input of [nFile, vFile, vReceipt]) if (input.files.length) input.dispatchEvent(new Event('change'));
