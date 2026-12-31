@@ -86,6 +86,12 @@ try {
   await de.waitForURL('https://site.test/?fr');
   assert.equal(await de.getAttribute('html', 'lang'), 'fr');
   await de.context().close();
+  const nl = await (await browser.newContext({ locale: 'nl-NL' })).newPage();
+  await nl.route('https://site.test/**', serve);
+  await nl.route(/^https:\/\/(?!site\.test)/, (r) => r.abort());
+  await nl.goto('https://site.test/');
+  await nl.waitForURL('https://site.test/en/');
+  await nl.context().close();
   await page.click('#credits-faq summary');
   if (SHOTS) await page.locator('#credits-faq').screenshot({ path: `${SHOTS}/faq.png` });
 

@@ -5,3 +5,6 @@ En service sur https://fermat-margin.eu depuis le 31 décembre 2026 : contrat `K
 
 Attention, daneel : tant que le conteneur Caddy n'a pas redémarré, il voit une ancienne copie du `Caddyfile`. Ne pas
 lancer `caddy reload --config /etc/caddy/Caddyfile` avant ce redémarrage : le nom `relais.fermat-margin.eu` serait perdu.
+
+Onze langues en ligne (31 décembre 2026), choisies pour couvrir environ 80 % des travaux de mathématiques (`kb/INDEX.md`).
+Traductions non relues par des locuteurs natifs. Prochaine étape : aucune en cours, traiter les retours (issues, courriel).
