@@ -44,6 +44,11 @@ this page is the whole specification. Risks are in [risks.md](risks.md).
 - The service stops when its account is empty. The page shows the balance and `entryCost` in `site/config.js` turns it into entries.
 - Gifts under 1.2 tez wait on layer 1 for the next ones. Leaving Etherlink takes 15 days, so moved gifts stay there.
 
+## Legal claims on the page (checked 2026-12-31)
+
+- eIDAS art. 41(1) and art. 45 duodecies(1) (regulation 2024/1183): read in the Council's French texts.
+- TJ Marseille, 20 March 2025, AZ Factory v Valeria Moda: judgment read on legalis.net. First instance, defended; appeal status unknown.
+
 ## Out of scope for v1
 
 Merkle batching, co-signature, AI-use declaration, Git/PLMlab/Jupyter integration.

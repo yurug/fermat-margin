@@ -96,6 +96,9 @@ details { border-bottom: 1px solid var(--line); padding: .75rem 0; }
 details:first-child { padding-top: 0; }
 summary { cursor: pointer; }
 details p { margin-top: .5rem; }
+details ul { margin-top: .5rem; padding-left: 1.25rem; }
+details li + li { margin-top: .5rem; }
+.more { margin-top: .5rem; }
 h4 { font-size: 1.125rem; font-weight: 600; line-height: 1.4; }
 .sheet { border-radius: 6px; }
 .sheet > * + * { margin-top: 1rem; }
