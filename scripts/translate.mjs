@@ -35,7 +35,8 @@ function localize(html, lang) {
     .replaceAll('https://www.kraken.com/fr/buy/xtz', 'https://www.kraken.com/buy/xtz')
     .replaceAll('https://bitvavo.com/fr', 'https://bitvavo.com/en')
     .replaceAll('https://www.coinbase.com/fr/how-to-buy/tezos', 'https://www.coinbase.com/how-to-buy/tezos')
-    .replaceAll('https://github.com/yurug/fermat-margin/blob/main/VERIFIER.md', 'https://github.com/yurug/fermat-margin/blob/main/VERIFY.md');
+    .replaceAll('https://github.com/yurug/fermat-margin/blob/main/VERIFIER.md', 'https://github.com/yurug/fermat-margin/blob/main/VERIFY.md')
+    .replaceAll('blob/main/NOTARISER.md', 'blob/main/NOTARIZE.md');
 }
 
 const tags = (s) => (s.match(/<[^>]*>/g) ?? []).sort().join('');

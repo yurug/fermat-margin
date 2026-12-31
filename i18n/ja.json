@@ -124,5 +124,8 @@
  "<q>J’en ai découvert une démonstration véritablement merveilleuse que cette marge est trop étroite pour contenir.</q> Fermat, vers 1637. On n’a jamais retrouvé cette démonstration.": "<q>私はこの命題の真に驚くべき証明をもっているが、余白が狭すぎるのでここに記すことはできない。</q>フェルマー、1637年頃。その証明は今も見つかっていません。",
  "these.pdf": "thesis.pdf",
  "these.pdf.recu.json": "thesis.pdf.recu.json",
- "La page compte aussi ses visites : elle nous signale qu’elle est ouverte, dans quelle langue, et si une preuve vient d’être vérifiée. Nous n’en gardons que des totaux par jour, sans cookie, sans identifiant et sans adresse IP.": "このページは訪問数も数えています。ページが開かれたこと、その言語、証明が検証されたことだけを私たちに知らせます。保存するのは1日ごとの合計のみで、Cookie、識別子、IPアドレスは使いません。"
+ "La page compte aussi ses visites : elle nous signale qu’elle est ouverte, dans quelle langue, et si une preuve vient d’être vérifiée. Nous n’en gardons que des totaux par jour, sans cookie, sans identifiant et sans adresse IP.": "このページは訪問数も数えています。ページが開かれたこと、その言語、証明が検証されたことだけを私たちに知らせます。保存するのは1日ごとの合計のみで、Cookie、識別子、IPアドレスは使いません。",
+ "Puis-je notariser sans faire confiance à ce site ?": "このサイトを信頼せずにタイムスタンプを付けられますか？",
+ "Oui. Le registre accepte une inscription de n’importe qui. Un <a href=\"https://github.com/yurug/fermat-margin/blob/main/NOTARISER.md\">guide pas à pas</a> montre comment calculer l’empreinte avec vos propres outils, puis comment l’envoyer au serveur qui paie pour vous, ou payer l’inscription vous-même. Il faut être à l’aise avec la ligne de commande.": "はい。台帳は誰からの記録も受け付けます。<a href=\"https://github.com/yurug/fermat-margin/blob/main/NOTARISER.md\">手順ガイド</a>（英語）では、ご自身のツールで指紋を計算し、それを費用を負担するサーバーに送る方法と、記録の費用を自分で支払う方法を説明しています。コマンドラインの操作に慣れている必要があります。",
+ "Dans les deux cas, vous lisez vous-même la date dans le registre, et votre reçu se vérifie aussi sur ce site.": "どちらの場合も、台帳の日付はご自身で読み取ります。受領証はこのサイトでも検証できます。"
 }

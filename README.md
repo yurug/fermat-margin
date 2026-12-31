@@ -12,9 +12,10 @@ The proof shows that the file existed no later than that date. It does not show 
 was used. To tie the file to a key, sign it before notarizing it: run `gpg --sign thesis.pdf`, then notarize
 `thesis.pdf.gpg`.
 
-## Verify without the site
+## Do it without the site
 
-See [VERIFY.md](VERIFY.md) ([en français](VERIFIER.md)).
+- [Notarize a file yourself](NOTARIZE.md), without the site or the relay ([en français](NOTARISER.md))
+- [Verify a proof](VERIFY.md) ([en français](VERIFIER.md))
 
 ## Funding
 
