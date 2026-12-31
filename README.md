@@ -1,72 +1,56 @@
 # Fermat Margin
 
-Prouver qu’un travail de recherche existait à une date donnée, sans le dévoiler.
+Prove that a piece of research existed on a given date, without revealing it.
 
-**Site : https://fermat-margin.eu/**
+**Site: https://fermat-margin.eu/** (in eleven languages)
 
-Le navigateur calcule une empreinte salée du fichier. Un relais l’inscrit, grâce à des dons, dans un
-contrat Michelson sur Tezos X (Etherlink mainnet). Le chercheur garde le fichier et un reçu.
-Il n’a besoin ni de compte, ni de wallet.
+The browser computes a salted fingerprint of the file. A relay, funded by donations, records it in a
+Michelson contract on Tezos X (Etherlink mainnet). The researcher keeps the file and a receipt, and needs
+neither an account nor a wallet. The file never leaves their computer.
 
-La preuve établit que le fichier existait au plus tard à cette date. Elle n’établit ni sa
-paternité, ni l’absence de recours à l’IA. Pour lier le fichier à une clé, le signer avant
-de le notariser : `gpg --sign these.pdf`, puis notariser `these.pdf.gpg`.
+The proof shows that the file existed no later than that date. It does not show who wrote it, or that no AI
+was used. To tie the file to a key, sign it before notarizing it: run `gpg --sign thesis.pdf`, then notarize
+`thesis.pdf.gpg`.
 
-*[How to verify a proof without the site, in English](VERIFY.md)*
+## Verify without the site
 
-## Vérifier sans ce site
+See [VERIFY.md](VERIFY.md) ([en français](VERIFIER.md)).
 
-Il faut le fichier, son reçu, et un nœud Etherlink qui expose l’interface Michelson.
+## Funding
 
-1. Calculer l’empreinte inscrite. Elle doit être égale au champ `commitment` du reçu :
+Each entry costs about 0.001 tez, paid by `tz1bEciq2GRNjUXqwuF3XkzhHF3rRV4RVxZH`.
+[Make a donation](https://fermat-margin.eu/en/financer.html). Donations arrive on Tezos (layer 1). Every hour,
+the relay moves them to the same address on Etherlink, once they reach 1.2 tez (`relay/topup.js`).
 
-   ```sh
-   salt=$(jq -r .salt recu.json)
-   { printf %s "$salt" | xxd -r -p; sha256sum < fichier | cut -c1-64 | xxd -r -p; } | sha256sum
-   ```
+## Layout
 
-2. La chercher dans le contrat. Il doit être celui de [`site/config.js`](site/config.js), et non
-   seulement celui qu’indique le reçu :
-
-   ```sh
-   octez-client --endpoint https://michelson.etherlink.mainnet.octez.io hash data "0x<commitment>" of type bytes
-   curl https://michelson.etherlink.mainnet.octez.io/chains/main/blocks/head/context/big_maps/<bigMap>/<script-expression-id-hash>
-   ```
-
-   La réponse est la date d’inscription.
-
-## Financement
-
-Chaque inscription coûte environ 0,001 tez, payés par `tz1bEciq2GRNjUXqwuF3XkzhHF3rRV4RVxZH`.
-[Faire un don](https://fermat-margin.eu/financer.html). Les dons arrivent sur Tezos (layer 1) ;
-le relais les transfère chaque heure à la même adresse sur Etherlink (`relay/topup.js`).
-
-## Organisation
-
-| Dossier | Rôle |
+| Folder | Role |
 |---|---|
-| `contract/` | Le contrat : un point d’entrée, `notarize`. Ni administrateur, ni modification, ni effacement |
-| `site/` | La page statique, sans étape de build |
-| `relay/` | Le serveur qui signe et paie. Il ne reçoit que l’empreinte |
-| `kb/` | Spécification, propriétés et risques |
+| `contract/` | The contract: one entrypoint, `notarize`. No administrator, no change, no deletion |
+| `site/` | The static page, served as is |
+| `i18n/` | The translations |
+| `relay/` | The server that signs and pays. It receives only the fingerprint |
+| `kb/` | Specification, properties and risks |
 
-## Traduire
+## Translate
 
-Le français fait foi : `site/index.html`, `site/financer.html` et `site/messages/fr.js`. Chaque langue a son dictionnaire
-`i18n/<langue>.json` et ses messages `site/messages/<langue>.js`. `npm run translate` écrit `site/<langue>/` et échoue
-s’il manque une traduction. Ne pas modifier `site/<langue>/` à la main. Ces traductions n’ont pas été relues par des locuteurs natifs :
-les corrections sont bienvenues.
+French is the source: `site/index.html`, `site/financer.html` and `site/messages/fr.js`. Each other language has a
+dictionary, `i18n/<lang>.json`, and its messages, `site/messages/<lang>.js`. `npm run translate` writes
+`site/<lang>/` and fails if a translation is missing. Do not edit `site/<lang>/` by hand.
 
-## Développer
+No native speaker has reviewed the translations yet. Corrections are welcome:
+[open an issue](https://github.com/yurug/fermat-margin/issues) or write to support@fermat-margin.eu.
+
+## Develop
 
 ```sh
 npm ci
-npm test                                   # OCTEZ_CLIENT=<chemin> active les tests du contrat
-npm run build:relay                        # relay/dist/server.cjs
+npm test                 # OCTEZ_CLIENT=<path> enables the contract tests
+npm run build:relay      # writes relay/dist/server.cjs
 ```
 
-`test/e2e.mjs` parcourt la page dans Chrome contre une sandbox Etherlink locale.
+`test/e2e.mjs` runs through the page in Chrome against a local Etherlink sandbox.
 
-## Licence
+## License
 
 [MIT](LICENSE)

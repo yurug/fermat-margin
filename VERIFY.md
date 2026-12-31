@@ -1,5 +1,7 @@
 # Verify a proof without the site
 
+*[En français](VERIFIER.md)*
+
 You need the file, its receipt (`.recu.json`), and an Etherlink node that serves the Michelson interface.
 
 1. Compute the recorded fingerprint. It must equal the `commitment` field of the receipt:

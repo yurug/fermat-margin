@@ -39,7 +39,7 @@ this page is the whole specification. Risks are in [risks.md](risks.md).
 - Every entry is signed by the relay: the chain does not say who notarized.
 - One person can notarize many versions, even contradictory ones, and show only one.
 - Many IP addresses together can use up the daily limit: the service then stops until the next day.
-- Whoever controls the page, its GitHub account or the RPC can show a false result. The manual check in the README avoids the page.
+- Whoever controls the page, its GitHub account or the RPC can show a false result. The manual check in `VERIFY.md` avoids the page.
 
 - The service stops when its account is empty. The page shows the balance and `entryCost` in `site/config.js` turns it into entries.
 - Gifts under 1.2 tez wait on layer 1 for the next ones. Leaving Etherlink takes 15 days, so moved gifts stay there.
