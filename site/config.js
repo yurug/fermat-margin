@@ -7,5 +7,5 @@ export default {
   bigMap: '86',
   relay: 'https://fermat-margin.137-74-40-211.sslip.io/',
   payer: 'tz1bEciq2GRNjUXqwuF3XkzhHF3rRV4RVxZH', // pays every entry
-  entryCost: 8100, // mutez per entry: fee and storage
+  entryCost: 950, // mutez per entry, fee and storage: 941 measured on 2026-12-31
 };

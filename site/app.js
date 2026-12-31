@@ -113,29 +113,46 @@ function inMargin(date) {
   if (date) $('margin-date').textContent = date.toLocaleString('fr-FR', { dateStyle: 'long', timeStyle: 'short' });
 }
 
-const nFile = picker('n-file', () => { $('n-go').disabled = !nFile.files[0]; $('n-out').replaceChildren(); inMargin(null); });
-
-$('n-go').addEventListener('click', () => busy($('n-go'), $('n-out'), 'Inscription en cours, quelques secondes…', async () => {
-  const file = nFile.files[0];
-  const salt = crypto.getRandomValues(new Uint8Array(32));
-  const fileHash = await hashFile(file);
-  const commitment = await commit(salt, fileHash);
-
+// Ask the relay, then read the date on chain: the relay is not trusted.
+async function inscribe(commitment) {
   const res = await fetch(config.relay, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ commitment: toHex(commitment) }),
   });
   if (res.status === 429) throw failure('Limite d’utilisation atteinte. Réessayez plus tard.');
-  const answer = await res.json();
-
-  // Do not trust the relay: read the date on chain.
+  const { operation = null } = await res.json();
   const date = await lookup(config, commitment);
-  if (!date) throw failure('L’inscription n’a pas abouti. Réessayez.');
+  if (!date) throw new Error(`Not recorded (relay: ${res.status})`);
+  return { date, operation };
+}
+
+// The relay records a commitment only once, so repeating is safe.
+async function persist(action, attempts = 4) {
+  for (let n = 1; ; n++) {
+    try { return await action(); } catch (e) {
+      if (e.userMessage) throw e;
+      if (n === attempts) throw failure('Le réseau ne répond pas. Laissez cette page ouverte et cliquez de nouveau : votre inscription sera reprise là où elle en était.');
+      console.warn(`Attempt ${n} failed:`, e);
+      await new Promise((r) => setTimeout(r, 2000));
+    }
+  }
+}
+
+// One salt per chosen file: after a network failure, a new attempt finds the same entry again.
+let salt;
+const nFile = picker('n-file', () => { salt = null; $('n-go').disabled = !nFile.files[0]; $('n-out').replaceChildren(); inMargin(null); });
+
+$('n-go').addEventListener('click', () => busy($('n-go'), $('n-out'), 'Inscription en cours, quelques secondes…', async () => {
+  const file = nFile.files[0];
+  salt ??= crypto.getRandomValues(new Uint8Array(32));
+  const fileHash = await hashFile(file);
+  const commitment = await commit(salt, fileHash);
+  const { date, operation } = await persist(() => inscribe(commitment));
 
   const receipt = {
     version: 1, file: file.name, sha256: toHex(fileHash), salt: toHex(salt), commitment: toHex(commitment),
-    date: date.toISOString(), network: config.network, contract: config.contract, operation: answer.operation ?? null,
+    date: date.toISOString(), network: config.network, contract: config.contract, operation,
   };
   const url = URL.createObjectURL(new Blob([JSON.stringify(receipt, null, 2)], { type: 'application/json' }));
   const download = link('Télécharger le reçu', url, `${file.name}.recu.json`);

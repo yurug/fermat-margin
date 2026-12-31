@@ -14,11 +14,12 @@ const browser = await chromium.launch({ channel: 'chrome' });
 try {
   const page = await (await browser.newContext({ acceptDownloads: true, viewport: { width: 1100, height: 900 } })).newPage();
   const errors = [], sent = [];
-  let rpcDown = false;
+  let rpcDown = false, dropReads = 0;
   page.on('pageerror', (e) => errors.push(e.message));
   page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
   const forward = (base, prefix) => async (route) => {
     if (rpcDown) return route.abort();
+    if (dropReads && route.request().url().includes('/big_maps/')) { dropReads--; return route.abort(); }
     const r = route.request();
     if (r.method() === 'POST') sent.push(r.postData());
     const res = await fetch(base + r.url().slice(prefix.length), { method: r.method(), body: r.postData() ?? undefined, headers: { 'Content-Type': 'application/json' } });
@@ -49,7 +50,7 @@ try {
   await help.route('https://site.test/**', serve);
   await help.route(`${config.rpc}/**`, (r) => r.fulfill({ json: '29792700', headers: { 'Access-Control-Allow-Origin': '*' } }));
   await help.goto('https://site.test/financer.html');
-  await help.locator('#credits', { hasText: /29,8 tez.*3\s678 notarisations/ }).waitFor();
+  await help.locator('#credits', { hasText: /29,8 tez.*31\s360 notarisations/ }).waitFor();
   await help.click('#copy');
   await help.locator('#copy', { hasText: /copi/ }).waitFor();
   assert.equal(await help.textContent('#payer'), config.payer);
@@ -65,6 +66,7 @@ try {
   writeFileSync(`${dir}/preuve secrète.tex`, secret);
   writeFileSync(`${dir}/changed.tex`, secret + '.');
   await page.setInputFiles('#n-file', `${dir}/preuve secrète.tex`);
+  dropReads = 1; // the network fails right after the entry: the receipt must not be lost
   const [download] = await Promise.all([page.waitForEvent('download', { timeout: 30000 }), page.click('#n-go')]);
   assert.equal(download.suggestedFilename(), 'preuve secrète.tex.recu.json');
   await download.saveAs(`${dir}/recu.json`);
@@ -75,7 +77,9 @@ try {
   if (SHOTS) await page.screenshot({ path: `${SHOTS}/notarized.png` });
 
   // P3: only the commitment left the page
-  assert.deepEqual(sent, [JSON.stringify({ commitment: receipt.commitment })]);
+  const only = JSON.stringify({ commitment: receipt.commitment });
+  assert.deepEqual(sent, [only, only]);
+  assert.equal(errors.splice(0).filter((e) => !e.includes('ERR_FAILED')).length, 0); // the dropped read
 
   relay.kill(); // P6: verification does not need the relay
   await page.click('#tab-verify');

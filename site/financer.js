@@ -2,7 +2,7 @@ import config from './config.js';
 import { showCredits } from './credits.js';
 
 showCredits(document.getElementById('credits'));
-document.getElementById('per-tez').textContent = Math.floor(1e6 / config.entryCost);
+document.getElementById('per-tez').textContent = (Math.round(1e4 / config.entryCost) * 100).toLocaleString('fr-FR');
 
 const button = document.getElementById('copy');
 button.addEventListener('click', async () => {

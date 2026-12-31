@@ -34,7 +34,7 @@ Il faut le fichier, son reçu, et un nœud Etherlink qui expose l’interface Mi
 
 ## Financement
 
-Chaque inscription coûte environ 0,008 tez, payés par `tz1bEciq2GRNjUXqwuF3XkzhHF3rRV4RVxZH`.
+Chaque inscription coûte environ 0,001 tez, payés par `tz1bEciq2GRNjUXqwuF3XkzhHF3rRV4RVxZH`.
 [Faire un don](https://yurug.github.io/fermat-margin/financer.html). Les dons arrivent sur Tezos (layer 1) ;
 le relais les transfère chaque heure à la même adresse sur Etherlink (`relay/topup.js`).
 
