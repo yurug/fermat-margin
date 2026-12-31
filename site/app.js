@@ -5,6 +5,7 @@ import { showEuros } from './euros.js';
 import { commit, hashFile, lookup, toHex, verify } from './core.js';
 
 const $ = (id) => document.getElementById(id);
+const today = new Date().toLocaleDateString(lang, { dateStyle: 'long' });
 const when = (d) => d.toLocaleString(lang, { dateStyle: 'long', timeStyle: 'long' });
 
 function show(out, kind, ...lines) {
@@ -92,14 +93,17 @@ let first;
 async function demo() {
   const hash = toHex(await hashFile(new Blob([$('d-text').value])));
   $('d-hash').textContent = hash;
+  $('d-entry').textContent = `${hash.slice(0, 10)}…`;
   first ??= hash;
   const changed = [...hash].filter((c, i) => c !== first[i]).length;
   $('d-diff').textContent = changed
     ? t.changed(changed)
     : t.unchanged;
 }
+$('d-day').textContent = new Date().toLocaleDateString(lang);
 $('d-text').addEventListener('input', demo);
 demo();
+inMargin(null);
 
 // Tabs
 const tabs = [$('tab-notarize'), $('tab-verify')];
@@ -121,11 +125,11 @@ for (const t of tabs) {
   });
 }
 
-// The proven date is written in the margin.
+// The proven date is written in the margin. Until then, today's date stands there, faint.
 function inMargin(date) {
-  $('margin-date').hidden = !date;
-  $('margin-quote').hidden = Boolean(date);
-  if (date) $('margin-date').textContent = date.toLocaleString(lang, { dateStyle: 'long', timeStyle: 'short' });
+  const stamp = $('margin-date');
+  stamp.classList.toggle('ghost', !date);
+  stamp.textContent = date ? date.toLocaleString(lang, { dateStyle: 'long', timeStyle: 'short' }) : today;
 }
 
 // Ask the relay, then read the date on chain: the relay is not trusted.

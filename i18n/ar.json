@@ -3,8 +3,6 @@
  "Prouvez que votre travail existe aujourd’hui, sans le montrer.": "أثبت أن عملك موجود اليوم، دون أن تُظهره.",
  "Pour la recherche et les thèses. Sans compte à créer, et rien à payer : le service vit de dons.": "للأبحاث والأطروحات. لا حاجة إلى إنشاء حساب ولا إلى دفع أي مبلغ: تُموَّل الخدمة من التبرعات.",
  "Votre document ne quitte jamais votre ordinateur.": "مستندك لا يغادر حاسوبك أبدًا.",
- "<q>J’en ai découvert une démonstration véritablement merveilleuse que cette marge est trop étroite pour contenir.</q>": "<q>لقد اكتشفتُ برهانًا رائعًا حقًّا على ذلك، غير أن هذا الهامش أضيق من أن يتّسع له.</q>",
- "Fermat, vers 1637. On n’a jamais retrouvé cette démonstration.": "فيرما، نحو عام 1637. ولم يُعثر على هذا البرهان قط.",
  "Notariser": "ختم زمني",
  "Vérifier": "تحقّق",
  "Choisissez un fichier : article, code, preuve formelle, photo de vos notes. <strong>Il reste sur votre ordinateur.</strong>": "اختر ملفًا: مقالًا أو شيفرة برمجية أو برهانًا صوريًا أو صورة لملاحظاتك. <strong>يبقى الملف على حاسوبك.</strong>",
@@ -118,5 +116,12 @@
  "Les envois sont publics : tout le monde peut voir le montant et l’adresse de votre portefeuille.": "التحويلات علنية: يستطيع أي شخص رؤية المبلغ وعنوان محفظتك.",
  "Financer Fermat Margin : acheter quelques tez et les envoyer, pas à pas.": "تمويل Fermat Margin: شراء بعض tez وإرسالها، خطوة بخطوة.",
  "Adresse du don": "عنوان التبرّع",
- "Une question, une erreur, une traduction à améliorer ? <a href=\"https://github.com/yurug/fermat-margin/issues\">Ouvrez une issue sur GitHub</a> ou écrivez à <a href=\"mailto:support@fermat-margin.eu\">support@fermat-margin.eu</a>.": "هل لديك سؤال، أو وجدت خطأ، أو ترجمة تحتاج إلى تحسين؟ <a href=\"https://github.com/yurug/fermat-margin/issues\">افتح issue على GitHub</a> أو راسلنا على <a href=\"mailto:support@fermat-margin.eu\">support@fermat-margin.eu</a>."
+ "Une question, une erreur, une traduction à améliorer ? <a href=\"https://github.com/yurug/fermat-margin/issues\">Ouvrez une issue sur GitHub</a> ou écrivez à <a href=\"mailto:support@fermat-margin.eu\">support@fermat-margin.eu</a>.": "هل لديك سؤال، أو وجدت خطأ، أو ترجمة تحتاج إلى تحسين؟ <a href=\"https://github.com/yurug/fermat-margin/issues\">افتح issue على GitHub</a> أو راسلنا على <a href=\"mailto:support@fermat-margin.eu\">support@fermat-margin.eu</a>.",
+ "La date prouvée s’inscrira ici.": "سيُكتب التاريخ المُثبت هنا.",
+ "Sur votre ordinateur": "على حاسوبك",
+ "Dans le registre public": "في السجلّ العام",
+ "Seule l’empreinte sort de votre ordinateur.": "البصمة وحدها تغادر حاسوبك.",
+ "<q>J’en ai découvert une démonstration véritablement merveilleuse que cette marge est trop étroite pour contenir.</q> Fermat, vers 1637. On n’a jamais retrouvé cette démonstration.": "<q>لقد اكتشفتُ برهانًا رائعًا حقًّا على ذلك، غير أن هذا الهامش أضيق من أن يتّسع له.</q> فيرما، نحو عام 1637. ولم يُعثر على هذا البرهان قط.",
+ "these.pdf": "thesis.pdf",
+ "these.pdf.recu.json": "thesis.pdf.recu.json"
 }

@@ -13,11 +13,11 @@ const BLOCK = /<(h[1-4]|p|li|ul|ol|dl|dt|dd|div|summary|label|input|button|secti
 
 // Replace each translatable piece of a page: innermost text blocks and a few attributes.
 function mapSegments(html, f) {
-  const visit = (part) => part.replace(/<(title|h[1-4]|p|li|dt|dd|summary|label|button|pre|span)\b([^>]*)>([\s\S]*?)<\/\1>/g, (all, tag, attrs, inner) => {
+  const visit = (part) => part.replace(/<(title|h[1-4]|p|li|dt|dd|summary|label|button|pre|span|textarea)\b([^>]*)>([\s\S]*?)<\/\1>/g, (all, tag, attrs, inner) => {
     if (BLOCK.test(inner)) return `<${tag}${attrs}>${visit(`${inner}</${tag}>`)}`;
-    return /\p{L}/u.test(inner.replace(/<[^>]*>/g, '')) && !/class="name"|id="payer"|class="hash" href/.test(attrs + inner) ? `<${tag}${attrs}>${f(inner)}</${tag}>` : all;
+    return /\p{L}/u.test(inner.replace(/<[^>]*>/g, '')) && !/class="name"|class="lang"|id="payer"|class="hash" href/.test(attrs + inner) ? `<${tag}${attrs}>${f(inner)}</${tag}>` : all;
   });
-  return visit(html).replace(/(<meta name="description" content|aria-label|id="d-text" value)="([^"]*)"/g, (_, a, v) => `${a}="${f(v)}"`);
+  return visit(html).replace(/(<meta name="description" content|aria-label)="([^"]*)"/g, (_, a, v) => `${a}="${f(v)}"`);
 }
 
 const segments = new Set();
@@ -58,6 +58,7 @@ for (const file of readdirSync(new URL('i18n/', root)).sort()) {
       .replace('<html lang="fr">', `<html lang="${lang}"${lang === 'ar' ? ' dir="rtl"' : ''}>`)
       .replace(/(rel="canonical" href="https:\/\/fermat-margin\.eu\/)/, `$1${lang}/`)
       .replace(' aria-current="page"', '').replace(`hreflang="${lang}">`, (m, i, all) => (all.lastIndexOf('<nav', i) >= 0 ? `hreflang="${lang}" aria-current="page">` : m))
+      .replace('>Français</button>', () => `>${read(`site/${p}`).match(new RegExp(`hreflang="${lang}">([^<]+)</a>`))[1]}</button>`)
       .replace('<script src="/language.js"></script>\n', '')
       .replace(/<span data-tez="([\d.]+)">[^<]*<\/span>/g, (_, tez) => `<span data-tez="${tez}">(${euros(Number(tez), config.eurPerTez, localeOf(lang), messages.cent)})</span>`);
     writeFileSync(new URL(`site/${lang}/${p}`, root), html);

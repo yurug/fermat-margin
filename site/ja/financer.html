@@ -23,24 +23,27 @@
 <script type="module" src="/financer.js"></script>
 </head>
 <body>
-<header class="row">
-  <div>
+<header class="row ruled">
+  <div class="bar">
     <p class="name"><a href="./">Fermat Margin</a></p>
-    <nav class="langs"><a href="/financer.html" lang="fr" hreflang="fr">Français</a> <a href="/en/financer.html" lang="en" hreflang="en">English</a> <a href="/de/financer.html" lang="de" hreflang="de">Deutsch</a> <a href="/es/financer.html" lang="es" hreflang="es">Español</a> <a href="/it/financer.html" lang="it" hreflang="it">Italiano</a> <a href="/pt/financer.html" lang="pt" hreflang="pt">Português</a> <a href="/tr/financer.html" lang="tr" hreflang="tr">Türkçe</a> <a href="/ru/financer.html" lang="ru" hreflang="ru">Русский</a> <a href="/ar/financer.html" lang="ar" hreflang="ar">العربية</a> <a href="/zh/financer.html" lang="zh" hreflang="zh">中文</a> <a href="/ja/financer.html" lang="ja" hreflang="ja" aria-current="page">日本語</a></nav>
+    <div><button class="lang" popovertarget="langs">日本語</button></div>
   </div>
+  <div></div>
   <div>
     <h1>これからのタイムスタンプを支えてください。</h1>
     <p class="lead">ブロックチェーンの知識は必要ありません。手順を一つずつ説明します。</p>
   </div>
 </header>
+<nav class="langs" id="langs" popover><a href="/financer.html" lang="fr" hreflang="fr">Français</a> <a href="/en/financer.html" lang="en" hreflang="en">English</a> <a href="/de/financer.html" lang="de" hreflang="de">Deutsch</a> <a href="/es/financer.html" lang="es" hreflang="es">Español</a> <a href="/it/financer.html" lang="it" hreflang="it">Italiano</a> <a href="/pt/financer.html" lang="pt" hreflang="pt">Português</a> <a href="/tr/financer.html" lang="tr" hreflang="tr">Türkçe</a> <a href="/ru/financer.html" lang="ru" hreflang="ru">Русский</a> <a href="/ar/financer.html" lang="ar" hreflang="ar">العربية</a> <a href="/zh/financer.html" lang="zh" hreflang="zh">中文</a> <a href="/ja/financer.html" lang="ja" hreflang="ja" aria-current="page">日本語</a></nav>
 
 <main>
-  <section class="row tool" aria-label="寄付用アドレス">
-    <aside class="note">
-      <div><p>1 tezで、約<strong id="per-tez">1,000</strong>件のタイムスタンプの費用をまかなえます。</p><p id="rate">2026年12月末の時点で、1 tezは約0.19ユーロでした。</p></div>
+  <section class="row tool ruled" aria-label="寄付用アドレス">
+    <aside class="quote">
+      <p>1 tezで、約<strong id="per-tez">1,000</strong>件のタイムスタンプの費用をまかなえます。</p>
+      <p id="rate">2026年12月末の時点で、1 tezは約0.19ユーロでした。</p>
     </aside>
     <div>
-      <div class="sheet">
+      <div class="card sheet">
         <p><strong id="credits">残高を読み込み中…</strong></p>
         <p>寄付は、Tezosネットワークで次のアドレスに送ってください。</p>
         <p><code id="payer" class="hash">tz1bEciq2GRNjUXqwuF3XkzhHF3rRV4RVxZH</code></p>

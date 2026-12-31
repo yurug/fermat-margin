@@ -3,8 +3,6 @@
  "Prouvez que votre travail existe aujourd’hui, sans le montrer.": "あなたの研究が今日存在していることを、内容を見せずに証明できます。",
  "Pour la recherche et les thèses. Sans compte à créer, et rien à payer : le service vit de dons.": "研究や学位論文のためのサービスです。アカウント登録は不要、費用もかかりません。寄付で運営しています。",
  "Votre document ne quitte jamais votre ordinateur.": "文書がお使いのコンピューターの外に出ることは決してありません。",
- "<q>J’en ai découvert une démonstration véritablement merveilleuse que cette marge est trop étroite pour contenir.</q>": "<q>私はこの命題の真に驚くべき証明をもっているが、余白が狭すぎるのでここに記すことはできない。</q>",
- "Fermat, vers 1637. On n’a jamais retrouvé cette démonstration.": "フェルマー、1637年頃。その証明は今も見つかっていません。",
  "Notariser": "タイムスタンプを付ける",
  "Vérifier": "検証する",
  "Choisissez un fichier : article, code, preuve formelle, photo de vos notes. <strong>Il reste sur votre ordinateur.</strong>": "ファイルを選んでください。論文、コード、形式的証明、ノートの写真など、何でもかまいません。<strong>ファイルはお使いのコンピューターから出ません。</strong>",
@@ -118,5 +116,12 @@
  "Les envois sont publics : tout le monde peut voir le montant et l’adresse de votre portefeuille.": "送金は公開されます。金額とあなたのウォレットのアドレスは、誰でも見ることができます。",
  "Financer Fermat Margin : acheter quelques tez et les envoyer, pas à pas.": "Fermat Marginへの寄付：tezを少し買って送るまでを、一つずつ説明します。",
  "Adresse du don": "寄付用アドレス",
- "Une question, une erreur, une traduction à améliorer ? <a href=\"https://github.com/yurug/fermat-margin/issues\">Ouvrez une issue sur GitHub</a> ou écrivez à <a href=\"mailto:support@fermat-margin.eu\">support@fermat-margin.eu</a>.": "ご質問、誤りのご指摘、翻訳の改善案がありましたら、<a href=\"https://github.com/yurug/fermat-margin/issues\">GitHub で issue を作成</a>するか、<a href=\"mailto:support@fermat-margin.eu\">support@fermat-margin.eu</a> までメールでお知らせください。"
+ "Une question, une erreur, une traduction à améliorer ? <a href=\"https://github.com/yurug/fermat-margin/issues\">Ouvrez une issue sur GitHub</a> ou écrivez à <a href=\"mailto:support@fermat-margin.eu\">support@fermat-margin.eu</a>.": "ご質問、誤りのご指摘、翻訳の改善案がありましたら、<a href=\"https://github.com/yurug/fermat-margin/issues\">GitHub で issue を作成</a>するか、<a href=\"mailto:support@fermat-margin.eu\">support@fermat-margin.eu</a> までメールでお知らせください。",
+ "La date prouvée s’inscrira ici.": "証明された日付がここに記されます。",
+ "Sur votre ordinateur": "お使いのコンピューター上",
+ "Dans le registre public": "公開台帳",
+ "Seule l’empreinte sort de votre ordinateur.": "コンピューターの外に出るのは指紋だけです。",
+ "<q>J’en ai découvert une démonstration véritablement merveilleuse que cette marge est trop étroite pour contenir.</q> Fermat, vers 1637. On n’a jamais retrouvé cette démonstration.": "<q>私はこの命題の真に驚くべき証明をもっているが、余白が狭すぎるのでここに記すことはできない。</q>フェルマー、1637年頃。その証明は今も見つかっていません。",
+ "these.pdf": "thesis.pdf",
+ "these.pdf.recu.json": "thesis.pdf.recu.json"
 }

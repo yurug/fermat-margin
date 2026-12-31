@@ -23,28 +23,27 @@
 <script type="module" src="/app.js"></script>
 </head>
 <body>
-<header class="row">
-  <div>
+<header class="row ruled">
+  <div class="bar">
     <p class="name">Fermat Margin</p>
-    <nav class="langs"><a href="/?fr" lang="fr" hreflang="fr">Français</a> <a href="/en/" lang="en" hreflang="en">English</a> <a href="/de/" lang="de" hreflang="de">Deutsch</a> <a href="/es/" lang="es" hreflang="es">Español</a> <a href="/it/" lang="it" hreflang="it">Italiano</a> <a href="/pt/" lang="pt" hreflang="pt">Português</a> <a href="/tr/" lang="tr" hreflang="tr">Türkçe</a> <a href="/ru/" lang="ru" hreflang="ru">Русский</a> <a href="/ar/" lang="ar" hreflang="ar">العربية</a> <a href="/zh/" lang="zh" hreflang="zh">中文</a> <a href="/ja/" lang="ja" hreflang="ja" aria-current="page">日本語</a></nav>
+    <div><button class="lang" popovertarget="langs">日本語</button></div>
   </div>
+  <p class="quote"><q>私はこの命題の真に驚くべき証明をもっているが、余白が狭すぎるのでここに記すことはできない。</q>フェルマー、1637年頃。その証明は今も見つかっていません。</p>
   <div>
     <h1>あなたの研究が今日存在していることを、内容を見せずに証明できます。</h1>
     <p class="lead">研究や学位論文のためのサービスです。アカウント登録は不要、費用もかかりません。寄付で運営しています。</p>
     <p class="promise">文書がお使いのコンピューターの外に出ることは決してありません。</p>
   </div>
 </header>
+<nav class="langs" id="langs" popover><a href="/?fr" lang="fr" hreflang="fr">Français</a> <a href="/en/" lang="en" hreflang="en">English</a> <a href="/de/" lang="de" hreflang="de">Deutsch</a> <a href="/es/" lang="es" hreflang="es">Español</a> <a href="/it/" lang="it" hreflang="it">Italiano</a> <a href="/pt/" lang="pt" hreflang="pt">Português</a> <a href="/tr/" lang="tr" hreflang="tr">Türkçe</a> <a href="/ru/" lang="ru" hreflang="ru">Русский</a> <a href="/ar/" lang="ar" hreflang="ar">العربية</a> <a href="/zh/" lang="zh" hreflang="zh">中文</a> <a href="/ja/" lang="ja" hreflang="ja" aria-current="page">日本語</a></nav>
 
 <main>
-  <section class="row tool" aria-label="ファイルにタイムスタンプを付ける・検証する">
-    <aside class="note">
-      <p id="margin-date" class="stamp" hidden></p>
-      <div id="margin-quote">
-        <p><q>私はこの命題の真に驚くべき証明をもっているが、余白が狭すぎるのでここに記すことはできない。</q></p>
-        <p>フェルマー、1637年頃。その証明は今も見つかっていません。</p>
-      </div>
+  <section class="row tool ruled" aria-label="ファイルにタイムスタンプを付ける・検証する">
+    <aside>
+      <p id="margin-date" class="stamp ghost"></p>
+      <p class="hint">証明された日付がここに記されます。</p>
     </aside>
-    <div>
+    <div><div class="card">
       <div class="tabs" role="tablist">
         <button role="tab" id="tab-notarize" aria-controls="p-notarize" aria-selected="true">タイムスタンプを付ける</button>
         <button role="tab" id="tab-verify" aria-controls="p-verify" aria-selected="false" tabindex="-1">検証する</button>
@@ -52,7 +51,7 @@
 
       <div role="tabpanel" id="p-notarize" aria-labelledby="tab-notarize">
         <p>ファイルを選んでください。論文、コード、形式的証明、ノートの写真など、何でもかまいません。<strong>ファイルはお使いのコンピューターから出ません。</strong></p>
-        <label class="drop"><input type="file" id="n-file"><span>ファイルを選択、またはここにドロップ</span></label>
+        <label class="drop"><input type="file" id="n-file"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/></svg><span>ファイルを選択、またはここにドロップ</span></label>
         <button class="go" id="n-go" disabled>このファイルにタイムスタンプを付ける</button>
         <div id="n-out" class="out" role="status"></div>
       </div>
@@ -60,35 +59,58 @@
       <div role="tabpanel" id="p-verify" aria-labelledby="tab-verify" hidden>
         <p>変更されていない元のファイルと、その受領証が必要です。<strong>どちらもお使いのコンピューターから出ません。</strong></p>
         <div class="pair">
-          <label class="drop"><input type="file" id="v-file"><span>元のファイル</span></label>
-          <label class="drop"><input type="file" id="v-receipt" accept=".json,application/json"><span>受領証（末尾が.recu.jsonのファイル）</span></label>
+          <label class="drop"><input type="file" id="v-file"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/></svg><span>元のファイル</span></label>
+          <label class="drop"><input type="file" id="v-receipt" accept=".json,application/json"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14v18l-2.3-1.6L14.300 21 12 19.4 9.700 21 7.300 19.4 5 21zM9 8h6M9 12h6"/></svg><span>受領証（末尾が.recu.jsonのファイル）</span></label>
         </div>
         <button class="go" id="v-go" disabled>証明を検証する</button>
         <div id="v-out" class="out" role="status"></div>
       </div>
-    </div>
+    </div></div>
   </section>
 
   <section class="row" aria-labelledby="t-how">
     <h2 id="t-how">仕組み</h2>
-    <ol class="steps">
+    <ol class="steps shown">
       <li>
+        <div>
         <h3>ブラウザーがファイルの指紋を計算します</h3>
         <p>指紋（ハッシュ値）とは、ファイルの内容から計算される64文字の文字列です。同じファイルからは必ず同じ指紋が得られますが、指紋から元のファイルを復元することはできません。</p>
-        <div class="demo">
+        </div>
+        <div class="fig">
+          <p class="where">お使いのコンピューター上</p>
           <label for="d-text">1文字だけ変えて試してみてください。</label>
-          <input id="d-text" value="素数は無限に存在する。" autocomplete="off" spellcheck="false">
+          <textarea id="d-text" rows="2" autocomplete="off" spellcheck="false">素数は無限に存在する。</textarea>
           <output id="d-hash" class="hash" for="d-text"></output>
           <p id="d-diff" role="status">これが上の文の指紋です。</p>
+          <div class="down"><svg viewBox="0 0 12 26" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 1v23M1 19l5 5 5-5"/></svg><span>コンピューターの外に出るのは指紋だけです。</span></div>
         </div>
       </li>
       <li>
+        <div>
         <h3>指紋が日付とともに公開台帳に記録されます</h3>
         <p>この台帳は、Tezosというブロックチェーンです。誰でも閲覧できます。台帳を管理するプログラムは、記録の変更や削除を誰にも許しません。私たちにもできません。</p>
+        </div>
+        <div class="fig out-there">
+          <p class="where">公開台帳</p>
+          <div class="entries" aria-hidden="true">
+            <div class="entry"><i></i><i></i></div>
+            <div class="entry"><i></i><i></i></div>
+            <div class="entry"><span class="hash" id="d-entry"></span><span class="day" id="d-day"></span></div>
+          </div>
+        </div>
       </li>
       <li>
+        <div>
         <h3>ファイルと受領証を保管します</h3>
         <p>必要になったら、この2つを、納得してもらいたい相手に渡します。相手は指紋を計算し直し、台帳でその指紋を探して日付を確認します。あなたの言葉をそのまま信じてもらう必要はありません。</p>
+        </div>
+        <div class="fig">
+          <p class="where">お使いのコンピューター上</p>
+          <div class="files">
+            <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/></svg><span>thesis.pdf</span></div>
+            <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14v18l-2.3-1.6L14.300 21 12 19.4 9.700 21 7.300 19.4 5 21zM9 8h6M9 12h6"/></svg><span>thesis.pdf.recu.json</span></div>
+          </div>
+        </div>
       </li>
     </ol>
   </section>
@@ -96,7 +118,7 @@
   <section class="row" aria-labelledby="t-limits">
     <h2 id="t-limits">この証明の効力</h2>
     <div>
-      <div class="pair">
+      <div class="pair verdict">
         <div>
           <h3>証明できること</h3>
           <p>このファイルが、記録された日付の時点で、寸分違わぬ内容ですでに存在していたこと。</p>

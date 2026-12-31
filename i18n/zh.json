@@ -3,8 +3,6 @@
  "Prouvez que votre travail existe aujourd’hui, sans le montrer.": "证明您的研究今天已经存在，而无需出示内容。",
  "Pour la recherche et les thèses. Sans compte à créer, et rien à payer : le service vit de dons.": "面向科研与学位论文。无需注册，无需付费：本服务靠捐款维持。",
  "Votre document ne quitte jamais votre ordinateur.": "您的文件绝不会离开您的电脑。",
- "<q>J’en ai découvert une démonstration véritablement merveilleuse que cette marge est trop étroite pour contenir.</q>": "<q>我确信已发现了一种美妙的证法，可惜这里空白的地方太小，写不下。</q>",
- "Fermat, vers 1637. On n’a jamais retrouvé cette démonstration.": "费马，约1637年。这个证明从未被找到。",
  "Notariser": "存证",
  "Vérifier": "验证",
  "Choisissez un fichier : article, code, preuve formelle, photo de vos notes. <strong>Il reste sur votre ordinateur.</strong>": "选择一个文件：论文、代码、形式化证明或笔记照片。<strong>文件始终留在您的电脑上。</strong>",
@@ -118,5 +116,12 @@
  "Les envois sont publics : tout le monde peut voir le montant et l’adresse de votre portefeuille.": "转账是公开的：任何人都能看到金额和您的钱包地址。",
  "Financer Fermat Margin : acheter quelques tez et les envoyer, pas à pas.": "资助Fermat Margin：购买少量tez并发送，每一步都有说明。",
  "Adresse du don": "捐款地址",
- "Une question, une erreur, une traduction à améliorer ? <a href=\"https://github.com/yurug/fermat-margin/issues\">Ouvrez une issue sur GitHub</a> ou écrivez à <a href=\"mailto:support@fermat-margin.eu\">support@fermat-margin.eu</a>.": "有疑问、发现错误或想改进译文？请<a href=\"https://github.com/yurug/fermat-margin/issues\">在 GitHub 上提交 issue</a>，或发送邮件至 <a href=\"mailto:support@fermat-margin.eu\">support@fermat-margin.eu</a>。"
+ "Une question, une erreur, une traduction à améliorer ? <a href=\"https://github.com/yurug/fermat-margin/issues\">Ouvrez une issue sur GitHub</a> ou écrivez à <a href=\"mailto:support@fermat-margin.eu\">support@fermat-margin.eu</a>.": "有疑问、发现错误或想改进译文？请<a href=\"https://github.com/yurug/fermat-margin/issues\">在 GitHub 上提交 issue</a>，或发送邮件至 <a href=\"mailto:support@fermat-margin.eu\">support@fermat-margin.eu</a>。",
+ "La date prouvée s’inscrira ici.": "证明的日期将写在这里。",
+ "Sur votre ordinateur": "在您的电脑上",
+ "Dans le registre public": "在公共账本中",
+ "Seule l’empreinte sort de votre ordinateur.": "只有指纹会离开您的电脑。",
+ "<q>J’en ai découvert une démonstration véritablement merveilleuse que cette marge est trop étroite pour contenir.</q> Fermat, vers 1637. On n’a jamais retrouvé cette démonstration.": "<q>我确信已发现了一种美妙的证法，可惜这里空白的地方太小，写不下。</q>费马，约1637年。这个证明从未被找到。",
+ "these.pdf": "thesis.pdf",
+ "these.pdf.recu.json": "thesis.pdf.recu.json"
 }

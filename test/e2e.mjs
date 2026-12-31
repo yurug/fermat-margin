@@ -82,6 +82,7 @@ try {
   await de.route(/^https:\/\/(?!site\.test)/, (r) => r.abort());
   await de.goto('https://site.test/#signer');
   await de.waitForURL('https://site.test/de/#signer');
+  await de.click('.lang');
   await de.click('.langs a[hreflang=fr]');
   await de.waitForURL('https://site.test/?fr');
   assert.equal(await de.getAttribute('html', 'lang'), 'fr');
@@ -105,7 +106,7 @@ try {
   await download.saveAs(`${dir}/recu.json`);
   const receipt = JSON.parse(readFileSync(`${dir}/recu.json`, 'utf8'));
 
-  await page.locator('#margin-date', { hasText: String(new Date().getFullYear()) }).waitFor();
+  await page.locator('#margin-date:not(.ghost)', { hasText: String(new Date().getFullYear()) }).waitFor();
   if (SHOTS) await page.waitForTimeout(800); // end of the margin animation
   if (SHOTS) await page.screenshot({ path: `${SHOTS}/notarized.png` });
 

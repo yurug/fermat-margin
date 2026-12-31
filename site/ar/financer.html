@@ -23,24 +23,27 @@
 <script type="module" src="/financer.js"></script>
 </head>
 <body>
-<header class="row">
-  <div>
+<header class="row ruled">
+  <div class="bar">
     <p class="name"><a href="./">Fermat Margin</a></p>
-    <nav class="langs"><a href="/financer.html" lang="fr" hreflang="fr">Français</a> <a href="/en/financer.html" lang="en" hreflang="en">English</a> <a href="/de/financer.html" lang="de" hreflang="de">Deutsch</a> <a href="/es/financer.html" lang="es" hreflang="es">Español</a> <a href="/it/financer.html" lang="it" hreflang="it">Italiano</a> <a href="/pt/financer.html" lang="pt" hreflang="pt">Português</a> <a href="/tr/financer.html" lang="tr" hreflang="tr">Türkçe</a> <a href="/ru/financer.html" lang="ru" hreflang="ru">Русский</a> <a href="/ar/financer.html" lang="ar" hreflang="ar" aria-current="page">العربية</a> <a href="/zh/financer.html" lang="zh" hreflang="zh">中文</a> <a href="/ja/financer.html" lang="ja" hreflang="ja">日本語</a></nav>
+    <div><button class="lang" popovertarget="langs">العربية</button></div>
   </div>
+  <div></div>
   <div>
     <h1>موّل عمليات الختم الزمني القادمة.</h1>
     <p class="lead">لا تحتاج إلى أي معرفة بالبلوكتشين. كل شيء مشروح خطوة بخطوة.</p>
   </div>
 </header>
+<nav class="langs" id="langs" popover><a href="/financer.html" lang="fr" hreflang="fr">Français</a> <a href="/en/financer.html" lang="en" hreflang="en">English</a> <a href="/de/financer.html" lang="de" hreflang="de">Deutsch</a> <a href="/es/financer.html" lang="es" hreflang="es">Español</a> <a href="/it/financer.html" lang="it" hreflang="it">Italiano</a> <a href="/pt/financer.html" lang="pt" hreflang="pt">Português</a> <a href="/tr/financer.html" lang="tr" hreflang="tr">Türkçe</a> <a href="/ru/financer.html" lang="ru" hreflang="ru">Русский</a> <a href="/ar/financer.html" lang="ar" hreflang="ar" aria-current="page">العربية</a> <a href="/zh/financer.html" lang="zh" hreflang="zh">中文</a> <a href="/ja/financer.html" lang="ja" hreflang="ja">日本語</a></nav>
 
 <main>
-  <section class="row tool" aria-label="عنوان التبرّع">
-    <aside class="note">
-      <div><p>بمبلغ 1 tez، تدفع الخدمة تكلفة نحو <strong id="per-tez">1,000</strong> عملية ختم زمني.</p><p id="rate">في نهاية ديسمبر 2026، كان 1 tez يساوي نحو 0.19 يورو.</p></div>
+  <section class="row tool ruled" aria-label="عنوان التبرّع">
+    <aside class="quote">
+      <p>بمبلغ 1 tez، تدفع الخدمة تكلفة نحو <strong id="per-tez">1,000</strong> عملية ختم زمني.</p>
+      <p id="rate">في نهاية ديسمبر 2026، كان 1 tez يساوي نحو 0.19 يورو.</p>
     </aside>
     <div>
-      <div class="sheet">
+      <div class="card sheet">
         <p><strong id="credits">جارٍ قراءة الرصيد…</strong></p>
         <p>تُرسَل التبرعات إلى هذا العنوان، على شبكة Tezos:</p>
         <p><code id="payer" class="hash">tz1bEciq2GRNjUXqwuF3XkzhHF3rRV4RVxZH</code></p>

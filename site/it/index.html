@@ -23,28 +23,27 @@
 <script type="module" src="/app.js"></script>
 </head>
 <body>
-<header class="row">
-  <div>
+<header class="row ruled">
+  <div class="bar">
     <p class="name">Fermat Margin</p>
-    <nav class="langs"><a href="/?fr" lang="fr" hreflang="fr">Français</a> <a href="/en/" lang="en" hreflang="en">English</a> <a href="/de/" lang="de" hreflang="de">Deutsch</a> <a href="/es/" lang="es" hreflang="es">Español</a> <a href="/it/" lang="it" hreflang="it" aria-current="page">Italiano</a> <a href="/pt/" lang="pt" hreflang="pt">Português</a> <a href="/tr/" lang="tr" hreflang="tr">Türkçe</a> <a href="/ru/" lang="ru" hreflang="ru">Русский</a> <a href="/ar/" lang="ar" hreflang="ar">العربية</a> <a href="/zh/" lang="zh" hreflang="zh">中文</a> <a href="/ja/" lang="ja" hreflang="ja">日本語</a></nav>
+    <div><button class="lang" popovertarget="langs">Italiano</button></div>
   </div>
+  <p class="quote"><q>Dispongo di una meravigliosa dimostrazione di questo teorema, che non può essere contenuta nel margine troppo stretto della pagina.</q> Fermat, verso il 1637. La dimostrazione non è mai stata ritrovata.</p>
   <div>
     <h1>Dimostri che il suo lavoro esiste oggi, senza mostrarlo.</h1>
     <p class="lead">Per la ricerca e le tesi. Nessun account da creare, niente da pagare: il servizio vive di donazioni.</p>
     <p class="promise">Il suo documento non lascia mai il suo computer.</p>
   </div>
 </header>
+<nav class="langs" id="langs" popover><a href="/?fr" lang="fr" hreflang="fr">Français</a> <a href="/en/" lang="en" hreflang="en">English</a> <a href="/de/" lang="de" hreflang="de">Deutsch</a> <a href="/es/" lang="es" hreflang="es">Español</a> <a href="/it/" lang="it" hreflang="it" aria-current="page">Italiano</a> <a href="/pt/" lang="pt" hreflang="pt">Português</a> <a href="/tr/" lang="tr" hreflang="tr">Türkçe</a> <a href="/ru/" lang="ru" hreflang="ru">Русский</a> <a href="/ar/" lang="ar" hreflang="ar">العربية</a> <a href="/zh/" lang="zh" hreflang="zh">中文</a> <a href="/ja/" lang="ja" hreflang="ja">日本語</a></nav>
 
 <main>
-  <section class="row tool" aria-label="Registra o verifica la data di un file">
-    <aside class="note">
-      <p id="margin-date" class="stamp" hidden></p>
-      <div id="margin-quote">
-        <p><q>Dispongo di una meravigliosa dimostrazione di questo teorema, che non può essere contenuta nel margine troppo stretto della pagina.</q></p>
-        <p>Fermat, verso il 1637. La dimostrazione non è mai stata ritrovata.</p>
-      </div>
+  <section class="row tool ruled" aria-label="Registra o verifica la data di un file">
+    <aside>
+      <p id="margin-date" class="stamp ghost"></p>
+      <p class="hint">La data provata comparirà qui.</p>
     </aside>
-    <div>
+    <div><div class="card">
       <div class="tabs" role="tablist">
         <button role="tab" id="tab-notarize" aria-controls="p-notarize" aria-selected="true">Registra la data</button>
         <button role="tab" id="tab-verify" aria-controls="p-verify" aria-selected="false" tabindex="-1">Verifica</button>
@@ -52,7 +51,7 @@
 
       <div role="tabpanel" id="p-notarize" aria-labelledby="tab-notarize">
         <p>Scelga un file: un articolo, del codice, una dimostrazione formale, una foto dei suoi appunti. <strong>Resta sul suo computer.</strong></p>
-        <label class="drop"><input type="file" id="n-file"><span>Scegli un file o trascinalo qui</span></label>
+        <label class="drop"><input type="file" id="n-file"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/></svg><span>Scegli un file o trascinalo qui</span></label>
         <button class="go" id="n-go" disabled>Registra la data di questo file</button>
         <div id="n-out" class="out" role="status"></div>
       </div>
@@ -60,35 +59,58 @@
       <div role="tabpanel" id="p-verify" aria-labelledby="tab-verify" hidden>
         <p>Servono il file originale, non modificato, e la sua ricevuta. <strong>Entrambi restano sul suo computer.</strong></p>
         <div class="pair">
-          <label class="drop"><input type="file" id="v-file"><span>Il file originale</span></label>
-          <label class="drop"><input type="file" id="v-receipt" accept=".json,application/json"><span>La sua ricevuta, che termina in .recu.json</span></label>
+          <label class="drop"><input type="file" id="v-file"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/></svg><span>Il file originale</span></label>
+          <label class="drop"><input type="file" id="v-receipt" accept=".json,application/json"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14v18l-2.3-1.6L14.300 21 12 19.4 9.700 21 7.300 19.4 5 21zM9 8h6M9 12h6"/></svg><span>La sua ricevuta, che termina in .recu.json</span></label>
         </div>
         <button class="go" id="v-go" disabled>Verifica la prova</button>
         <div id="v-out" class="out" role="status"></div>
       </div>
-    </div>
+    </div></div>
   </section>
 
   <section class="row" aria-labelledby="t-how">
     <h2 id="t-how">Come funziona</h2>
-    <ol class="steps">
+    <ol class="steps shown">
       <li>
+        <div>
         <h3>Il browser calcola l’impronta del file</h3>
         <p>Un’impronta digitale è una sequenza di 64 caratteri calcolata a partire dal contenuto. Lo stesso file dà sempre la stessa impronta, ma dall’impronta non si può risalire al file.</p>
-        <div class="demo">
+        </div>
+        <div class="fig">
+          <p class="where">Sul suo computer</p>
           <label for="d-text">Provi: cambi una sola lettera.</label>
-          <input id="d-text" value="Esistono infiniti numeri primi." autocomplete="off" spellcheck="false">
+          <textarea id="d-text" rows="2" autocomplete="off" spellcheck="false">Esistono infiniti numeri primi.</textarea>
           <output id="d-hash" class="hash" for="d-text"></output>
           <p id="d-diff" role="status">Questa è l’impronta della frase.</p>
+          <div class="down"><svg viewBox="0 0 12 26" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 1v23M1 19l5 5 5-5"/></svg><span>Solo l’impronta lascia il suo computer.</span></div>
         </div>
       </li>
       <li>
+        <div>
         <h3>L’impronta viene iscritta, con la data, in un registro pubblico</h3>
         <p>Questo registro è una blockchain, Tezos. Chiunque può leggerlo. Il programma che lo gestisce non permette a nessuno di modificare o cancellare un’iscrizione, nemmeno a noi.</p>
+        </div>
+        <div class="fig out-there">
+          <p class="where">Nel registro pubblico</p>
+          <div class="entries" aria-hidden="true">
+            <div class="entry"><i></i><i></i></div>
+            <div class="entry"><i></i><i></i></div>
+            <div class="entry"><span class="hash" id="d-entry"></span><span class="day" id="d-day"></span></div>
+          </div>
+        </div>
       </li>
       <li>
+        <div>
         <h3>Lei conserva il file e una ricevuta</h3>
         <p>Al momento opportuno, li consegna alla persona da convincere. Questa ricalcola l’impronta, la ritrova nel registro e vi legge la data. Non deve crederle sulla parola.</p>
+        </div>
+        <div class="fig">
+          <p class="where">Sul suo computer</p>
+          <div class="files">
+            <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/></svg><span>tesi.pdf</span></div>
+            <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14v18l-2.3-1.6L14.300 21 12 19.4 9.700 21 7.300 19.4 5 21zM9 8h6M9 12h6"/></svg><span>tesi.pdf.recu.json</span></div>
+          </div>
+        </div>
       </li>
     </ol>
   </section>
@@ -96,7 +118,7 @@
   <section class="row" aria-labelledby="t-limits">
     <h2 id="t-limits">Quanto vale la prova</h2>
     <div>
-      <div class="pair">
+      <div class="pair verdict">
         <div>
           <h3>Dimostra</h3>
           <p>che questo preciso file esisteva al più tardi alla data iscritta.</p>

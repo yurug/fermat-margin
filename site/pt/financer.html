@@ -23,24 +23,27 @@
 <script type="module" src="/financer.js"></script>
 </head>
 <body>
-<header class="row">
-  <div>
+<header class="row ruled">
+  <div class="bar">
     <p class="name"><a href="./">Fermat Margin</a></p>
-    <nav class="langs"><a href="/financer.html" lang="fr" hreflang="fr">Français</a> <a href="/en/financer.html" lang="en" hreflang="en">English</a> <a href="/de/financer.html" lang="de" hreflang="de">Deutsch</a> <a href="/es/financer.html" lang="es" hreflang="es">Español</a> <a href="/it/financer.html" lang="it" hreflang="it">Italiano</a> <a href="/pt/financer.html" lang="pt" hreflang="pt" aria-current="page">Português</a> <a href="/tr/financer.html" lang="tr" hreflang="tr">Türkçe</a> <a href="/ru/financer.html" lang="ru" hreflang="ru">Русский</a> <a href="/ar/financer.html" lang="ar" hreflang="ar">العربية</a> <a href="/zh/financer.html" lang="zh" hreflang="zh">中文</a> <a href="/ja/financer.html" lang="ja" hreflang="ja">日本語</a></nav>
+    <div><button class="lang" popovertarget="langs">Português</button></div>
   </div>
+  <div></div>
   <div>
     <h1>Financie as próximas certificações.</h1>
     <p class="lead">Não é preciso saber nada de blockchains. Tudo é explicado passo a passo.</p>
   </div>
 </header>
+<nav class="langs" id="langs" popover><a href="/financer.html" lang="fr" hreflang="fr">Français</a> <a href="/en/financer.html" lang="en" hreflang="en">English</a> <a href="/de/financer.html" lang="de" hreflang="de">Deutsch</a> <a href="/es/financer.html" lang="es" hreflang="es">Español</a> <a href="/it/financer.html" lang="it" hreflang="it">Italiano</a> <a href="/pt/financer.html" lang="pt" hreflang="pt" aria-current="page">Português</a> <a href="/tr/financer.html" lang="tr" hreflang="tr">Türkçe</a> <a href="/ru/financer.html" lang="ru" hreflang="ru">Русский</a> <a href="/ar/financer.html" lang="ar" hreflang="ar">العربية</a> <a href="/zh/financer.html" lang="zh" hreflang="zh">中文</a> <a href="/ja/financer.html" lang="ja" hreflang="ja">日本語</a></nav>
 
 <main>
-  <section class="row tool" aria-label="Endereço para doações">
-    <aside class="note">
-      <div><p>Com 1 tez, o serviço paga cerca de <strong id="per-tez">1.000</strong> certificações.</p><p id="rate">No fim de dezembro de 2026, 1 tez valia cerca de € 0,19.</p></div>
+  <section class="row tool ruled" aria-label="Endereço para doações">
+    <aside class="quote">
+      <p>Com 1 tez, o serviço paga cerca de <strong id="per-tez">1.000</strong> certificações.</p>
+      <p id="rate">No fim de dezembro de 2026, 1 tez valia cerca de € 0,19.</p>
     </aside>
     <div>
-      <div class="sheet">
+      <div class="card sheet">
         <p><strong id="credits">Consultando o saldo…</strong></p>
         <p>As doações devem ser enviadas para este endereço, na rede Tezos:</p>
         <p><code id="payer" class="hash">tz1bEciq2GRNjUXqwuF3XkzhHF3rRV4RVxZH</code></p>

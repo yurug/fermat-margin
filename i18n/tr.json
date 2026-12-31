@@ -3,8 +3,6 @@
  "Prouvez que votre travail existe aujourd’hui, sans le montrer.": "Çalışmanızın bugün var olduğunu, onu göstermeden kanıtlayın.",
  "Pour la recherche et les thèses. Sans compte à créer, et rien à payer : le service vit de dons.": "Araştırmalar ve doktora tezleri için. Hesap açmanız ya da ödeme yapmanız gerekmez: hizmet bağışlarla yürür.",
  "Votre document ne quitte jamais votre ordinateur.": "Belgeniz bilgisayarınızdan asla çıkmaz.",
- "<q>J’en ai découvert une démonstration véritablement merveilleuse que cette marge est trop étroite pour contenir.</q>": "<q>Bunun gerçekten harikulade bir ispatını buldum, ama bu kenar boşluğu onu sığdıramayacak kadar dar.</q>",
- "Fermat, vers 1637. On n’a jamais retrouvé cette démonstration.": "Fermat, 1637 dolayları. Bu ispat hiçbir zaman bulunamadı.",
  "Notariser": "Tarihi belgele",
  "Vérifier": "Doğrula",
  "Choisissez un fichier : article, code, preuve formelle, photo de vos notes. <strong>Il reste sur votre ordinateur.</strong>": "Bir dosya seçin: makale, kod, biçimsel ispat, notlarınızın fotoğrafı. <strong>Dosya bilgisayarınızda kalır.</strong>",
@@ -118,5 +116,12 @@
  "Les envois sont publics : tout le monde peut voir le montant et l’adresse de votre portefeuille.": "Gönderimler herkese açıktır: tutarı ve cüzdanınızın adresini herkes görebilir.",
  "Financer Fermat Margin : acheter quelques tez et les envoyer, pas à pas.": "Fermat Margin’e destek olun: adım adım birkaç tez (XTZ) satın alıp gönderin.",
  "Adresse du don": "Bağış adresi",
- "Une question, une erreur, une traduction à améliorer ? <a href=\"https://github.com/yurug/fermat-margin/issues\">Ouvrez une issue sur GitHub</a> ou écrivez à <a href=\"mailto:support@fermat-margin.eu\">support@fermat-margin.eu</a>.": "Bir sorunuz mu var, bir hata mı buldunuz, çeviriyi mi iyileştirmek istiyorsunuz? <a href=\"https://github.com/yurug/fermat-margin/issues\">GitHub’da bir issue açın</a> veya <a href=\"mailto:support@fermat-margin.eu\">support@fermat-margin.eu</a> adresine yazın."
+ "Une question, une erreur, une traduction à améliorer ? <a href=\"https://github.com/yurug/fermat-margin/issues\">Ouvrez une issue sur GitHub</a> ou écrivez à <a href=\"mailto:support@fermat-margin.eu\">support@fermat-margin.eu</a>.": "Bir sorunuz mu var, bir hata mı buldunuz, çeviriyi mi iyileştirmek istiyorsunuz? <a href=\"https://github.com/yurug/fermat-margin/issues\">GitHub’da bir issue açın</a> veya <a href=\"mailto:support@fermat-margin.eu\">support@fermat-margin.eu</a> adresine yazın.",
+ "La date prouvée s’inscrira ici.": "Kanıtlanan tarih buraya yazılacak.",
+ "Sur votre ordinateur": "Bilgisayarınızda",
+ "Dans le registre public": "Herkese açık kayıt defterinde",
+ "Seule l’empreinte sort de votre ordinateur.": "Bilgisayarınızdan yalnızca parmak izi çıkar.",
+ "<q>J’en ai découvert une démonstration véritablement merveilleuse que cette marge est trop étroite pour contenir.</q> Fermat, vers 1637. On n’a jamais retrouvé cette démonstration.": "<q>Bunun gerçekten harikulade bir ispatını buldum, ama bu kenar boşluğu onu sığdıramayacak kadar dar.</q> Fermat, 1637 dolayları. Bu ispat hiçbir zaman bulunamadı.",
+ "these.pdf": "doktora.pdf",
+ "these.pdf.recu.json": "doktora.pdf.recu.json"
 }

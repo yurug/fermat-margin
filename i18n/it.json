@@ -3,8 +3,6 @@
  "Prouvez que votre travail existe aujourd’hui, sans le montrer.": "Dimostri che il suo lavoro esiste oggi, senza mostrarlo.",
  "Pour la recherche et les thèses. Sans compte à créer, et rien à payer : le service vit de dons.": "Per la ricerca e le tesi. Nessun account da creare, niente da pagare: il servizio vive di donazioni.",
  "Votre document ne quitte jamais votre ordinateur.": "Il suo documento non lascia mai il suo computer.",
- "<q>J’en ai découvert une démonstration véritablement merveilleuse que cette marge est trop étroite pour contenir.</q>": "<q>Dispongo di una meravigliosa dimostrazione di questo teorema, che non può essere contenuta nel margine troppo stretto della pagina.</q>",
- "Fermat, vers 1637. On n’a jamais retrouvé cette démonstration.": "Fermat, verso il 1637. La dimostrazione non è mai stata ritrovata.",
  "Notariser": "Registra la data",
  "Vérifier": "Verifica",
  "Choisissez un fichier : article, code, preuve formelle, photo de vos notes. <strong>Il reste sur votre ordinateur.</strong>": "Scelga un file: un articolo, del codice, una dimostrazione formale, una foto dei suoi appunti. <strong>Resta sul suo computer.</strong>",
@@ -118,5 +116,12 @@
  "Les envois sont publics : tout le monde peut voir le montant et l’adresse de votre portefeuille.": "Gli invii sono pubblici: chiunque può vedere l’importo e l’indirizzo del suo wallet.",
  "Financer Fermat Margin : acheter quelques tez et les envoyer, pas à pas.": "Finanziare Fermat Margin: acquistare qualche tez e inviarli, passo per passo.",
  "Adresse du don": "Indirizzo per le donazioni",
- "Une question, une erreur, une traduction à améliorer ? <a href=\"https://github.com/yurug/fermat-margin/issues\">Ouvrez une issue sur GitHub</a> ou écrivez à <a href=\"mailto:support@fermat-margin.eu\">support@fermat-margin.eu</a>.": "Una domanda, un errore, una traduzione da migliorare? <a href=\"https://github.com/yurug/fermat-margin/issues\">Apra una issue su GitHub</a> o scriva a <a href=\"mailto:support@fermat-margin.eu\">support@fermat-margin.eu</a>."
+ "Une question, une erreur, une traduction à améliorer ? <a href=\"https://github.com/yurug/fermat-margin/issues\">Ouvrez une issue sur GitHub</a> ou écrivez à <a href=\"mailto:support@fermat-margin.eu\">support@fermat-margin.eu</a>.": "Una domanda, un errore, una traduzione da migliorare? <a href=\"https://github.com/yurug/fermat-margin/issues\">Apra una issue su GitHub</a> o scriva a <a href=\"mailto:support@fermat-margin.eu\">support@fermat-margin.eu</a>.",
+ "La date prouvée s’inscrira ici.": "La data provata comparirà qui.",
+ "Sur votre ordinateur": "Sul suo computer",
+ "Dans le registre public": "Nel registro pubblico",
+ "Seule l’empreinte sort de votre ordinateur.": "Solo l’impronta lascia il suo computer.",
+ "<q>J’en ai découvert une démonstration véritablement merveilleuse que cette marge est trop étroite pour contenir.</q> Fermat, vers 1637. On n’a jamais retrouvé cette démonstration.": "<q>Dispongo di una meravigliosa dimostrazione di questo teorema, che non può essere contenuta nel margine troppo stretto della pagina.</q> Fermat, verso il 1637. La dimostrazione non è mai stata ritrovata.",
+ "these.pdf": "tesi.pdf",
+ "these.pdf.recu.json": "tesi.pdf.recu.json"
 }

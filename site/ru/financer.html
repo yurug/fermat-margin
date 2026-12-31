@@ -23,24 +23,27 @@
 <script type="module" src="/financer.js"></script>
 </head>
 <body>
-<header class="row">
-  <div>
+<header class="row ruled">
+  <div class="bar">
     <p class="name"><a href="./">Fermat Margin</a></p>
-    <nav class="langs"><a href="/financer.html" lang="fr" hreflang="fr">Français</a> <a href="/en/financer.html" lang="en" hreflang="en">English</a> <a href="/de/financer.html" lang="de" hreflang="de">Deutsch</a> <a href="/es/financer.html" lang="es" hreflang="es">Español</a> <a href="/it/financer.html" lang="it" hreflang="it">Italiano</a> <a href="/pt/financer.html" lang="pt" hreflang="pt">Português</a> <a href="/tr/financer.html" lang="tr" hreflang="tr">Türkçe</a> <a href="/ru/financer.html" lang="ru" hreflang="ru" aria-current="page">Русский</a> <a href="/ar/financer.html" lang="ar" hreflang="ar">العربية</a> <a href="/zh/financer.html" lang="zh" hreflang="zh">中文</a> <a href="/ja/financer.html" lang="ja" hreflang="ja">日本語</a></nav>
+    <div><button class="lang" popovertarget="langs">Русский</button></div>
   </div>
+  <div></div>
   <div>
     <h1>Поддержите работу сервиса.</h1>
     <p class="lead">Знать, как устроен блокчейн, не нужно. Мы всё объясняем шаг за шагом.</p>
   </div>
 </header>
+<nav class="langs" id="langs" popover><a href="/financer.html" lang="fr" hreflang="fr">Français</a> <a href="/en/financer.html" lang="en" hreflang="en">English</a> <a href="/de/financer.html" lang="de" hreflang="de">Deutsch</a> <a href="/es/financer.html" lang="es" hreflang="es">Español</a> <a href="/it/financer.html" lang="it" hreflang="it">Italiano</a> <a href="/pt/financer.html" lang="pt" hreflang="pt">Português</a> <a href="/tr/financer.html" lang="tr" hreflang="tr">Türkçe</a> <a href="/ru/financer.html" lang="ru" hreflang="ru" aria-current="page">Русский</a> <a href="/ar/financer.html" lang="ar" hreflang="ar">العربية</a> <a href="/zh/financer.html" lang="zh" hreflang="zh">中文</a> <a href="/ja/financer.html" lang="ja" hreflang="ja">日本語</a></nav>
 
 <main>
-  <section class="row tool" aria-label="Адрес для пожертвований">
-    <aside class="note">
-      <div><p>На 1 tez сервис может зафиксировать дату примерно <strong id="per-tez">1000</strong> файлов.</p><p id="rate">В конце декабря 2026 года 1 tez стоил около 0,19 €.</p></div>
+  <section class="row tool ruled" aria-label="Адрес для пожертвований">
+    <aside class="quote">
+      <p>На 1 tez сервис может зафиксировать дату примерно <strong id="per-tez">1000</strong> файлов.</p>
+      <p id="rate">В конце декабря 2026 года 1 tez стоил около 0,19 €.</p>
     </aside>
     <div>
-      <div class="sheet">
+      <div class="card sheet">
         <p><strong id="credits">Узнаём баланс…</strong></p>
         <p>Пожертвования отправляйте на этот адрес в сети Tezos:</p>
         <p><code id="payer" class="hash">tz1bEciq2GRNjUXqwuF3XkzhHF3rRV4RVxZH</code></p>
