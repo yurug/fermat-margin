@@ -21,6 +21,7 @@ export default {
   absent: '在区块链上没有找到与此回执对应的记录。',
   checking: '正在验证……',
   valid: (date) => `证明有效：此文件在${date}已经存在。`,
+  note: '与文件一同标注日期的备注：',
   source: '日期是刚刚从公共账本中读取的，并非取自回执。',
   credits: (balance, n) => `余额：${balance}。还可支付的存证次数：${n}。`,
   empty: '账户余额已用尽：没有新的捐款，就无法继续存证。',

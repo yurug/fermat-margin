@@ -21,6 +21,7 @@ export default {
   absent: 'Nessuna iscrizione trovata sulla blockchain per questa ricevuta.',
   checking: 'Verifica in corso…',
   valid: (date) => `Prova valida: questo file esisteva in data ${date}.`,
+  note: 'Nota datata insieme al file:',
   source: 'La data è stata letta in questo momento nel registro pubblico, non nella ricevuta.',
   credits: (balance, n) => `Saldo: ${balance}. Date che può ancora registrare: ${n}.`,
   empty: 'Il conto è vuoto: senza una nuova donazione non è più possibile registrare altre date.',

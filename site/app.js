@@ -65,6 +65,15 @@ function fingerprint(hex) {
   return span;
 }
 
+function noteLine(note) {
+  const line = document.createDocumentFragment();
+  const text = document.createElement('bdi'); // the note may be in a language of another direction
+  text.className = 'noted';
+  text.textContent = note;
+  line.append(`${t.note} `, text);
+  return line;
+}
+
 async function busy(button, out, message, action) {
   button.disabled = true;
   inMargin(null);
@@ -160,19 +169,22 @@ async function persist(action, attempts = 4) {
   }
 }
 
-// One salt per chosen file: after a network failure, a new attempt finds the same entry again.
+// One salt per chosen file and note: after a network failure, a new attempt finds the same entry again.
 let salt;
-const nFile = picker('n-file', () => { salt = null; $('n-go').disabled = !nFile.files[0]; $('n-out').replaceChildren(); inMargin(null); });
+const restart = () => { salt = null; $('n-go').disabled = !nFile.files[0]; $('n-out').replaceChildren(); inMargin(null); };
+const nFile = picker('n-file', restart);
+$('n-note').addEventListener('input', restart);
 
 $('n-go').addEventListener('click', () => busy($('n-go'), $('n-out'), t.recording, async () => {
   const file = nFile.files[0];
-  salt ??= crypto.getRandomValues(new Uint8Array(32));
+  const s = (salt ??= crypto.getRandomValues(new Uint8Array(32)));
+  const note = $('n-note').value.trim() || undefined; // left out of the receipt when empty
   const fileHash = await hashFile(file);
-  const commitment = await commit(salt, fileHash);
+  const commitment = await commit(s, fileHash, note);
   const { date, operation } = await persist(() => inscribe(commitment));
 
   const receipt = {
-    version: 1, file: file.name, sha256: toHex(fileHash), salt: toHex(salt), commitment: toHex(commitment),
+    version: note ? 2 : 1, file: file.name, note, sha256: toHex(fileHash), salt: toHex(s), commitment: toHex(commitment),
     date: date.toISOString(), network: config.network, contract: config.contract, operation,
   };
   const url = URL.createObjectURL(new Blob([JSON.stringify(receipt, null, 2)], { type: 'application/json' }));
@@ -203,6 +215,7 @@ $('v-go').addEventListener('click', () => busy($('v-go'), $('v-out'), t.checking
   inMargin(r.date);
   count('verified');
   show($('v-out'), 'ok', t.valid(when(r.date)),
+    ...(receipt.note ? [noteLine(receipt.note)] : []),
     t.source,
     operationLink(receipt.operation));
 }));

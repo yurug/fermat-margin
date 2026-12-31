@@ -8,7 +8,10 @@ Il faut le fichier, son reçu, et un nœud Etherlink qui expose l’interface Mi
 
    ```sh
    salt=$(jq -r .salt recu.json)
-   { printf %s "$salt" | xxd -r -p; sha256sum < fichier | cut -c1-64 | xxd -r -p; } | sha256sum
+   { printf %s "$salt" | xxd -r -p
+     sha256sum < fichier | cut -c1-64 | xxd -r -p
+     if jq -e 'has("note")' recu.json > /dev/null; then jq -j .note recu.json | sha256sum | cut -c1-64 | xxd -r -p; fi
+   } | sha256sum
    ```
 
 2. La chercher dans le contrat. Il doit être celui de [`site/config.js`](site/config.js), et non

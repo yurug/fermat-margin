@@ -99,6 +99,10 @@ q:lang(fr) { quotes: '«\202F' '\202F»'; }
 .drop:focus-within { outline: 3px solid var(--red); outline-offset: 2px; }
 .drop:has(:disabled) { opacity: .55; }
 .drop input { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer; }
+.field { margin-bottom: 1.25rem; }
+.field input { display: block; width: 100%; margin: .3rem 0; padding: .5rem .75rem; font: inherit; color: inherit; background: none; border: 1px solid var(--soft); border-radius: 6px; }
+.field p { color: var(--soft); font-size: 1.0625rem; line-height: 1.45; }
+.noted { font-weight: 600; overflow-wrap: anywhere; }
 .go { display: inline-block; font: inherit; font-weight: 600; padding: .65rem 1.75rem; color: var(--page); background: var(--ink); border: 0; border-radius: 6px; text-decoration: none; cursor: pointer; }
 .go:hover:enabled, a.go:hover { box-shadow: 0 0 0 3px var(--line); }
 .go:disabled { color: var(--soft); background: var(--rule); cursor: default; }

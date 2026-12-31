@@ -21,6 +21,7 @@ export default {
   absent: 'Bu makbuz için blokzincirinde kayıt bulunamadı.',
   checking: 'Doğrulanıyor…',
   valid: (date) => `Kanıt geçerli. Bu dosyanın var olduğu tarih: ${date}.`,
+  note: 'Dosyayla birlikte tarihlenen not:',
   source: 'Tarih, makbuzdan değil, az önce herkese açık kayıt defterinden okundu.',
   credits: (balance, n) => `Bakiye: ${balance}. Tarihi belgelenebilecek dosya sayısı: ${n}.`,
   empty: 'Hesap boş: yeni bir bağış olmadan artık tarih belgelenemez.',

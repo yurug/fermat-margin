@@ -21,6 +21,7 @@ export default {
   absent: 'No entry was found on the blockchain for this receipt.',
   checking: 'Verifying…',
   valid: (date) => `Valid proof: this file existed on ${date}.`,
+  note: 'Note dated with the file:',
   source: 'The date was read just now in the public register, not in the receipt.',
   credits: (balance, n) => `Balance: ${balance}. Notarizations it can pay for: ${n}.`,
   empty: 'The account is empty: no more notarizations are possible without a new donation.',

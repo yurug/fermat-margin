@@ -52,6 +52,11 @@
       <div role="tabpanel" id="p-notarize" aria-labelledby="tab-notarize">
         <p>Bir dosya seçin: makale, kod, biçimsel ispat, notlarınızın fotoğrafı. <strong>Dosya bilgisayarınızda kalır.</strong></p>
         <label class="drop"><input type="file" id="n-file"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/></svg><span>Bir dosya seçin veya buraya bırakın</span></label>
+        <div class="field">
+          <label for="n-note">Not ekleyin (isteğe bağlı)</label>
+          <input id="n-note" maxlength="200" autocomplete="off" aria-describedby="n-note-hint" dir="auto">
+          <p id="n-note-hint">Örneğin “3. bölüm, danışmanıma gönderilen sürüm”. Not, dosyayla birlikte tarihlenir ve bilgisayarınızdaki makbuzda saklanır.</p>
+        </div>
         <button class="go" id="n-go" disabled>Bu dosyanın tarihini belgele</button>
         <div id="n-out" class="out" role="status"></div>
       </div>

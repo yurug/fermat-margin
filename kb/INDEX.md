@@ -11,9 +11,10 @@ this page is the whole specification. Risks are in [risks.md](risks.md).
 
 ## Formats
 
-- `commitment = SHA-256(salt || SHA-256(file))`, `salt` = 32 random bytes.
+- `commitment = SHA-256(salt || SHA-256(file))`, `salt` = 32 random bytes. With a note (receipt version 2):
+  `SHA-256(salt || SHA-256(file) || SHA-256(UTF-8 note))`. The lengths differ, so one form never passes for the other.
 - Contract storage: `big_map bytes timestamp`, commitment to block time.
-- Receipt (JSON): `version, file, sha256, salt, commitment, date, network, contract, operation`.
+- Receipt (JSON): `version, file, note (optional), sha256, salt, commitment, date, network, contract, operation`.
 - Relay: `POST /` with `{"commitment": "<64 hex>"}` returns `{"operation": "o..." | null}`.
 
 ## Properties
@@ -24,7 +25,7 @@ this page is the whole specification. Risks are in [risks.md](risks.md).
 | P2 | The contract accepts only 32-byte commitments, from anyone. It has no admin | `test/contract.test.mjs` |
 | P3 | The file, its name and its plain hash never leave the browser. Only the commitment does, and the anonymous events of P11 | `test/core.test.mjs`, end-to-end test |
 | P4 | Verification uses the date on chain and the contract in `site/config.js`, never those in the receipt | `test/core.test.mjs` |
-| P5 | A changed file or receipt never verifies | `test/core.test.mjs` |
+| P5 | A changed file never verifies, nor a receipt whose salt, commitment or note was changed, added or removed | `test/core.test.mjs` |
 | P6 | Verification needs neither the relay nor an indexer, only a Michelson RPC | end-to-end test |
 | P7 | The relay sends one operation at a time and stops at its daily limit | `test/relay.test.mjs` |
 | P8 | A flood of refused requests does not delay other users. At most 20 requests wait | `test/relay.test.mjs` |
@@ -36,6 +37,7 @@ this page is the whole specification. Risks are in [risks.md](risks.md).
 
 - It proves that a file existed at a date. It does not prove authorship or absence of AI. The page suggests signing the file with GPG first: this ties the file to a key, not the work to its author.
 - A lost receipt is a lost proof: nobody can recover the salt.
+- A note is dated with the file, but nothing shows that what it says is true. The relay never receives it.
 - The date comes from the Etherlink sequencer clock.
 - Every entry is signed by the relay: the chain does not say who notarized.
 - One person can notarize many versions, even contradictory ones, and show only one.

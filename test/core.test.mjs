@@ -1,5 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { commit, hashFile, keyHash, lookup, toHex, verify } from '../site/core.js';
 import { encodeKey } from './taquito-oracle.mjs';
 
@@ -38,6 +40,26 @@ test('P5: a changed file, salt or commitment does not verify', async () => {
   assert.equal((await verify(config, new Blob(['x']), r, chain(true))).status, 'file-mismatch');
   assert.equal((await verify(config, file, { ...r, salt: '00'.repeat(32) }, chain(true))).status, 'file-mismatch');
   assert.equal((await verify(config, file, { ...r, commitment: '00'.repeat(32) }, chain(true))).status, 'file-mismatch');
+});
+test('P5: a note is dated with the file: it cannot be changed, added or removed', async () => {
+  const note = 'chapitre 3 « final » ∀ε';
+  const noted = { ...await receipt(), note, commitment: toHex(await commit(salt, await hashFile(file), note)) };
+  const status = async (r) => (await verify(config, file, r, chain(true))).status;
+  assert.equal(await status(noted), 'ok');
+  assert.equal(await status({ ...noted, note: note + '.' }), 'file-mismatch');
+  assert.equal(await status({ ...noted, note: undefined }), 'file-mismatch');
+  for (const added of ['', 'mine']) assert.equal(await status({ ...await receipt(), note: added }), 'file-mismatch');
+  assert.equal(await status({ ...noted, note: 5 }), 'bad-receipt');
+});
+test('the guide computes the same commitments as the page', async () => {
+  const dir = mkdtempSync('/tmp/verify-');
+  const script = readFileSync(new URL('../VERIFY.md', import.meta.url), 'utf8').match(/```sh\n([\s\S]*?)```/)[1];
+  writeFileSync(`${dir}/file`, 'a marvelous proof');
+  for (const note of [undefined, 'chapitre 3 « final » ∀ε "x"\\n']) {
+    writeFileSync(`${dir}/receipt.json`, JSON.stringify({ salt: toHex(salt), note }));
+    const out = execFileSync('sh', ['-c', script], { cwd: dir, encoding: 'utf8' });
+    assert.equal(out.slice(0, 64), toHex(await commit(salt, await hashFile(file), note)));
+  }
 });
 test('P5: absent, malformed and RPC failure are never a success', async () => {
   assert.equal((await verify(config, file, await receipt(), chain(false))).status, 'absent');

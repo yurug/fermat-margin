@@ -127,5 +127,7 @@
  "Puis-je notariser sans faire confiance à ce site ?": "不信任本网站，也能存证吗？",
  "Oui. Le registre accepte une inscription de n’importe qui. Un <a href=\"https://github.com/yurug/fermat-margin/blob/main/NOTARISER.md\">guide pas à pas</a> montre comment calculer l’empreinte avec vos propres outils, puis comment l’envoyer au serveur qui paie pour vous, ou payer l’inscription vous-même. Il faut être à l’aise avec la ligne de commande.": "可以。账本接受任何人写入的记录。这份<a href=\"https://github.com/yurug/fermat-margin/blob/main/NOTARISER.md\">分步指南</a>（英文）说明如何用您自己的工具计算指纹，然后将它发送给替您付费的服务器，或自行支付写入费用。您需要熟悉命令行。",
  "Dans les deux cas, vous lisez vous-même la date dans le registre, et votre reçu se vérifie aussi sur ce site.": "无论采用哪种方式，您都亲自从账本中读取日期，您的回执也可以在本网站上验证。",
- "Ce registre est une blockchain, Tezos. Tout le monde peut le lire. Le programme qui le tient n’autorise personne à modifier ou à effacer une inscription.": "这个账本是一条区块链，名为Tezos，任何人都可以查阅。管理账本的程序不允许任何人修改或删除记录。"
+ "Ce registre est une blockchain, Tezos. Tout le monde peut le lire. Le programme qui le tient n’autorise personne à modifier ou à effacer une inscription.": "这个账本是一条区块链，名为Tezos，任何人都可以查阅。管理账本的程序不允许任何人修改或删除记录。",
+ "Ajouter une note (facultatif)": "添加备注（可选）",
+ "Par exemple « chapitre 3, version envoyée à mon directeur ». Elle est datée avec le fichier et gardée dans le reçu, sur votre ordinateur.": "例如“第3章，发给导师的版本”。备注会与文件一同标注日期，并保存在您电脑上的回执中。"
 }

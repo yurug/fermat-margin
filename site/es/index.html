@@ -52,6 +52,11 @@
       <div role="tabpanel" id="p-notarize" aria-labelledby="tab-notarize">
         <p>Elija un archivo: un artículo, código, una demostración formal, una foto de sus notas. <strong>Se queda en su ordenador.</strong></p>
         <label class="drop"><input type="file" id="n-file"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/></svg><span>Elija un archivo o suéltelo aquí</span></label>
+        <div class="field">
+          <label for="n-note">Añadir una nota (opcional)</label>
+          <input id="n-note" maxlength="200" autocomplete="off" aria-describedby="n-note-hint" dir="auto">
+          <p id="n-note-hint">Por ejemplo, «capítulo 3, versión enviada a mi director de tesis». Se fecha junto con el archivo y se guarda en el recibo, en su ordenador.</p>
+        </div>
         <button class="go" id="n-go" disabled>Certificar la fecha de este archivo</button>
         <div id="n-out" class="out" role="status"></div>
       </div>

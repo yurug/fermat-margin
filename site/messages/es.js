@@ -21,6 +21,7 @@ export default {
   absent: 'No se ha encontrado en la blockchain ninguna inscripción para este recibo.',
   checking: 'Verificando…',
   valid: (date) => `Prueba válida: este archivo existía el ${date}.`,
+  note: 'Nota fechada junto con el archivo:',
   source: 'La fecha se acaba de leer en el registro público, no en el recibo.',
   credits: (balance, n) => `Saldo: ${balance}. Certificaciones que puede pagar: ${n}.`,
   empty: 'La cuenta está vacía: no se puede certificar ninguna fecha más sin una nueva donación.',

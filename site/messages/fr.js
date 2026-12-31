@@ -21,6 +21,7 @@ export default {
   absent: 'Aucune inscription trouvée sur la blockchain pour ce reçu.',
   checking: 'Vérification…',
   valid: (date) => `Preuve valide : ce fichier existait le ${date}.`,
+  note: 'Note datée avec le fichier :',
   source: 'La date a été lue à l’instant dans le registre public, pas dans le reçu.',
   credits: (balance, n) => `Il reste ${balance}. Notarisations possibles : ${n}.`,
   empty: 'La caisse est vide : plus aucune notarisation n’est possible sans un nouveau don.',

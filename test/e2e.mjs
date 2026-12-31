@@ -104,11 +104,15 @@ try {
   writeFileSync(`${dir}/preuve secrète.tex`, secret);
   writeFileSync(`${dir}/changed.tex`, secret + '.');
   await page.setInputFiles('#n-file', `${dir}/preuve secrète.tex`);
+  const note = 'chapitre 3 « final » <b>∀ε</b>';
+  await page.fill('#n-note', note);
   dropReads = 1; // the network fails right after the entry: the receipt must not be lost
   const [download] = await Promise.all([page.waitForEvent('download', { timeout: 30000 }), page.click('#n-go')]);
   assert.equal(download.suggestedFilename(), 'preuve secrète.tex.recu.json');
   await download.saveAs(`${dir}/recu.json`);
   const receipt = JSON.parse(readFileSync(`${dir}/recu.json`, 'utf8'));
+
+  assert.deepEqual([receipt.version, receipt.note], [2, note]);
 
   await page.locator('#margin-date:not(.ghost)', { hasText: String(new Date().getFullYear()) }).waitFor();
   if (SHOTS) await page.waitForTimeout(800); // end of the margin animation
@@ -132,6 +136,7 @@ try {
     await page.locator('#v-out', { hasText: expected }).waitFor({ timeout: 8000 });
   };
   await check(`${dir}/preuve secrète.tex`, `${dir}/recu.json`, 'Preuve valide');
+  assert.equal(await page.textContent('#v-out .noted'), note);
   const op = 'oo8RXGZyKMCEfNn2w2Bjat6LMBhEhzyMTGEpLDXTzGaijqJ8wGb';
   for (const [operation, end] of [[op, op], ['../evil', CONTRACT]]) {
     writeFileSync(`${dir}/op.json`, JSON.stringify({ ...receipt, operation }));
@@ -140,6 +145,8 @@ try {
   }
   if (SHOTS) await page.screenshot({ path: `${SHOTS}/done.png` });
   assert.deepEqual(errors, []);
+  writeFileSync(`${dir}/forged.json`, JSON.stringify({ ...receipt, note: 'autre' }));
+  await check(`${dir}/preuve secrète.tex`, `${dir}/forged.json`, 'ne correspondent pas');
   await check(`${dir}/changed.tex`, `${dir}/recu.json`, 'ne correspondent pas');
   await check(`${dir}/changed.tex`, `${dir}/changed.tex`, 'illisible');
   rpcDown = true;

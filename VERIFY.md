@@ -8,7 +8,10 @@ You need the file, its receipt (`.recu.json`), and an Etherlink node that serves
 
    ```sh
    salt=$(jq -r .salt receipt.json)
-   { printf %s "$salt" | xxd -r -p; sha256sum < file | cut -c1-64 | xxd -r -p; } | sha256sum
+   { printf %s "$salt" | xxd -r -p
+     sha256sum < file | cut -c1-64 | xxd -r -p
+     if jq -e 'has("note")' receipt.json > /dev/null; then jq -j .note receipt.json | sha256sum | cut -c1-64 | xxd -r -p; fi
+   } | sha256sum
    ```
 
 2. Look it up in the contract. It must be the contract in [`site/config.js`](site/config.js), not merely the one named in

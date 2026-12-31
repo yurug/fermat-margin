@@ -10,7 +10,9 @@ export const isHex32 = (s) => typeof s === 'string' && /^[0-9a-f]{64}$/.test(s);
 export const fromHex = (s) => Uint8Array.from(s.match(/../g), (x) => parseInt(x, 16));
 
 export const hashFile = async (file) => sha256(await file.arrayBuffer());
-export const commit = async (salt, fileHash) => sha256(concat(salt, fileHash));
+// A note, if there is one, is dated with the file: changing, adding or removing it changes the commitment.
+export const commit = async (salt, fileHash, note) =>
+  sha256(concat(salt, fileHash, note === undefined ? [] : await sha256(new TextEncoder().encode(note))));
 
 async function base58check(bytes) {
   const full = concat(bytes, (await sha256(await sha256(bytes))).slice(0, 4));
@@ -40,11 +42,11 @@ export async function lookup(config, commitment, fetchFn = fetch) {
 
 // status: 'ok' | 'bad-receipt' | 'other-contract' | 'file-mismatch' | 'absent'
 export async function verify(config, file, receipt, fetchFn = fetch) {
-  if (!receipt || !isHex32(receipt.salt)) return { status: 'bad-receipt' };
+  if (!receipt || !isHex32(receipt.salt) || !['undefined', 'string'].includes(typeof receipt.note)) return { status: 'bad-receipt' };
   if (receipt.contract !== config.contract || receipt.network !== config.network)
     return { status: 'other-contract' };
   const fileHash = await hashFile(file);
-  const commitment = await commit(fromHex(receipt.salt), fileHash);
+  const commitment = await commit(fromHex(receipt.salt), fileHash, receipt.note);
   if (toHex(commitment) !== receipt.commitment) return { status: 'file-mismatch' };
   const date = await lookup(config, commitment, fetchFn);
   return date ? { status: 'ok', date } : { status: 'absent' };

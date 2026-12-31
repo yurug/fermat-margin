@@ -52,6 +52,11 @@
       <div role="tabpanel" id="p-notarize" aria-labelledby="tab-notarize">
         <p>ファイルを選んでください。論文、コード、形式的証明、ノートの写真など、何でもかまいません。<strong>ファイルはお使いのコンピューターから出ません。</strong></p>
         <label class="drop"><input type="file" id="n-file"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/></svg><span>ファイルを選択、またはここにドロップ</span></label>
+        <div class="field">
+          <label for="n-note">メモを追加（任意）</label>
+          <input id="n-note" maxlength="200" autocomplete="off" aria-describedby="n-note-hint" dir="auto">
+          <p id="n-note-hint">例：「第3章、指導教員に送った版」。メモはファイルと一緒に日付が付けられ、お使いのコンピューター上の受領証に保存されます。</p>
+        </div>
         <button class="go" id="n-go" disabled>このファイルにタイムスタンプを付ける</button>
         <div id="n-out" class="out" role="status"></div>
       </div>

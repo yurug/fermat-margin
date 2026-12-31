@@ -21,6 +21,7 @@ export default {
   absent: 'Zu diesem Beleg wurde kein Eintrag in der Blockchain gefunden.',
   checking: 'Wird geprüft…',
   valid: (date) => `Gültiger Nachweis: Diese Datei existierte am ${date}.`,
+  note: 'Mit der Datei datierte Notiz:',
   source: 'Das Datum wurde soeben im öffentlichen Register gelesen, nicht im Beleg.',
   credits: (balance, n) => `Guthaben: ${balance}. Damit bezahlbare Zeitstempel: ${n}.`,
   empty: 'Das Konto ist leer: Ohne eine neue Spende sind keine weiteren Zeitstempel möglich.',
