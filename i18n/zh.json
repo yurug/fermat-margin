@@ -118,5 +118,5 @@
  "Les envois sont publics : tout le monde peut voir le montant et l’adresse de votre portefeuille.": "转账是公开的：任何人都能看到金额和您的钱包地址。",
  "Financer Fermat Margin : acheter quelques tez et les envoyer, pas à pas.": "资助Fermat Margin：购买少量tez并发送，每一步都有说明。",
  "Adresse du don": "捐款地址",
- "Une question, une erreur, une traduction à améliorer ? <a href=\"https://github.com/yurug/fermat-margin/issues\">Ouvrez une issue sur GitHub</a> ou écrivez à <a href=\"mailto:yann.regisgianas@gmail.com\">yann.regisgianas@gmail.com</a>.": "有疑问、发现错误或想改进译文？请<a href=\"https://github.com/yurug/fermat-margin/issues\">在 GitHub 上提交 issue</a>，或发送邮件至 <a href=\"mailto:yann.regisgianas@gmail.com\">yann.regisgianas@gmail.com</a>。"
+ "Une question, une erreur, une traduction à améliorer ? <a href=\"https://github.com/yurug/fermat-margin/issues\">Ouvrez une issue sur GitHub</a> ou écrivez à <a href=\"mailto:support@fermat-margin.eu\">support@fermat-margin.eu</a>.": "有疑问、发现错误或想改进译文？请<a href=\"https://github.com/yurug/fermat-margin/issues\">在 GitHub 上提交 issue</a>，或发送邮件至 <a href=\"mailto:support@fermat-margin.eu\">support@fermat-margin.eu</a>。"
 }
