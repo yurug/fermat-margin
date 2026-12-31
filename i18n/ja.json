@@ -18,7 +18,6 @@
  "Essayez : modifiez une seule lettre.": "1文字だけ変えて試してみてください。",
  "Voici l’empreinte de cette phrase.": "これが上の文の指紋です。",
  "L’empreinte est inscrite, avec la date, dans un registre public": "指紋が日付とともに公開台帳に記録されます",
- "Ce registre est une blockchain, Tezos. Tout le monde peut le lire. Le programme qui le tient n’autorise personne à modifier ou à effacer une inscription, pas même nous.": "この台帳は、Tezosというブロックチェーンです。誰でも閲覧できます。台帳を管理するプログラムは、記録の変更や削除を誰にも許しません。私たちにもできません。",
  "Vous gardez le fichier et un reçu": "ファイルと受領証を保管します",
  "Le jour venu, vous les confiez à la personne à convaincre. Elle recalcule l’empreinte, la retrouve dans le registre et y lit la date. Elle n’a pas à vous croire sur parole.": "必要になったら、この2つを、納得してもらいたい相手に渡します。相手は指紋を計算し直し、台帳でその指紋を探して日付を確認します。あなたの言葉をそのまま信じてもらう必要はありません。",
  "Ce que vaut la preuve": "この証明の効力",
@@ -127,5 +126,6 @@
  "La page compte aussi ses visites : elle nous signale qu’elle est ouverte, dans quelle langue, et si une preuve vient d’être vérifiée. Nous n’en gardons que des totaux par jour, sans cookie, sans identifiant et sans adresse IP.": "このページは訪問数も数えています。ページが開かれたこと、その言語、証明が検証されたことだけを私たちに知らせます。保存するのは1日ごとの合計のみで、Cookie、識別子、IPアドレスは使いません。",
  "Puis-je notariser sans faire confiance à ce site ?": "このサイトを信頼せずにタイムスタンプを付けられますか？",
  "Oui. Le registre accepte une inscription de n’importe qui. Un <a href=\"https://github.com/yurug/fermat-margin/blob/main/NOTARISER.md\">guide pas à pas</a> montre comment calculer l’empreinte avec vos propres outils, puis comment l’envoyer au serveur qui paie pour vous, ou payer l’inscription vous-même. Il faut être à l’aise avec la ligne de commande.": "はい。台帳は誰からの記録も受け付けます。<a href=\"https://github.com/yurug/fermat-margin/blob/main/NOTARISER.md\">手順ガイド</a>（英語）では、ご自身のツールで指紋を計算し、それを費用を負担するサーバーに送る方法と、記録の費用を自分で支払う方法を説明しています。コマンドラインの操作に慣れている必要があります。",
- "Dans les deux cas, vous lisez vous-même la date dans le registre, et votre reçu se vérifie aussi sur ce site.": "どちらの場合も、台帳の日付はご自身で読み取ります。受領証はこのサイトでも検証できます。"
+ "Dans les deux cas, vous lisez vous-même la date dans le registre, et votre reçu se vérifie aussi sur ce site.": "どちらの場合も、台帳の日付はご自身で読み取ります。受領証はこのサイトでも検証できます。",
+ "Ce registre est une blockchain, Tezos. Tout le monde peut le lire. Le programme qui le tient n’autorise personne à modifier ou à effacer une inscription.": "この台帳は、Tezosというブロックチェーンです。誰でも閲覧できます。台帳を管理するプログラムは、記録の変更や削除を誰にも許しません。"
 }
