@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Fermat Marginへの寄付：tezを少し買って送るまでを、一つずつ説明します。">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src https://michelson.etherlink.mainnet.octez.io https://api.tzkt.io; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Fermat Marginへの寄付の手順</title>
+<link rel="canonical" href="https://fermat-margin.eu/ja/financer.html">
+<link rel="alternate" hreflang="fr" href="https://fermat-margin.eu/financer.html">
+<link rel="alternate" hreflang="en" href="https://fermat-margin.eu/en/financer.html">
+<link rel="alternate" hreflang="de" href="https://fermat-margin.eu/de/financer.html">
+<link rel="alternate" hreflang="es" href="https://fermat-margin.eu/es/financer.html">
+<link rel="alternate" hreflang="it" href="https://fermat-margin.eu/it/financer.html">
+<link rel="alternate" hreflang="pt" href="https://fermat-margin.eu/pt/financer.html">
+<link rel="alternate" hreflang="tr" href="https://fermat-margin.eu/tr/financer.html">
+<link rel="alternate" hreflang="ru" href="https://fermat-margin.eu/ru/financer.html">
+<link rel="alternate" hreflang="ar" href="https://fermat-margin.eu/ar/financer.html">
+<link rel="alternate" hreflang="zh" href="https://fermat-margin.eu/zh/financer.html">
+<link rel="alternate" hreflang="ja" href="https://fermat-margin.eu/ja/financer.html">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M5 0v16' stroke='%23c8372d' stroke-width='2'/><path d='M8 5h6M8 9h6' stroke='%231b2a49' stroke-width='1.5'/></svg>">
+<link rel="stylesheet" href="/style.css">
+<script type="module" src="/financer.js"></script>
+</head>
+<body>
+<header class="row">
+  <div>
+    <p class="name"><a href="./">Fermat Margin</a></p>
+    <nav class="langs"><a href="/financer.html" lang="fr" hreflang="fr">Français</a> <a href="/en/financer.html" lang="en" hreflang="en">English</a> <a href="/de/financer.html" lang="de" hreflang="de">Deutsch</a> <a href="/es/financer.html" lang="es" hreflang="es">Español</a> <a href="/it/financer.html" lang="it" hreflang="it">Italiano</a> <a href="/pt/financer.html" lang="pt" hreflang="pt">Português</a> <a href="/tr/financer.html" lang="tr" hreflang="tr">Türkçe</a> <a href="/ru/financer.html" lang="ru" hreflang="ru">Русский</a> <a href="/ar/financer.html" lang="ar" hreflang="ar">العربية</a> <a href="/zh/financer.html" lang="zh" hreflang="zh">中文</a> <a href="/ja/financer.html" lang="ja" hreflang="ja" aria-current="page">日本語</a></nav>
+  </div>
+  <div>
+    <h1>これからのタイムスタンプを支えてください。</h1>
+    <p class="lead">ブロックチェーンの知識は必要ありません。手順を一つずつ説明します。</p>
+  </div>
+</header>
+
+<main>
+  <section class="row tool" aria-label="寄付用アドレス">
+    <aside class="note">
+      <div><p>1 tezで、約<strong id="per-tez">1,000</strong>件のタイムスタンプの費用をまかなえます。</p><p id="rate">2026年12月末の時点で、1 tezは約0.19ユーロでした。</p></div>
+    </aside>
+    <div>
+      <div class="sheet">
+        <p><strong id="credits">残高を読み込み中…</strong></p>
+        <p>寄付は、Tezosネットワークで次のアドレスに送ってください。</p>
+        <p><code id="payer" class="hash">tz1bEciq2GRNjUXqwuF3XkzhHF3rRV4RVxZH</code></p>
+        <button class="go" id="copy">アドレスをコピー</button>
+        <p>すでにtezをお持ちですか？ウォレットから送るだけで完了です。お持ちでない場合は、下の3つの手順に進んでください。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="row" aria-labelledby="t-words">
+    <h2 id="t-words">知っておきたい3つの言葉</h2>
+    <dl>
+      <dt>Tez</dt>
+      <dd>Tezosの通貨です。Tezosは、このサイトが台帳として使っているブロックチェーンです。取引プラットフォームでは、この通貨は「Tezos」または「XTZ」と表示されます。</dd>
+      <dt>ウォレット</dt>
+      <dd>tezを保管し、送るためのアプリです。銀行の口座番号のような、「tz」で始まるアドレスが割り当てられます。</dd>
+      <dt>プラットフォーム</dt>
+      <dd>ユーロなどの通貨でtezを販売する会社です。通常は本人確認があり、初回は時間がかかることがあります。</dd>
+    </dl>
+  </section>
+
+  <section class="row" aria-labelledby="t-steps">
+    <h2 id="t-steps">はじめての寄付</h2>
+    <ol class="steps">
+      <li>
+        <h3>ウォレットを作る</h3>
+        <p>Tezos用のオープンソースのウォレット、<a href="https://templewallet.com">Temple</a>をインストールします。ここでは、ブラウザー拡張機能について説明します。いちばん早い「Continue with Google」か、「新しいウォレットを作成」を選んでください。</p>
+        <p>Googleを使う場合は、暗号化されたバックアップがご自身のアカウントに保存されます。設定したパスワードを忘れないでください。使わない場合は、いくつかの単語からなる秘密のフレーズがTempleに表示されます。紙に書き留めてください。パスワードも秘密のフレーズも、決して誰にも教えないでください。次に、「tz」で始まるご自身のTezosアドレスをコピーします。</p>
+        <p>購入したtezを、私たちのアドレスに直接送らないのはなぜでしょうか。ほとんどの販売業者が、購入者本人のウォレットにしか送らないからです。</p>
+      </li>
+      <li>
+        <h3>tezを少し買う</h3>
+        <p>次のいずれかの方法を選んでください。どの方法でも、tezの送り先には<strong>ご自身の</strong>ウォレットのアドレスを指定します。</p>
+        <div class="ways">
+          <div>
+            <h4>ウォレットからカードで買う</h4>
+            <p>Templeで「Deposit」、続いて「Buy with Fiat」をクリックします。Tezos (XTZ)と、販売業者のMt Pelerin（スイスの会社）を選びます。ご自身のアドレスはすでに入力されています。</p>
+            <p>いちばん手短な方法です。Mt Pelerinは最低金額を示していません。確定する前に手数料を確認してください。</p>
+          </div>
+          <div>
+            <h4>Krakenで買う（銀行振込）</h4>
+            <p><a href="https://www.kraken.com/buy/xtz">Kraken</a>で口座を開き、ユーロを入金してTezos (XTZ)を購入し、ご自身のウォレットに<a href="https://support.kraken.com/articles/360048656092-how-to-withdraw-funds-from-your-kraken-account">出金</a>します。</p>
+            <p>出金手数料は0.4 tez <span data-tez="0.4">(€0.08)</span>です。カードで購入した後は、72時間出金できないことがあります。</p>
+          </div>
+          <div>
+            <h4>Bitvavoで買う</h4>
+            <p>オランダのプラットフォーム<a href="https://bitvavo.com/en">Bitvavo</a>でも、流れは同じです。ユーロを入金し、購入して、ご自身のウォレットに出金します。</p>
+            <p>購入は5ユーロからです。出金は、手数料が1.7 tez <span data-tez="1.7">(€0.32)</span>、最低額が5.4 tez <span data-tez="5.4">(€1.02)</span>です。</p>
+          </div>
+          <div>
+            <h4>Coinbaseで買う</h4>
+            <p>すでに口座をお持ちの方に便利です。<a href="https://www.coinbase.com/how-to-buy/tezos">Tezosを購入し</a>、Tezosネットワークを選んでご自身のウォレットに送ります。</p>
+            <p>手数料は送る前に表示されます。</p>
+          </div>
+        </div>
+        <p>手数料は2026年12月31日時点のもので、変わることがあります。私たちはこれらの会社と一切関係ありません。</p>
+      </li>
+      <li>
+        <h3>寄付を送る</h3>
+        <p>ウォレットで「送る」を選び、このページの上部でコピーしたアドレスを貼り付けて、金額を入力します。送金手数料のために、tezをほんの少し残しておいてください。</p>
+        <p>確定する前に、アドレスの最初と最後を見比べてください。送金は取り消せません。</p>
+        <p>寄付は1分以内に<a href="https://tzkt.io/tz1bEciq2GRNjUXqwuF3XkzhHF3rRV4RVxZH">Tezosの公開台帳</a>に表示されます。届いた寄付の合計が1.2 tez <span data-tez="1.2">(€0.23)</span>に達すると、1時間以内に上の残高に加算されます。</p>
+      </li>
+    </ol>
+  </section>
+
+  <section class="row" aria-labelledby="t-care">
+    <h2 id="t-care">寄付の前に</h2>
+    <ul class="plain">
+      <li>お住まいの地域で暗号資産の購入が認められていること、また販売業者がその地域でサービスを提供していることを確認してください。</li>
+      <li>寄付する分だけを購入してください。tezの価格は変動します。また、これは投資ではありません。</li>
+      <li>ウォレットのパスワードや秘密のフレーズは、決して人に教えないでください。この寄付のためにそれらを尋ねることは、誰にもありません。</li>
+      <li>寄付は返金できません。見返りはなく、税控除用の領収書も発行されません。</li>
+      <li>送金は公開されます。金額とあなたのウォレットのアドレスは、誰でも見ることができます。</li>
+    </ul>
+  </section>
+</main>
+
+<footer class="row">
+  <div class="end">
+    <p>自由ソフトウェアです。<a href="https://github.com/yurug/fermat-margin">ソースコードはGitHubにあります</a>。フランスの国立数学研究機関INSMIの科学評議会による<a href="https://csi.math.cnrs.fr/recommandations/2026-12-14/recommandations_doctorat.pdf">博士課程に関する提言</a>（フランス語、3.4節）に着想を得ていますが、同評議会とは関係ありません。</p>
+    <p>ご質問、誤りのご指摘、翻訳の改善案がありましたら、<a href="https://github.com/yurug/fermat-margin/issues">GitHub で issue を作成</a>するか、<a href="mailto:yann.regisgianas@gmail.com">yann.regisgianas@gmail.com</a> までメールでお知らせください。</p>
+  </div>
+</footer>
+</body>
+</html>

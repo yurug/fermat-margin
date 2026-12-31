@@ -2,17 +2,18 @@
 // Usage: SANDBOX=http://localhost:18545/tezlink KEY_FILE=... CONTRACT=KT1... BIG_MAP=0 node test/e2e.mjs
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
-import { readFileSync, mkdtempSync, writeFileSync } from 'node:fs';
+import { readFileSync, readdirSync, mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { chromium } from 'playwright';
 import config from '../site/config.js';
 
 const { SANDBOX, CONTRACT, BIG_MAP, PAYER, SHOTS } = process.env;
+const LANGS = readdirSync('i18n').map((f) => f.replace('.json', ''));
 const dir = mkdtempSync(`${tmpdir()}/fm-e2e-`);
 const relay = spawn('node', ['relay/dist/server.cjs'], { stdio: 'inherit', env: { ...process.env, PORT: '18080', L1_RPC: '', RPC: SANDBOX, ORIGIN: 'https://site.test', STATE_FILE: `${dir}/state.json` } });
 const browser = await chromium.launch({ channel: 'chrome' });
 try {
-  const page = await (await browser.newContext({ acceptDownloads: true, viewport: { width: 1100, height: 900 } })).newPage();
+  const page = await (await browser.newContext({ acceptDownloads: true, locale: 'fr-FR', viewport: { width: 1100, height: 900 } })).newPage();
   const errors = [], sent = [];
   let rpcDown = false, dropReads = 0;
   page.on('pageerror', (e) => errors.push(e.message));
@@ -42,7 +43,7 @@ try {
   await page.waitForFunction(() => document.getElementById('d-hash').textContent.length === 64);
   if (SHOTS) await page.screenshot({ path: `${SHOTS}/home.png`, fullPage: true });
   await page.fill('#d-text', 'Il existe une infinité de nombres premiers !');
-  await page.locator('#d-diff', { hasText: 'ont changé' }).waitFor();
+  await page.locator('#d-diff', { hasText: 'Caractères changés' }).waitFor();
 
   // The balance is read on chain; the help page works and copies the address.
   await page.locator('#credits', { hasText: /Il reste|caisse est vide/ }).waitFor({ state: 'attached' });
@@ -53,7 +54,7 @@ try {
   await help.route(`${config.rpc}/**`, (r) => r.fulfill({ json: '29792700', headers: { 'Access-Control-Allow-Origin': '*' } }));
   await help.route(`${config.quotes}`, quote);
   await help.goto('https://site.test/financer.html');
-  await help.locator('#credits', { hasText: /29,8 tez.*31\s360 notarisations/ }).waitFor();
+  await help.locator('#credits', { hasText: /29,8 tez.*31\s360/ }).waitFor();
   await help.locator('#rate', { hasText: '0,25' }).waitFor();
   await help.locator('[data-tez="0.4"]', { hasText: '0,10' }).waitFor();
   await help.click('#copy');
@@ -63,7 +64,28 @@ try {
   await help.setViewportSize({ width: 375, height: 800 });
   assert.ok(await help.evaluate(() => document.documentElement.scrollWidth <= 375), 'horizontal scroll on mobile (help)');
   if (SHOTS) await help.screenshot({ path: `${SHOTS}/financer-mobile.png`, fullPage: true });
+  // Every language: no error, texts filled by the scripts, no horizontal scroll, direction set.
+  for (const lang of LANGS) {
+    for (const p of ['', 'financer.html']) {
+      await help.goto(`https://site.test/${lang}/${p}`);
+      await help.locator('#credits', { hasText: /29[.,٫]8/ }).waitFor({ state: 'attached' });
+      assert.equal(await help.getAttribute('html', 'lang'), lang);
+      assert.ok(await help.evaluate(() => document.documentElement.scrollWidth <= 375), `horizontal scroll: ${lang}/${p}`);
+      if (SHOTS) { await help.setViewportSize({ width: 1100, height: 900 }); await help.screenshot({ path: `${SHOTS}/lang-${lang}-${p ? 'give' : 'home'}.png`, fullPage: true }); await help.setViewportSize({ width: 375, height: 800 }); }
+    }
+  }
   await help.close();
+
+  // A first visit goes to the browser's language; a choice of French is respected.
+  const de = await (await browser.newContext({ locale: 'de-AT' })).newPage();
+  await de.route('https://site.test/**', serve);
+  await de.route(/^https:\/\/(?!site\.test)/, (r) => r.abort());
+  await de.goto('https://site.test/#signer');
+  await de.waitForURL('https://site.test/de/#signer');
+  await de.click('.langs a[hreflang=fr]');
+  await de.waitForURL('https://site.test/?fr');
+  assert.equal(await de.getAttribute('html', 'lang'), 'fr');
+  await de.context().close();
   await page.click('#credits-faq summary');
   if (SHOTS) await page.locator('#credits-faq').screenshot({ path: `${SHOTS}/faq.png` });
 

@@ -1,13 +1,13 @@
 // Euro value of amounts in tez, at the current rate or, failing that, at the dated one in config.js.
 import config from './config.js';
+import { lang, t } from './i18n.js';
 
-const format = (n, digits) => n.toLocaleString('fr-FR', { minimumFractionDigits: digits, maximumFractionDigits: digits });
-
-export function euros(tez, rate) {
+// lang and cent are parameters because scripts/translate.mjs uses this function for every language.
+export function euros(tez, rate, l = lang, cent = t.cent) {
   const value = tez * rate;
-  if (value >= 100) return `${format(value, 0)}\u00a0€`;
-  if (value >= 0.01) return `${format(value, 2)}\u00a0€`;
-  return `${(value * 100).toLocaleString('fr-FR', { maximumSignificantDigits: 1 })}\u00a0centime`;
+  if (value < 0.01) return `${(value * 100).toLocaleString(l, { maximumSignificantDigits: 1 })}\u00a0${cent}`;
+  const digits = value >= 100 ? 0 : 2;
+  return value.toLocaleString(l, { style: 'currency', currency: 'EUR', minimumFractionDigits: digits, maximumFractionDigits: digits });
 }
 
 export async function rate(fetchFn = fetch) {

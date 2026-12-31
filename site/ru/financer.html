@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Поддержать Fermat Margin: купить несколько tez и отправить их, шаг за шагом.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src https://michelson.etherlink.mainnet.octez.io https://api.tzkt.io; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Поддержать Fermat Margin, шаг за шагом</title>
+<link rel="canonical" href="https://fermat-margin.eu/ru/financer.html">
+<link rel="alternate" hreflang="fr" href="https://fermat-margin.eu/financer.html">
+<link rel="alternate" hreflang="en" href="https://fermat-margin.eu/en/financer.html">
+<link rel="alternate" hreflang="de" href="https://fermat-margin.eu/de/financer.html">
+<link rel="alternate" hreflang="es" href="https://fermat-margin.eu/es/financer.html">
+<link rel="alternate" hreflang="it" href="https://fermat-margin.eu/it/financer.html">
+<link rel="alternate" hreflang="pt" href="https://fermat-margin.eu/pt/financer.html">
+<link rel="alternate" hreflang="tr" href="https://fermat-margin.eu/tr/financer.html">
+<link rel="alternate" hreflang="ru" href="https://fermat-margin.eu/ru/financer.html">
+<link rel="alternate" hreflang="ar" href="https://fermat-margin.eu/ar/financer.html">
+<link rel="alternate" hreflang="zh" href="https://fermat-margin.eu/zh/financer.html">
+<link rel="alternate" hreflang="ja" href="https://fermat-margin.eu/ja/financer.html">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M5 0v16' stroke='%23c8372d' stroke-width='2'/><path d='M8 5h6M8 9h6' stroke='%231b2a49' stroke-width='1.5'/></svg>">
+<link rel="stylesheet" href="/style.css">
+<script type="module" src="/financer.js"></script>
+</head>
+<body>
+<header class="row">
+  <div>
+    <p class="name"><a href="./">Fermat Margin</a></p>
+    <nav class="langs"><a href="/financer.html" lang="fr" hreflang="fr">Français</a> <a href="/en/financer.html" lang="en" hreflang="en">English</a> <a href="/de/financer.html" lang="de" hreflang="de">Deutsch</a> <a href="/es/financer.html" lang="es" hreflang="es">Español</a> <a href="/it/financer.html" lang="it" hreflang="it">Italiano</a> <a href="/pt/financer.html" lang="pt" hreflang="pt">Português</a> <a href="/tr/financer.html" lang="tr" hreflang="tr">Türkçe</a> <a href="/ru/financer.html" lang="ru" hreflang="ru" aria-current="page">Русский</a> <a href="/ar/financer.html" lang="ar" hreflang="ar">العربية</a> <a href="/zh/financer.html" lang="zh" hreflang="zh">中文</a> <a href="/ja/financer.html" lang="ja" hreflang="ja">日本語</a></nav>
+  </div>
+  <div>
+    <h1>Поддержите работу сервиса.</h1>
+    <p class="lead">Знать, как устроен блокчейн, не нужно. Мы всё объясняем шаг за шагом.</p>
+  </div>
+</header>
+
+<main>
+  <section class="row tool" aria-label="Адрес для пожертвований">
+    <aside class="note">
+      <div><p>На 1 tez сервис может зафиксировать дату примерно <strong id="per-tez">1000</strong> файлов.</p><p id="rate">В конце декабря 2026 года 1 tez стоил около 0,19 €.</p></div>
+    </aside>
+    <div>
+      <div class="sheet">
+        <p><strong id="credits">Узнаём баланс…</strong></p>
+        <p>Пожертвования отправляйте на этот адрес в сети Tezos:</p>
+        <p><code id="payer" class="hash">tz1bEciq2GRNjUXqwuF3XkzhHF3rRV4RVxZH</code></p>
+        <button class="go" id="copy">Скопировать адрес</button>
+        <p>У вас уже есть tez? Отправьте их из своего кошелька, и это всё. Если нет, выполните три шага ниже.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="row" aria-labelledby="t-words">
+    <h2 id="t-words">Три слова, которые нужно знать</h2>
+    <dl>
+      <dt>Tez</dt>
+      <dd>Валюта Tezos — блокчейна, который служит реестром для этого сайта. Торговые платформы называют её «Tezos» или «XTZ».</dd>
+      <dt>Кошелёк</dt>
+      <dd>Приложение, которое хранит ваши tez и позволяет их отправлять. Оно даёт вам адрес, похожий на номер банковского счёта; он начинается с «tz».</dd>
+      <dt>Платформа</dt>
+      <dd>Компания, которая продаёт tez за евро или другую валюту. Обычно она проверяет вашу личность; в первый раз это может занять время.</dd>
+    </dl>
+  </section>
+
+  <section class="row" aria-labelledby="t-steps">
+    <h2 id="t-steps">Ваше первое пожертвование</h2>
+    <ol class="steps">
+      <li>
+        <h3>Создайте кошелёк</h3>
+        <p>Установите <a href="https://templewallet.com">Temple</a>, кошелёк для Tezos с открытым исходным кодом. Здесь мы описываем его расширение для браузера. Выберите «Continue with Google» (это самый быстрый способ) или «Create a new Wallet».</p>
+        <p>Если вы выбрали Google, зашифрованная резервная копия хранится в вашем аккаунте: запомните придуманный пароль. В противном случае Temple покажет вам секретную фразу из нескольких слов: запишите её на бумаге. Никогда и никому не сообщайте ни пароль, ни фразу. Затем скопируйте свой адрес Tezos — тот, что начинается с «tz».</p>
+        <p>Почему нельзя сразу отправить купленные tez на наш адрес? Потому что большинство продавцов переводят их только на кошелёк, который принадлежит вам.</p>
+      </li>
+      <li>
+        <h3>Купите несколько tez</h3>
+        <p>Выберите один из этих способов. В любом случае укажите для получения tez адрес <strong>своего</strong> кошелька.</p>
+        <div class="ways">
+          <div>
+            <h4>Картой, прямо из кошелька</h4>
+            <p>В Temple нажмите «Deposit», затем «Buy with Fiat». Выберите Tezos (XTZ) и продавца Mt Pelerin, швейцарскую компанию. Ваш адрес уже подставлен.</p>
+            <p>Самый короткий путь. Mt Pelerin не указывает минимальную сумму; проверьте комиссию, прежде чем подтвердить покупку.</p>
+          </div>
+          <div>
+            <h4>Банковским переводом, на Kraken</h4>
+            <p>Откройте счёт на <a href="https://www.kraken.com/buy/xtz">Kraken</a>, внесите евро, купите Tezos (XTZ), а затем <a href="https://support.kraken.com/articles/360048656092-how-to-withdraw-funds-from-your-kraken-account">выведите их</a> на свой кошелёк.</p>
+            <p>Комиссия за вывод: 0,4 tez <span data-tez="0.4">(0,08 €)</span>. После покупки картой вывод может быть заблокирован на 72 часа.</p>
+          </div>
+          <div>
+            <h4>На Bitvavo</h4>
+            <p>Так же и на <a href="https://bitvavo.com/en">Bitvavo</a>, нидерландской платформе: внесите евро, купите tez, выведите их на свой кошелёк.</p>
+            <p>Покупка от 5 €. Вывод: комиссия 1,7 tez <span data-tez="1.7">(0,32 €)</span>, минимум 5,4 tez <span data-tez="5.4">(1,02 €)</span>.</p>
+          </div>
+          <div>
+            <h4>На Coinbase</h4>
+            <p>Удобно, если у вас там уже есть счёт: <a href="https://www.coinbase.com/how-to-buy/tezos">купите Tezos</a>, а затем отправьте на свой кошелёк, выбрав сеть Tezos.</p>
+            <p>Комиссия показывается до отправки.</p>
+          </div>
+        </div>
+        <p>Тарифы указаны на 31 декабря 2026 года; они меняются. С этими компаниями мы никак не связаны.</p>
+      </li>
+      <li>
+        <h3>Отправьте пожертвование</h3>
+        <p>В своём кошельке выберите «Send», вставьте адрес, скопированный вверху этой страницы, и укажите сумму. Оставьте небольшую долю tez на комиссию за отправку.</p>
+        <p>Прежде чем подтвердить, сверьте начало и конец адреса: отменить перевод нельзя.</p>
+        <p>Меньше чем через минуту ваше пожертвование появится <a href="https://tzkt.io/tz1bEciq2GRNjUXqwuF3XkzhHF3rRV4RVxZH">в публичном реестре Tezos</a>. Как только сумма полученных пожертвований достигнет 1,2 tez <span data-tez="1.2">(0,23 €)</span>, она в течение часа прибавится к указанному выше балансу.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section class="row" aria-labelledby="t-care">
+    <h2 id="t-care">Прежде чем жертвовать</h2>
+    <ul class="plain">
+      <li>Убедитесь, что там, где вы живёте, покупать криптовалюту разрешено и что продавец там работает.</li>
+      <li>Покупайте ровно столько, сколько хотите пожертвовать: курс tez меняется, и это не инвестиция.</li>
+      <li>Никому не сообщайте пароль и секретную фразу своего кошелька. Для этого пожертвования их у вас никто не попросит.</li>
+      <li>Пожертвование не возвращается. Оно не даёт права ни на что-либо взамен, ни на документ для налогового вычета.</li>
+      <li>Переводы публичны: сумму и адрес вашего кошелька может увидеть каждый.</li>
+    </ul>
+  </section>
+</main>
+
+<footer class="row">
+  <div class="end">
+    <p>Свободная программа, <a href="https://github.com/yurug/fermat-margin">исходный код на GitHub</a>. Создана под влиянием <a href="https://csi.math.cnrs.fr/recommandations/2026-12-14/recommandations_doctorat.pdf">рекомендаций о подготовке диссертаций</a> (на французском языке, раздел 3.4) научного совета INSMI, французского национального института математики, но никак с ним не связана.</p>
+    <p>Есть вопрос, нашли ошибку, хотите улучшить перевод? <a href="https://github.com/yurug/fermat-margin/issues">Создайте issue на GitHub</a> или напишите на <a href="mailto:yann.regisgianas@gmail.com">yann.regisgianas@gmail.com</a>.</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="为您的研究证明日期，而不公开内容。">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src https://michelson.etherlink.mainnet.octez.io https://relais.fermat-margin.eu https://api.tzkt.io; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Fermat Margin：为研究成果证明日期，而不公开内容</title>
+<link rel="canonical" href="https://fermat-margin.eu/zh/">
+<link rel="alternate" hreflang="fr" href="https://fermat-margin.eu/">
+<link rel="alternate" hreflang="en" href="https://fermat-margin.eu/en/">
+<link rel="alternate" hreflang="de" href="https://fermat-margin.eu/de/">
+<link rel="alternate" hreflang="es" href="https://fermat-margin.eu/es/">
+<link rel="alternate" hreflang="it" href="https://fermat-margin.eu/it/">
+<link rel="alternate" hreflang="pt" href="https://fermat-margin.eu/pt/">
+<link rel="alternate" hreflang="tr" href="https://fermat-margin.eu/tr/">
+<link rel="alternate" hreflang="ru" href="https://fermat-margin.eu/ru/">
+<link rel="alternate" hreflang="ar" href="https://fermat-margin.eu/ar/">
+<link rel="alternate" hreflang="zh" href="https://fermat-margin.eu/zh/">
+<link rel="alternate" hreflang="ja" href="https://fermat-margin.eu/ja/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M5 0v16' stroke='%23c8372d' stroke-width='2'/><path d='M8 5h6M8 9h6' stroke='%231b2a49' stroke-width='1.5'/></svg>">
+<link rel="stylesheet" href="/style.css">
+<script type="module" src="/app.js"></script>
+</head>
+<body>
+<header class="row">
+  <div>
+    <p class="name">Fermat Margin</p>
+    <nav class="langs"><a href="/?fr" lang="fr" hreflang="fr">Français</a> <a href="/en/" lang="en" hreflang="en">English</a> <a href="/de/" lang="de" hreflang="de">Deutsch</a> <a href="/es/" lang="es" hreflang="es">Español</a> <a href="/it/" lang="it" hreflang="it">Italiano</a> <a href="/pt/" lang="pt" hreflang="pt">Português</a> <a href="/tr/" lang="tr" hreflang="tr">Türkçe</a> <a href="/ru/" lang="ru" hreflang="ru">Русский</a> <a href="/ar/" lang="ar" hreflang="ar">العربية</a> <a href="/zh/" lang="zh" hreflang="zh" aria-current="page">中文</a> <a href="/ja/" lang="ja" hreflang="ja">日本語</a></nav>
+  </div>
+  <div>
+    <h1>证明您的研究今天已经存在，而无需出示内容。</h1>
+    <p class="lead">面向科研与学位论文。无需注册，无需付费：本服务靠捐款维持。</p>
+    <p class="promise">您的文件绝不会离开您的电脑。</p>
+  </div>
+</header>
+
+<main>
+  <section class="row tool" aria-label="为文件存证或验证文件">
+    <aside class="note">
+      <p id="margin-date" class="stamp" hidden></p>
+      <div id="margin-quote">
+        <p><q>我确信已发现了一种美妙的证法，可惜这里空白的地方太小，写不下。</q></p>
+        <p>费马，约1637年。这个证明从未被找到。</p>
+      </div>
+    </aside>
+    <div>
+      <div class="tabs" role="tablist">
+        <button role="tab" id="tab-notarize" aria-controls="p-notarize" aria-selected="true">存证</button>
+        <button role="tab" id="tab-verify" aria-controls="p-verify" aria-selected="false" tabindex="-1">验证</button>
+      </div>
+
+      <div role="tabpanel" id="p-notarize" aria-labelledby="tab-notarize">
+        <p>选择一个文件：论文、代码、形式化证明或笔记照片。<strong>文件始终留在您的电脑上。</strong></p>
+        <label class="drop"><input type="file" id="n-file"><span>选择文件，或拖放到此处</span></label>
+        <button class="go" id="n-go" disabled>为此文件存证</button>
+        <div id="n-out" class="out" role="status"></div>
+      </div>
+
+      <div role="tabpanel" id="p-verify" aria-labelledby="tab-verify" hidden>
+        <p>您需要未经改动的原始文件及其回执。<strong>两者都留在您的电脑上。</strong></p>
+        <div class="pair">
+          <label class="drop"><input type="file" id="v-file"><span>原始文件</span></label>
+          <label class="drop"><input type="file" id="v-receipt" accept=".json,application/json"><span>对应的回执（以.recu.json结尾）</span></label>
+        </div>
+        <button class="go" id="v-go" disabled>验证此证明</button>
+        <div id="v-out" class="out" role="status"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="row" aria-labelledby="t-how">
+    <h2 id="t-how">工作原理</h2>
+    <ol class="steps">
+      <li>
+        <h3>浏览器计算文件的指纹</h3>
+        <p>指纹（即哈希值）是根据文件内容算出的一串字符，共64个。同一个文件的指纹始终相同，但无法由指纹还原出文件。</p>
+        <div class="demo">
+          <label for="d-text">试一试：只改动一个字。</label>
+          <input id="d-text" value="素数有无穷多个。" autocomplete="off" spellcheck="false">
+          <output id="d-hash" class="hash" for="d-text"></output>
+          <p id="d-diff" role="status">这是上面这句话的指纹。</p>
+        </div>
+      </li>
+      <li>
+        <h3>指纹连同日期写入公共账本</h3>
+        <p>这个账本是一条区块链，名为Tezos，任何人都可以查阅。管理账本的程序不允许任何人修改或删除记录，我们自己也不例外。</p>
+      </li>
+      <li>
+        <h3>您保管文件和回执</h3>
+        <p>需要证明时，把这两样交给您想说服的人。对方重新计算指纹，在账本中找到它，并读出日期，不必只听您的一面之词。</p>
+      </li>
+    </ol>
+  </section>
+
+  <section class="row" aria-labelledby="t-limits">
+    <h2 id="t-limits">这份证明有多大效力</h2>
+    <div>
+      <div class="pair">
+        <div>
+          <h3>它能证明</h3>
+          <p>这个文件最迟在所记录的日期就已存在，且内容分毫不差。</p>
+          <p class="more"><a href="#droit">它在法庭上的效力</a></p>
+        </div>
+        <div>
+          <h3>它不能证明</h3>
+          <ul>
+            <li>您是文件的作者（但您可以<a href="#signer">为文件签名</a>）；</li>
+            <li>文件的内容正确无误；</li>
+            <li>文件不是用人工智能撰写的；</li>
+            <li>您没有为其他版本存证，哪怕是相互矛盾的版本。</li>
+          </ul>
+        </div>
+      </div>
+      <p class="tip">撰写学位论文时，请为每个重要版本存证。一连串日期比单独一个日期更能说明研究的历程。</p>
+    </div>
+  </section>
+
+  <section class="row" aria-labelledby="t-faq">
+    <h2 id="t-faq">常见问题</h2>
+    <div>
+      <details>
+        <summary>我的文件会被发送到别处吗？</summary>
+        <p><strong>不会，绝对不会。</strong>浏览器在您的电脑上读取文件并计算指纹。无论是文件内容还是文件名，都不会传送给我们或其他任何人。</p>
+        <p>经由网络发出的，只有一个用随机数混淆过的指纹。由它无法还原出文件。</p>
+        <p>您可以亲自查证：存证时，打开浏览器开发者工具的“网络”标签页即可。代码是公开的，而且除了所需的三项服务之外，本页面禁止浏览器向任何地方发送数据。</p>
+      </details>
+      <details>
+        <summary>如果我改动了文件，或者丢失了回执，怎么办？</summary>
+        <p>证明随即失效，谁也无法重建。请把一份未经改动的文件副本与回执一起保存，例如放在您的Git仓库或备份中。请注意：打开文件后重新保存，往往就足以改变文件。</p>
+        <p>每有新版本，请再次存证。旧的证明对旧文件依然有效。</p>
+      </details>
+      <details>
+        <summary>怎样表明我是作者？</summary>
+        <div id="signer">
+          <p>存证之前先为文件签名，例如使用签名工具<a href="https://gnupg.org">GPG</a>（自由软件）：</p>
+          <pre>gpg --sign thesis.pdf</pre>
+          <p>然后为生成的文件<code>thesis.pdf.gpg</code>存证。它同时包含您的文件和签名，请与回执一起保存。</p>
+          <p>需要证明时，对方可以核验签名并取出文件：</p>
+          <pre>gpg --output thesis.pdf --decrypt thesis.pdf.gpg</pre>
+          <p>这证明您的密钥的持有者最迟在所记录的日期就已拥有并签署了这份文件。这并非绝对的证明，因为别人的成果也可以拿来签名。但在您之后签名的人，得到的日期会更晚。</p>
+          <p>此外，还需要让人确认这把密钥属于您。请现在就公布您的公钥，例如放在您的个人学术主页上。也请不要丢失私钥。</p>
+        </div>
+      </details>
+      <details>
+        <summary>别人能看到什么？</summary>
+        <p>一个指纹和一个日期。看不到文件、文件名，也看不到您的身份。</p>
+        <p>指纹中混入了一个随机数，这个随机数保存在回执里。因此，即使有人猜中了文件的内容，也无法知道它是否存证过。</p>
+      </details>
+      <details>
+        <summary>如果这个网站消失了怎么办？</summary>
+        <p>只要公共账本还在，您的证明就可以验证。<a href="https://github.com/yurug/fermat-margin/blob/main/VERIFY.md">不依赖本网站的验证方法</a>已随代码一同公布，请保存一份，与回执放在一起。</p>
+      </details>
+      <details>
+        <summary>这份证明在法庭上有什么效力？</summary>
+        <div id="droit">
+          <p>在欧盟，法院不得仅因它是电子形式，或并非出自经认可的服务商，就拒绝采纳。在其他地方，请查询当地法律的规定。有四个理由值得认真对待这份证明：</p>
+          <ul>
+            <li><strong>欧盟法律认可这类证据。</strong>eIDAS条例第41条对所有电子时间戳作了这样的规定；自2024年起，第45k条对<a href="https://data.consilium.europa.eu/doc/document/PE-68-2023-REV-1/en/pdf">电子账本</a>也作了同样的规定。</li>
+            <li><strong>法国已有法院采纳。</strong>2025年3月20日，<a href="https://www.legalis.net/jurisprudences/tribunal-judiciaire-de-marseille-1ere-ch-civile-jugement-du-20-mars-2025/">马赛司法法院（Tribunal judiciaire de Marseille）</a>认定，著作权已由“区块链时间戳的两份查证记录”（我们的译文）得到证明，尽管对方当事人对此提出异议。该案中，图稿的指纹曾被写入一条区块链，与本服务的做法相同。</li>
+            <li><strong>日期无法倒填。</strong>日期由Etherlink网络的运营方确定，指纹就记录在Tezos的这一部分。您和本网站都不能选择日期，账本的程序也不允许修改日期。</li>
+            <li><strong>专家可以重做全部验证。</strong>指纹采用公开标准SHA‑256：目前没有人知道如何造出两个指纹相同的不同文件。账本和代码都是公开的，验证也不依赖我们。</li>
+          </ul>
+          <p>它也有局限：证明力由法院自由评判。只有经认可的服务商签发的所谓“合格”时间戳才被推定为准确，本服务的时间戳不属于此类。马赛的判决是一审判决，而且该案中的记录还经过司法执达员查证。</p>
+          <p>为了让证据更充分，请<a href="#signer">为文件签名</a>，定期存证，并保留草稿和往来信件。如果事关重大，请由司法执达员或公证人对验证过程作出证明，并咨询律师：本页面不构成法律意见。</p>
+        </div>
+      </details>
+      <details id="credits-faq">
+        <summary>费用由谁承担？</summary>
+        <p>这并非没有成本：写入一个指纹约需0.001 tez <span data-tez="0.001">(0.02 欧分)</span>。tez是Tezos的货币。您无需付费，因为下面这个由捐款维持的账户会替您支付：</p>
+        <p><a class="hash" href="https://etherlink.tzkt.io/tz1bEciq2GRNjUXqwuF3XkzhHF3rRV4RVxZH">tz1bEciq2GRNjUXqwuF3XkzhHF3rRV4RVxZH</a></p>
+        <p><strong id="credits">正在读取余额……</strong></p>
+        <p>余额用尽后，服务就会停止。仅1 tez <span data-tez="1">(€0.19)</span>就可支付约一千次存证。<a href="financer.html">捐款支持（不懂区块链也没关系）</a></p>
+        <p>为了让每个人都能使用，每天的记录数量有上限。</p>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer class="row">
+  <div class="end">
+    <p>自由软件，<a href="https://github.com/yurug/fermat-margin">源代码见GitHub</a>。本项目受到法国国家数学科学研究所（INSMI）科学委员会<a href="https://csi.math.cnrs.fr/recommandations/2026-12-14/recommandations_doctorat.pdf">关于博士培养的建议</a>（法文，第3.4节）的启发，但与该委员会没有关联。</p>
+    <p>有疑问、发现错误或想改进译文？请<a href="https://github.com/yurug/fermat-margin/issues">在 GitHub 上提交 issue</a>，或发送邮件至 <a href="mailto:yann.regisgianas@gmail.com">yann.regisgianas@gmail.com</a>。</p>
+  </div>
+</footer>
+</body>
+</html>

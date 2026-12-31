@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Feche sus investigaciones sin revelarlas.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src https://michelson.etherlink.mainnet.octez.io https://relais.fermat-margin.eu https://api.tzkt.io; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Fermat Margin: fechar un trabajo de investigación sin revelarlo</title>
+<link rel="canonical" href="https://fermat-margin.eu/es/">
+<link rel="alternate" hreflang="fr" href="https://fermat-margin.eu/">
+<link rel="alternate" hreflang="en" href="https://fermat-margin.eu/en/">
+<link rel="alternate" hreflang="de" href="https://fermat-margin.eu/de/">
+<link rel="alternate" hreflang="es" href="https://fermat-margin.eu/es/">
+<link rel="alternate" hreflang="it" href="https://fermat-margin.eu/it/">
+<link rel="alternate" hreflang="pt" href="https://fermat-margin.eu/pt/">
+<link rel="alternate" hreflang="tr" href="https://fermat-margin.eu/tr/">
+<link rel="alternate" hreflang="ru" href="https://fermat-margin.eu/ru/">
+<link rel="alternate" hreflang="ar" href="https://fermat-margin.eu/ar/">
+<link rel="alternate" hreflang="zh" href="https://fermat-margin.eu/zh/">
+<link rel="alternate" hreflang="ja" href="https://fermat-margin.eu/ja/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M5 0v16' stroke='%23c8372d' stroke-width='2'/><path d='M8 5h6M8 9h6' stroke='%231b2a49' stroke-width='1.5'/></svg>">
+<link rel="stylesheet" href="/style.css">
+<script type="module" src="/app.js"></script>
+</head>
+<body>
+<header class="row">
+  <div>
+    <p class="name">Fermat Margin</p>
+    <nav class="langs"><a href="/?fr" lang="fr" hreflang="fr">Français</a> <a href="/en/" lang="en" hreflang="en">English</a> <a href="/de/" lang="de" hreflang="de">Deutsch</a> <a href="/es/" lang="es" hreflang="es" aria-current="page">Español</a> <a href="/it/" lang="it" hreflang="it">Italiano</a> <a href="/pt/" lang="pt" hreflang="pt">Português</a> <a href="/tr/" lang="tr" hreflang="tr">Türkçe</a> <a href="/ru/" lang="ru" hreflang="ru">Русский</a> <a href="/ar/" lang="ar" hreflang="ar">العربية</a> <a href="/zh/" lang="zh" hreflang="zh">中文</a> <a href="/ja/" lang="ja" hreflang="ja">日本語</a></nav>
+  </div>
+  <div>
+    <h1>Demuestre que su trabajo existe hoy, sin mostrarlo.</h1>
+    <p class="lead">Para la investigación y las tesis. Sin crear una cuenta y sin pagar nada: el servicio vive de donaciones.</p>
+    <p class="promise">Su documento nunca sale de su ordenador.</p>
+  </div>
+</header>
+
+<main>
+  <section class="row tool" aria-label="Certificar la fecha de un archivo o verificarla">
+    <aside class="note">
+      <p id="margin-date" class="stamp" hidden></p>
+      <div id="margin-quote">
+        <p><q>He descubierto para ello una demostración realmente maravillosa, pero este margen es demasiado estrecho para contenerla.</q></p>
+        <p>Fermat, hacia 1637. La demostración nunca se encontró.</p>
+      </div>
+    </aside>
+    <div>
+      <div class="tabs" role="tablist">
+        <button role="tab" id="tab-notarize" aria-controls="p-notarize" aria-selected="true">Certificar la fecha</button>
+        <button role="tab" id="tab-verify" aria-controls="p-verify" aria-selected="false" tabindex="-1">Verificar</button>
+      </div>
+
+      <div role="tabpanel" id="p-notarize" aria-labelledby="tab-notarize">
+        <p>Elija un archivo: un artículo, código, una demostración formal, una foto de sus notas. <strong>Se queda en su ordenador.</strong></p>
+        <label class="drop"><input type="file" id="n-file"><span>Elija un archivo o suéltelo aquí</span></label>
+        <button class="go" id="n-go" disabled>Certificar la fecha de este archivo</button>
+        <div id="n-out" class="out" role="status"></div>
+      </div>
+
+      <div role="tabpanel" id="p-verify" aria-labelledby="tab-verify" hidden>
+        <p>Hacen falta el archivo original, sin cambios, y su recibo. <strong>Ambos se quedan en su ordenador.</strong></p>
+        <div class="pair">
+          <label class="drop"><input type="file" id="v-file"><span>El archivo original</span></label>
+          <label class="drop"><input type="file" id="v-receipt" accept=".json,application/json"><span>Su recibo, terminado en .recu.json</span></label>
+        </div>
+        <button class="go" id="v-go" disabled>Verificar la prueba</button>
+        <div id="v-out" class="out" role="status"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="row" aria-labelledby="t-how">
+    <h2 id="t-how">Cómo funciona</h2>
+    <ol class="steps">
+      <li>
+        <h3>Su navegador calcula la huella digital del archivo</h3>
+        <p>Una huella digital es una serie de 64 caracteres calculada a partir del contenido. El mismo archivo da siempre la misma huella, pero la huella no permite reconstruir el archivo.</p>
+        <div class="demo">
+          <label for="d-text">Haga la prueba: cambie una sola letra.</label>
+          <input id="d-text" value="Hay infinitos números primos." autocomplete="off" spellcheck="false">
+          <output id="d-hash" class="hash" for="d-text"></output>
+          <p id="d-diff" role="status">Esta es la huella de la frase.</p>
+        </div>
+      </li>
+      <li>
+        <h3>La huella se inscribe, con la fecha, en un registro público</h3>
+        <p>Este registro es una blockchain (cadena de bloques), Tezos. Cualquiera puede leerlo. El programa que lo gestiona no permite a nadie modificar ni borrar una inscripción, ni siquiera a nosotros.</p>
+      </li>
+      <li>
+        <h3>Usted conserva el archivo y un recibo</h3>
+        <p>Llegado el momento, entregue ambos a la persona a quien deba convencer. Esa persona vuelve a calcular la huella, la encuentra en el registro y lee allí la fecha. No tiene que fiarse de su palabra.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section class="row" aria-labelledby="t-limits">
+    <h2 id="t-limits">Qué valor tiene la prueba</h2>
+    <div>
+      <div class="pair">
+        <div>
+          <h3>Demuestra</h3>
+          <p>que este archivo exacto existía, a más tardar, en la fecha inscrita.</p>
+          <p class="more"><a href="#droit">Qué valor tiene ante un juez</a></p>
+        </div>
+        <div>
+          <h3>No demuestra</h3>
+          <ul>
+            <li>que usted sea su autor (pero puede <a href="#signer">firmar el archivo</a>),</li>
+            <li>que su contenido sea correcto,</li>
+            <li>que se haya escrito sin IA,</li>
+            <li>que usted no haya certificado la fecha de otras versiones, incluso contradictorias.</li>
+          </ul>
+        </div>
+      </div>
+      <p class="tip">Para una tesis, certifique la fecha de cada versión importante. Una serie de fechas cuenta la historia de un trabajo mejor que una fecha aislada.</p>
+    </div>
+  </section>
+
+  <section class="row" aria-labelledby="t-faq">
+    <h2 id="t-faq">Preguntas frecuentes</h2>
+    <div>
+      <details>
+        <summary>¿Se envía mi documento a algún sitio?</summary>
+        <p><strong>No, nunca.</strong> Su navegador lee el archivo y calcula su huella ahí mismo. Ni el contenido ni el nombre del archivo se transmiten, ni a nosotros ni a nadie.</p>
+        <p>Por la red solo viaja una huella, mezclada con un número aleatorio. A partir de ella no se puede recuperar el documento.</p>
+        <p>Puede comprobarlo: abra la pestaña «Red» de las herramientas de desarrollo de su navegador mientras certifica una fecha. El código es público, y la página prohíbe al navegador enviar datos a otro lugar que no sean los tres servicios que necesita.</p>
+      </details>
+      <details>
+        <summary>¿Y si modifico el archivo o pierdo el recibo?</summary>
+        <p>La prueba deja de funcionar y nadie puede reconstruirla. Guarde una copia intacta del archivo junto con su recibo, por ejemplo en su repositorio Git o en sus copias de seguridad. Atención: a menudo basta con abrir un documento y volver a guardarlo para que cambie.</p>
+        <p>Certifique también la fecha de cada nueva versión. La prueba anterior sigue siendo válida con el archivo anterior.</p>
+      </details>
+      <details>
+        <summary>¿Cómo puedo mostrar que soy el autor o la autora?</summary>
+        <div id="signer">
+          <p>Firme el archivo antes de certificar su fecha, por ejemplo con <a href="https://gnupg.org">GPG</a>, un programa libre de firma digital:</p>
+          <pre>gpg --sign tesis.pdf</pre>
+          <p>Después, certifique la fecha del archivo obtenido, <code>tesis.pdf.gpg</code>. Contiene a la vez su documento y su firma: guárdelo con su recibo.</p>
+          <p>Llegado el momento, quien lo lea verifica la firma y recupera el documento:</p>
+          <pre>gpg --output tesis.pdf --decrypt tesis.pdf.gpg</pre>
+          <p>Esto demuestra que el titular de su clave tenía este documento, y lo había firmado, a más tardar en la fecha inscrita. No es una prueba absoluta: se puede firmar el trabajo de otra persona. Pero quien lo firmara después de usted tendría una fecha posterior.</p>
+          <p>También hace falta que se reconozca que la clave es suya. Publíquela desde ahora, por ejemplo en su página web profesional. Y no pierda su clave privada.</p>
+        </div>
+      </details>
+      <details>
+        <summary>¿Qué ven los demás?</summary>
+        <p>Una huella y una fecha. Ni el archivo, ni su nombre, ni la identidad de usted.</p>
+        <p>La huella se mezcla con un número aleatorio que se guarda en el recibo. Así, ni siquiera quien adivine el contenido de su archivo puede saber si se ha certificado su fecha.</p>
+      </details>
+      <details>
+        <summary>¿Y si este sitio desaparece?</summary>
+        <p>Sus pruebas se podrán verificar mientras exista el registro público. El <a href="https://github.com/yurug/fermat-margin/blob/main/VERIFY.md">método para verificar sin este sitio</a> está publicado junto con el código: guarde una copia con sus recibos.</p>
+      </details>
+      <details>
+        <summary>¿Qué valor tiene esta prueba ante un juez?</summary>
+        <div id="droit">
+          <p>En la Unión Europea, un juez no puede rechazarla por el mero hecho de ser electrónica o de no proceder de un prestador autorizado. En otros lugares, consulte lo que dice su derecho. Cuatro razones para tomarla en serio:</p>
+          <ul>
+            <li><strong>El derecho europeo la admite.</strong> El Reglamento eIDAS lo dice de todo sello de tiempo electrónico (artículo 41) y, desde 2024, de los <a href="https://data.consilium.europa.eu/doc/document/PE-68-2023-REV-1/es/pdf">libros mayores electrónicos</a> (artículo 45 duodecies).</li>
+            <li><strong>Un tribunal francés ya la ha aceptado.</strong> El 20 de marzo de 2025, el <a href="https://www.legalis.net/jurisprudences/tribunal-judiciaire-de-marseille-1ere-ch-civile-jugement-du-20-mars-2025/">Tribunal judiciaire de Marsella</a> (primera instancia) consideró que unos derechos de autor quedaban acreditados por «las dos constataciones del sello de tiempo blockchain» (traducción nuestra), aunque la parte contraria lo discutía. Se habían inscrito huellas de dibujos en una blockchain, como aquí.</li>
+            <li><strong>No se puede antedatar.</strong> La fecha la fija el operador de la red Etherlink, la parte de Tezos donde se inscribe la huella. Ni usted ni este sitio la eligen, y el programa del registro no permite modificarla.</li>
+            <li><strong>Un experto puede rehacerlo todo.</strong> La huella sigue un estándar público, SHA‑256: nadie sabe crear dos archivos diferentes que tengan la misma. El registro y el código son públicos, y la verificación no depende de nosotros.</li>
+          </ul>
+          <p>Sus límites: el juez aprecia libremente su valor. Solo un sello de tiempo «cualificado», expedido por un prestador autorizado, se presume exacto; este no lo es. La sentencia de Marsella es una decisión de primera instancia, en un caso en el que un huissier (agente judicial francés) también había dado fe de las inscripciones.</p>
+          <p>Para reforzar su caso, <a href="#signer">firme sus archivos</a>, certifique fechas con regularidad y conserve sus borradores y su correspondencia. Si hay mucho en juego, pida a un notario u otro fedatario público que levante acta de la verificación y consulte a un abogado: esta página no es asesoramiento jurídico.</p>
+        </div>
+      </details>
+      <details id="credits-faq">
+        <summary>¿Quién paga?</summary>
+        <p>No es gratis: inscribir una huella cuesta alrededor de 0,001 tez <span data-tez="0.001">(0,02 céntimos)</span>. El tez es la moneda de Tezos. Usted no paga nada, porque esta cuenta, financiada con donaciones, paga por usted:</p>
+        <p><a class="hash" href="https://etherlink.tzkt.io/tz1bEciq2GRNjUXqwuF3XkzhHF3rRV4RVxZH">tz1bEciq2GRNjUXqwuF3XkzhHF3rRV4RVxZH</a></p>
+        <p><strong id="credits">Consultando el saldo…</strong></p>
+        <p>Cuando se agote, el servicio se detendrá. Un solo tez <span data-tez="1">(0,19 €)</span> paga alrededor de mil certificaciones. <a href="financer.html">Hacer una donación, aunque no sepa nada de blockchains</a></p>
+        <p>Para que todo el mundo pueda aprovecharlo, el número de inscripciones por día es limitado.</p>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer class="row">
+  <div class="end">
+    <p>Software libre, <a href="https://github.com/yurug/fermat-margin">código fuente en GitHub</a>. Inspirado en las <a href="https://csi.math.cnrs.fr/recommandations/2026-12-14/recommandations_doctorat.pdf">recomendaciones sobre el doctorado</a> (en francés) del consejo científico del INSMI, el instituto nacional francés de matemáticas (sección 3.4), sin vínculo con él.</p>
+    <p>¿Una pregunta, un error, una traducción mejorable? <a href="https://github.com/yurug/fermat-margin/issues">Abra una incidencia en GitHub</a> o escriba a <a href="mailto:yann.regisgianas@gmail.com">yann.regisgianas@gmail.com</a>.</p>
+  </div>
+</footer>
+</body>
+</html>

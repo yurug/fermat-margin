@@ -7,16 +7,32 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src https://michelson.etherlink.mainnet.octez.io https://relais.fermat-margin.eu https://api.tzkt.io; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Fermat Margin : dater un travail de recherche sans le dévoiler</title>
 <link rel="canonical" href="https://fermat-margin.eu/">
+<link rel="alternate" hreflang="fr" href="https://fermat-margin.eu/">
+<link rel="alternate" hreflang="en" href="https://fermat-margin.eu/en/">
+<link rel="alternate" hreflang="de" href="https://fermat-margin.eu/de/">
+<link rel="alternate" hreflang="es" href="https://fermat-margin.eu/es/">
+<link rel="alternate" hreflang="it" href="https://fermat-margin.eu/it/">
+<link rel="alternate" hreflang="pt" href="https://fermat-margin.eu/pt/">
+<link rel="alternate" hreflang="tr" href="https://fermat-margin.eu/tr/">
+<link rel="alternate" hreflang="ru" href="https://fermat-margin.eu/ru/">
+<link rel="alternate" hreflang="ar" href="https://fermat-margin.eu/ar/">
+<link rel="alternate" hreflang="zh" href="https://fermat-margin.eu/zh/">
+<link rel="alternate" hreflang="ja" href="https://fermat-margin.eu/ja/">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M5 0v16' stroke='%23c8372d' stroke-width='2'/><path d='M8 5h6M8 9h6' stroke='%231b2a49' stroke-width='1.5'/></svg>">
-<link rel="stylesheet" href="style.css">
-<script type="module" src="app.js"></script>
+<link rel="stylesheet" href="/style.css">
+<script src="/language.js"></script>
+<script type="module" src="/app.js"></script>
 </head>
 <body>
 <header class="row">
-  <p class="name">Fermat Margin</p>
+  <div>
+    <p class="name">Fermat Margin</p>
+    <nav class="langs"><a href="/?fr" lang="fr" hreflang="fr" aria-current="page">Français</a> <a href="/en/" lang="en" hreflang="en">English</a> <a href="/de/" lang="de" hreflang="de">Deutsch</a> <a href="/es/" lang="es" hreflang="es">Español</a> <a href="/it/" lang="it" hreflang="it">Italiano</a> <a href="/pt/" lang="pt" hreflang="pt">Português</a> <a href="/tr/" lang="tr" hreflang="tr">Türkçe</a> <a href="/ru/" lang="ru" hreflang="ru">Русский</a> <a href="/ar/" lang="ar" hreflang="ar">العربية</a> <a href="/zh/" lang="zh" hreflang="zh">中文</a> <a href="/ja/" lang="ja" hreflang="ja">日本語</a></nav>
+  </div>
   <div>
     <h1>Prouvez que votre travail existe aujourd’hui, sans le montrer.</h1>
     <p class="lead">Pour la recherche et les thèses. Sans compte à créer, et rien à payer : le service vit de dons.</p>
+    <p class="promise">Votre document ne quitte jamais votre ordinateur.</p>
   </div>
 </header>
 
@@ -105,6 +121,12 @@
     <h2 id="t-faq">Questions fréquentes</h2>
     <div>
       <details>
+        <summary>Mon document est-il envoyé quelque part ?</summary>
+        <p><strong>Non, jamais.</strong> Votre navigateur lit le fichier et calcule son empreinte sur place. Ni le contenu, ni le nom du fichier ne sont transmis, à nous ou à qui que ce soit.</p>
+        <p>Seule une empreinte, brouillée par un nombre aléatoire, part sur le réseau. Elle ne permet pas de retrouver le document.</p>
+        <p>Vous pouvez le constater : ouvrez l’onglet « Réseau » des outils de développement de votre navigateur pendant une notarisation. Le code est public, et la page interdit au navigateur d’envoyer des données ailleurs qu’aux trois services dont elle a besoin.</p>
+      </details>
+      <details>
         <summary>Et si je modifie le fichier, ou si je perds le reçu ?</summary>
         <p>La preuve ne fonctionne plus, et personne ne peut la reconstituer. Gardez une copie intacte du fichier avec son reçu, par exemple dans votre dépôt Git ou vos sauvegardes. Attention : ouvrir puis réenregistrer un document suffit souvent à le modifier.</p>
         <p>Notarisez chaque nouvelle version à son tour. L’ancienne preuve reste valable avec l’ancien fichier.</p>
@@ -133,7 +155,7 @@
       <details>
         <summary>Que vaut cette preuve devant un juge ?</summary>
         <div id="droit">
-          <p>Un juge ne peut pas l’écarter au seul motif qu’elle est électronique, ou qu’elle ne passe pas par un prestataire agréé. Quatre raisons de la prendre au sérieux :</p>
+          <p>Dans l’Union européenne, un juge ne peut pas l’écarter au seul motif qu’elle est électronique, ou qu’elle ne passe pas par un prestataire agréé. Ailleurs, voyez ce que dit votre droit. Quatre raisons de la prendre au sérieux :</p>
           <ul>
             <li><strong>Le droit européen l’admet.</strong> Le règlement eIDAS le dit de tout horodatage électronique (article 41) et, depuis 2024, des <a href="https://data.consilium.europa.eu/doc/document/PE-68-2023-REV-1/fr/pdf">registres électroniques</a> (article 45 duodecies).</li>
             <li><strong>Un tribunal français l’a déjà retenue.</strong> Le 20 mars 2025, le <a href="https://www.legalis.net/jurisprudences/tribunal-judiciaire-de-marseille-1ere-ch-civile-jugement-du-20-mars-2025/">tribunal judiciaire de Marseille</a> a jugé que des droits d’auteur étaient établis par « les deux constats de l’horodatage Blockchain », alors que l’adversaire les contestait. Des empreintes de dessins avaient été inscrites sur une blockchain, comme ici.</li>
@@ -159,6 +181,7 @@
 <footer class="row">
   <div class="end">
     <p>Logiciel libre, <a href="https://github.com/yurug/fermat-margin">code source sur GitHub</a>. Inspiré par les <a href="https://csi.math.cnrs.fr/recommandations/2026-12-14/recommandations_doctorat.pdf">recommandations sur le doctorat</a> du Conseil scientifique de l’INSMI (section 3.4), sans lien avec lui.</p>
+    <p>Une question, une erreur, une traduction à améliorer ? <a href="https://github.com/yurug/fermat-margin/issues">Ouvrez une issue sur GitHub</a> ou écrivez à <a href="mailto:yann.regisgianas@gmail.com">yann.regisgianas@gmail.com</a>.</p>
   </div>
 </footer>
 </body>

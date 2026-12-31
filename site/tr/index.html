@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Araştırmanızın tarihini, onu açıklamadan belgeleyin.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src https://michelson.etherlink.mainnet.octez.io https://relais.fermat-margin.eu https://api.tzkt.io; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Fermat Margin: araştırmanızı açıklamadan tarihini belgeleyin</title>
+<link rel="canonical" href="https://fermat-margin.eu/tr/">
+<link rel="alternate" hreflang="fr" href="https://fermat-margin.eu/">
+<link rel="alternate" hreflang="en" href="https://fermat-margin.eu/en/">
+<link rel="alternate" hreflang="de" href="https://fermat-margin.eu/de/">
+<link rel="alternate" hreflang="es" href="https://fermat-margin.eu/es/">
+<link rel="alternate" hreflang="it" href="https://fermat-margin.eu/it/">
+<link rel="alternate" hreflang="pt" href="https://fermat-margin.eu/pt/">
+<link rel="alternate" hreflang="tr" href="https://fermat-margin.eu/tr/">
+<link rel="alternate" hreflang="ru" href="https://fermat-margin.eu/ru/">
+<link rel="alternate" hreflang="ar" href="https://fermat-margin.eu/ar/">
+<link rel="alternate" hreflang="zh" href="https://fermat-margin.eu/zh/">
+<link rel="alternate" hreflang="ja" href="https://fermat-margin.eu/ja/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M5 0v16' stroke='%23c8372d' stroke-width='2'/><path d='M8 5h6M8 9h6' stroke='%231b2a49' stroke-width='1.5'/></svg>">
+<link rel="stylesheet" href="/style.css">
+<script type="module" src="/app.js"></script>
+</head>
+<body>
+<header class="row">
+  <div>
+    <p class="name">Fermat Margin</p>
+    <nav class="langs"><a href="/?fr" lang="fr" hreflang="fr">Français</a> <a href="/en/" lang="en" hreflang="en">English</a> <a href="/de/" lang="de" hreflang="de">Deutsch</a> <a href="/es/" lang="es" hreflang="es">Español</a> <a href="/it/" lang="it" hreflang="it">Italiano</a> <a href="/pt/" lang="pt" hreflang="pt">Português</a> <a href="/tr/" lang="tr" hreflang="tr" aria-current="page">Türkçe</a> <a href="/ru/" lang="ru" hreflang="ru">Русский</a> <a href="/ar/" lang="ar" hreflang="ar">العربية</a> <a href="/zh/" lang="zh" hreflang="zh">中文</a> <a href="/ja/" lang="ja" hreflang="ja">日本語</a></nav>
+  </div>
+  <div>
+    <h1>Çalışmanızın bugün var olduğunu, onu göstermeden kanıtlayın.</h1>
+    <p class="lead">Araştırmalar ve doktora tezleri için. Hesap açmanız ya da ödeme yapmanız gerekmez: hizmet bağışlarla yürür.</p>
+    <p class="promise">Belgeniz bilgisayarınızdan asla çıkmaz.</p>
+  </div>
+</header>
+
+<main>
+  <section class="row tool" aria-label="Bir dosyanın tarihini belgele veya dosyayı doğrula">
+    <aside class="note">
+      <p id="margin-date" class="stamp" hidden></p>
+      <div id="margin-quote">
+        <p><q>Bunun gerçekten harikulade bir ispatını buldum, ama bu kenar boşluğu onu sığdıramayacak kadar dar.</q></p>
+        <p>Fermat, 1637 dolayları. Bu ispat hiçbir zaman bulunamadı.</p>
+      </div>
+    </aside>
+    <div>
+      <div class="tabs" role="tablist">
+        <button role="tab" id="tab-notarize" aria-controls="p-notarize" aria-selected="true">Tarihi belgele</button>
+        <button role="tab" id="tab-verify" aria-controls="p-verify" aria-selected="false" tabindex="-1">Doğrula</button>
+      </div>
+
+      <div role="tabpanel" id="p-notarize" aria-labelledby="tab-notarize">
+        <p>Bir dosya seçin: makale, kod, biçimsel ispat, notlarınızın fotoğrafı. <strong>Dosya bilgisayarınızda kalır.</strong></p>
+        <label class="drop"><input type="file" id="n-file"><span>Bir dosya seçin veya buraya bırakın</span></label>
+        <button class="go" id="n-go" disabled>Bu dosyanın tarihini belgele</button>
+        <div id="n-out" class="out" role="status"></div>
+      </div>
+
+      <div role="tabpanel" id="p-verify" aria-labelledby="tab-verify" hidden>
+        <p>Özgün dosyanın değişmemiş hâli ve makbuzu gerekir. <strong>İkisi de bilgisayarınızda kalır.</strong></p>
+        <div class="pair">
+          <label class="drop"><input type="file" id="v-file"><span>Özgün dosya</span></label>
+          <label class="drop"><input type="file" id="v-receipt" accept=".json,application/json"><span>Makbuzu (.recu.json uzantılı)</span></label>
+        </div>
+        <button class="go" id="v-go" disabled>Kanıtı doğrula</button>
+        <div id="v-out" class="out" role="status"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="row" aria-labelledby="t-how">
+    <h2 id="t-how">Nasıl çalışır?</h2>
+    <ol class="steps">
+      <li>
+        <h3>Tarayıcınız dosyanın parmak izini hesaplar</h3>
+        <p>Parmak izi, dosyanın içeriğinden hesaplanan 64 karakterlik bir dizidir. Aynı dosya her zaman aynı parmak izini verir, ama parmak izinden dosyaya geri dönülemez.</p>
+        <div class="demo">
+          <label for="d-text">Deneyin: tek bir harfi değiştirin.</label>
+          <input id="d-text" value="Sonsuz sayıda asal sayı vardır." autocomplete="off" spellcheck="false">
+          <output id="d-hash" class="hash" for="d-text"></output>
+          <p id="d-diff" role="status">Bu, cümlenin parmak izidir.</p>
+        </div>
+      </li>
+      <li>
+        <h3>Parmak izi, tarihiyle birlikte herkese açık bir kayıt defterine yazılır</h3>
+        <p>Bu kayıt defteri bir blokzinciridir: Tezos. Onu herkes okuyabilir. Defteri tutan program, bir kaydı değiştirmeye veya silmeye kimseye izin vermez, bize bile.</p>
+      </li>
+      <li>
+        <h3>Dosya ve makbuz sizde kalır</h3>
+        <p>Günü geldiğinde ikisini de ikna etmeniz gereken kişiye verirsiniz. O kişi parmak izini yeniden hesaplar, kayıt defterinde bulur ve tarihi oradan okur. Sizin sözünüze güvenmesi gerekmez.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section class="row" aria-labelledby="t-limits">
+    <h2 id="t-limits">Kanıtın değeri</h2>
+    <div>
+      <div class="pair">
+        <div>
+          <h3>Şunu kanıtlar:</h3>
+          <p>tam olarak bu dosyanın en geç kaydedilen tarihte var olduğunu.</p>
+          <p class="more"><a href="#droit">Mahkemedeki değeri</a></p>
+        </div>
+        <div>
+          <h3>Şunları kanıtlamaz:</h3>
+          <ul>
+            <li>dosyanın yazarının siz olduğunuzu (ama <a href="#signer">dosyayı imzalayabilirsiniz</a>),</li>
+            <li>içeriğinin doğru olduğunu,</li>
+            <li>yapay zekâ kullanılmadan yazıldığını,</li>
+            <li>başka sürümlerin, hatta bununla çelişenlerin tarihini belgelemediğinizi.</li>
+          </ul>
+        </div>
+      </div>
+      <p class="tip">Doktora tezi yazıyorsanız her önemli sürümün tarihini belgeleyin. Bir dizi tarih, bir çalışmanın öyküsünü tek bir tarihten daha iyi anlatır.</p>
+    </div>
+  </section>
+
+  <section class="row" aria-labelledby="t-faq">
+    <h2 id="t-faq">Sık sorulan sorular</h2>
+    <div>
+      <details>
+        <summary>Belgem bir yere gönderiliyor mu?</summary>
+        <p><strong>Hayır, asla.</strong> Tarayıcınız dosyayı okur ve parmak izini kendi bilgisayarınızda hesaplar. Dosyanın ne içeriği ne de adı bize ya da bir başkasına iletilir.</p>
+        <p>Ağa yalnızca rastgele bir sayıyla karıştırılmış bir parmak izi gönderilir. Bundan belgeye ulaşılamaz.</p>
+        <p>Bunu kendiniz de görebilirsiniz: tarih belgeleme sırasında tarayıcınızın geliştirici araçlarındaki “Ağ” sekmesini açın. Kod herkese açıktır; sayfa da tarayıcının, gereken üç hizmet dışında herhangi bir yere veri göndermesini yasaklar.</p>
+      </details>
+      <details>
+        <summary>Dosyayı değiştirirsem ya da makbuzu kaybedersem ne olur?</summary>
+        <p>Kanıt artık işe yaramaz ve kimse onu yeniden oluşturamaz. Dosyanın el değmemiş bir kopyasını makbuzuyla birlikte saklayın, örneğin Git deponuzda veya yedeklerinizde. Dikkat: bir belgeyi açıp yeniden kaydetmek çoğu zaman onu değiştirmeye yeter.</p>
+        <p>Her yeni sürümün tarihini ayrıca belgeleyin. Eski kanıt, eski dosyayla birlikte geçerli kalır.</p>
+      </details>
+      <details>
+        <summary>Yazarın ben olduğumu nasıl gösterebilirim?</summary>
+        <div id="signer">
+          <p>Tarihini belgelemeden önce dosyayı imzalayın. Bunun için örneğin özgür bir imzalama yazılımı olan <a href="https://gnupg.org">GPG</a> kullanılabilir:</p>
+          <pre>gpg --sign doktora.pdf</pre>
+          <p>Ardından ortaya çıkan <code>doktora.pdf.gpg</code> dosyasının tarihini belgeleyin. Bu dosya hem belgenizi hem imzanızı içerir: onu makbuzuyla birlikte saklayın.</p>
+          <p>Günü geldiğinde okurunuz imzayı doğrular ve belgeyi geri elde eder:</p>
+          <pre>gpg --output doktora.pdf --decrypt doktora.pdf.gpg</pre>
+          <p>Böylece anahtarınızın sahibinin en geç kaydedilen tarihte bu belgeye sahip olduğunu ve onu imzalamış olduğunu kanıtlarsınız. Bu mutlak bir kanıt değildir: insan başkasının çalışmasını da imzalayabilir. Ama onu sizden sonra imzalayan birinin tarihi daha geç olur.</p>
+          <p>Anahtarın size ait olduğunun da bilinmesi gerekir. Onu şimdiden yayımlayın, örneğin kurumunuzdaki kişisel sayfanızda. Özel anahtarınızı da kaybetmeyin.</p>
+        </div>
+      </details>
+      <details>
+        <summary>Başkaları ne görür?</summary>
+        <p>Bir parmak izi ve bir tarih. Dosyayı, adını veya kimliğinizi görmezler.</p>
+        <p>Parmak izine, makbuzda saklanan rastgele bir sayı karıştırılır. Böylece dosyanızın içeriğini tahmin eden biri bile tarihinin belgelenip belgelenmediğini anlayamaz.</p>
+      </details>
+      <details>
+        <summary>Bu site kapanırsa ne olur?</summary>
+        <p>Herkese açık kayıt defteri var oldukça kanıtlarınız doğrulanabilir. <a href="https://github.com/yurug/fermat-margin/blob/main/VERIFY.md">Bu site olmadan doğrulama yöntemi</a> kodla birlikte yayımlanmıştır: bir kopyasını makbuzlarınızla birlikte saklayın.</p>
+      </details>
+      <details>
+        <summary>Bu kanıtın mahkemede değeri nedir?</summary>
+        <div id="droit">
+          <p>Avrupa Birliği’nde bir mahkeme bu kanıtı yalnızca elektronik olduğu veya onaylı bir hizmet sağlayıcıdan gelmediği için reddedemez. Başka ülkelerde, kendi hukukunuzun ne dediğine bakın. Onu ciddiye almak için dört neden:</p>
+          <ul>
+            <li><strong>Avrupa hukuku bunu kabul eder.</strong> eIDAS Tüzüğü bunu her türlü elektronik zaman damgası için (41. madde), 2024’ten beri de <a href="https://data.consilium.europa.eu/doc/document/PE-68-2023-REV-1/en/pdf">elektronik kayıt defterleri</a> için (45k maddesi) söyler.</li>
+            <li><strong>Bir Fransız mahkemesi bunu daha önce kabul etti.</strong> 20 Mart 2025’te <a href="https://www.legalis.net/jurisprudences/tribunal-judiciaire-de-marseille-1ere-ch-civile-jugement-du-20-mars-2025/">Marsilya ilk derece mahkemesi</a> (Tribunal judiciaire de Marseille), karşı tarafın itirazına rağmen, telif haklarının “blokzinciri zaman damgasına ilişkin iki tutanakla” (çeviri bize ait) ortaya konduğuna hükmetti. Orada da, burada olduğu gibi, bir blokzincirine parmak izleri kaydedilmişti; bunlar çizimlerin parmak izleriydi.</li>
+            <li><strong>Geçmişe tarih atamazsınız.</strong> Tarihi, Tezos’un parmak izinin kaydedildiği bölümü olan Etherlink ağının işleticisi belirler. Tarihi ne siz ne de bu site seçer; kayıt defterinin programı da değiştirilmesine izin vermez.</li>
+            <li><strong>Bir bilirkişi her şeyi baştan yapabilir.</strong> Parmak izi, herkese açık bir standart olan SHA‑256’ya göre hesaplanır: aynı parmak izini taşıyan iki farklı dosyanın nasıl üretileceğini kimse bilmiyor. Kayıt defteri ve kod herkese açıktır, doğrulama da bize bağlı değildir.</li>
+          </ul>
+          <p>Sınırları: mahkeme, kanıtın değerini serbestçe takdir eder. Yalnızca onaylı bir hizmet sağlayıcının verdiği, “nitelikli” denen zaman damgasının doğru olduğu varsayılır; buradaki öyle değildir. Marsilya kararı bir ilk derece kararıdır ve o davada kayıtlar ayrıca bir adli görevli (huissier) tarafından da tespit edilmişti.</p>
+          <p>Dosyanızı güçlendirmek için <a href="#signer">dosyalarınızı imzalayın</a>, düzenli olarak tarihlerini belgeleyin, taslaklarınızı ve yazışmalarınızı saklayın. Konu sizin için çok önemliyse doğrulamayı bir notere veya yetkili başka bir görevliye tespit ettirin ve bir avukata danışın: bu sayfa hukuki danışmanlık değildir.</p>
+        </div>
+      </details>
+      <details id="credits-faq">
+        <summary>Kim ödüyor?</summary>
+        <p>Bu ücretsiz değil: bir parmak izini kaydetmek yaklaşık 0,001 tez <span data-tez="0.001">(0,02 sent)</span> tutar. Buradaki “tez”, Tezos’un para birimidir. Siz hiçbir şey ödemezsiniz; bağışlarla beslenen şu hesap sizin yerinize öder:</p>
+        <p><a class="hash" href="https://etherlink.tzkt.io/tz1bEciq2GRNjUXqwuF3XkzhHF3rRV4RVxZH">tz1bEciq2GRNjUXqwuF3XkzhHF3rRV4RVxZH</a></p>
+        <p><strong id="credits">Bakiye okunuyor…</strong></p>
+        <p>Hesap boşaldığında hizmet durur. Tek bir tez <span data-tez="1">(€0,19)</span>, yaklaşık bin dosyanın tarihini belgelemeye yeter. <a href="financer.html">Blokzinciri hakkında hiçbir şey bilmeseniz de bağış yapın</a></p>
+        <p>Herkes yararlanabilsin diye günlük kayıt sayısı sınırlıdır.</p>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer class="row">
+  <div class="end">
+    <p>Özgür yazılım, <a href="https://github.com/yurug/fermat-margin">kaynak kodu GitHub’da</a>. Fransa’nın ulusal matematik enstitüsü INSMI’nin bilim kurulunun <a href="https://csi.math.cnrs.fr/recommandations/2026-12-14/recommandations_doctorat.pdf">doktora eğitimi hakkındaki tavsiyelerinden</a> (Fransızca, bölüm 3.4) esinlenmiştir; kurulla hiçbir bağı yoktur.</p>
+    <p>Bir sorunuz mu var, bir hata mı buldunuz, çeviriyi mi iyileştirmek istiyorsunuz? <a href="https://github.com/yurug/fermat-margin/issues">GitHub’da bir issue açın</a> veya <a href="mailto:yann.regisgianas@gmail.com">yann.regisgianas@gmail.com</a> adresine yazın.</p>
+  </div>
+</footer>
+</body>
+</html>

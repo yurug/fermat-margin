@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="研究の内容を明かさずに、その日付を証明できます。">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src https://michelson.etherlink.mainnet.octez.io https://relais.fermat-margin.eu https://api.tzkt.io; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Fermat Margin：研究の内容を明かさずに日付を証明する</title>
+<link rel="canonical" href="https://fermat-margin.eu/ja/">
+<link rel="alternate" hreflang="fr" href="https://fermat-margin.eu/">
+<link rel="alternate" hreflang="en" href="https://fermat-margin.eu/en/">
+<link rel="alternate" hreflang="de" href="https://fermat-margin.eu/de/">
+<link rel="alternate" hreflang="es" href="https://fermat-margin.eu/es/">
+<link rel="alternate" hreflang="it" href="https://fermat-margin.eu/it/">
+<link rel="alternate" hreflang="pt" href="https://fermat-margin.eu/pt/">
+<link rel="alternate" hreflang="tr" href="https://fermat-margin.eu/tr/">
+<link rel="alternate" hreflang="ru" href="https://fermat-margin.eu/ru/">
+<link rel="alternate" hreflang="ar" href="https://fermat-margin.eu/ar/">
+<link rel="alternate" hreflang="zh" href="https://fermat-margin.eu/zh/">
+<link rel="alternate" hreflang="ja" href="https://fermat-margin.eu/ja/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M5 0v16' stroke='%23c8372d' stroke-width='2'/><path d='M8 5h6M8 9h6' stroke='%231b2a49' stroke-width='1.5'/></svg>">
+<link rel="stylesheet" href="/style.css">
+<script type="module" src="/app.js"></script>
+</head>
+<body>
+<header class="row">
+  <div>
+    <p class="name">Fermat Margin</p>
+    <nav class="langs"><a href="/?fr" lang="fr" hreflang="fr">Français</a> <a href="/en/" lang="en" hreflang="en">English</a> <a href="/de/" lang="de" hreflang="de">Deutsch</a> <a href="/es/" lang="es" hreflang="es">Español</a> <a href="/it/" lang="it" hreflang="it">Italiano</a> <a href="/pt/" lang="pt" hreflang="pt">Português</a> <a href="/tr/" lang="tr" hreflang="tr">Türkçe</a> <a href="/ru/" lang="ru" hreflang="ru">Русский</a> <a href="/ar/" lang="ar" hreflang="ar">العربية</a> <a href="/zh/" lang="zh" hreflang="zh">中文</a> <a href="/ja/" lang="ja" hreflang="ja" aria-current="page">日本語</a></nav>
+  </div>
+  <div>
+    <h1>あなたの研究が今日存在していることを、内容を見せずに証明できます。</h1>
+    <p class="lead">研究や学位論文のためのサービスです。アカウント登録は不要、費用もかかりません。寄付で運営しています。</p>
+    <p class="promise">文書がお使いのコンピューターの外に出ることは決してありません。</p>
+  </div>
+</header>
+
+<main>
+  <section class="row tool" aria-label="ファイルにタイムスタンプを付ける・検証する">
+    <aside class="note">
+      <p id="margin-date" class="stamp" hidden></p>
+      <div id="margin-quote">
+        <p><q>私はこの命題の真に驚くべき証明をもっているが、余白が狭すぎるのでここに記すことはできない。</q></p>
+        <p>フェルマー、1637年頃。その証明は今も見つかっていません。</p>
+      </div>
+    </aside>
+    <div>
+      <div class="tabs" role="tablist">
+        <button role="tab" id="tab-notarize" aria-controls="p-notarize" aria-selected="true">タイムスタンプを付ける</button>
+        <button role="tab" id="tab-verify" aria-controls="p-verify" aria-selected="false" tabindex="-1">検証する</button>
+      </div>
+
+      <div role="tabpanel" id="p-notarize" aria-labelledby="tab-notarize">
+        <p>ファイルを選んでください。論文、コード、形式的証明、ノートの写真など、何でもかまいません。<strong>ファイルはお使いのコンピューターから出ません。</strong></p>
+        <label class="drop"><input type="file" id="n-file"><span>ファイルを選択、またはここにドロップ</span></label>
+        <button class="go" id="n-go" disabled>このファイルにタイムスタンプを付ける</button>
+        <div id="n-out" class="out" role="status"></div>
+      </div>
+
+      <div role="tabpanel" id="p-verify" aria-labelledby="tab-verify" hidden>
+        <p>変更されていない元のファイルと、その受領証が必要です。<strong>どちらもお使いのコンピューターから出ません。</strong></p>
+        <div class="pair">
+          <label class="drop"><input type="file" id="v-file"><span>元のファイル</span></label>
+          <label class="drop"><input type="file" id="v-receipt" accept=".json,application/json"><span>受領証（末尾が.recu.jsonのファイル）</span></label>
+        </div>
+        <button class="go" id="v-go" disabled>証明を検証する</button>
+        <div id="v-out" class="out" role="status"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="row" aria-labelledby="t-how">
+    <h2 id="t-how">仕組み</h2>
+    <ol class="steps">
+      <li>
+        <h3>ブラウザーがファイルの指紋を計算します</h3>
+        <p>指紋（ハッシュ値）とは、ファイルの内容から計算される64文字の文字列です。同じファイルからは必ず同じ指紋が得られますが、指紋から元のファイルを復元することはできません。</p>
+        <div class="demo">
+          <label for="d-text">1文字だけ変えて試してみてください。</label>
+          <input id="d-text" value="素数は無限に存在する。" autocomplete="off" spellcheck="false">
+          <output id="d-hash" class="hash" for="d-text"></output>
+          <p id="d-diff" role="status">これが上の文の指紋です。</p>
+        </div>
+      </li>
+      <li>
+        <h3>指紋が日付とともに公開台帳に記録されます</h3>
+        <p>この台帳は、Tezosというブロックチェーンです。誰でも閲覧できます。台帳を管理するプログラムは、記録の変更や削除を誰にも許しません。私たちにもできません。</p>
+      </li>
+      <li>
+        <h3>ファイルと受領証を保管します</h3>
+        <p>必要になったら、この2つを、納得してもらいたい相手に渡します。相手は指紋を計算し直し、台帳でその指紋を探して日付を確認します。あなたの言葉をそのまま信じてもらう必要はありません。</p>
+      </li>
+    </ol>
+  </section>
+
+  <section class="row" aria-labelledby="t-limits">
+    <h2 id="t-limits">この証明の効力</h2>
+    <div>
+      <div class="pair">
+        <div>
+          <h3>証明できること</h3>
+          <p>このファイルが、記録された日付の時点で、寸分違わぬ内容ですでに存在していたこと。</p>
+          <p class="more"><a href="#droit">裁判での効力</a></p>
+        </div>
+        <div>
+          <h3>証明できないこと</h3>
+          <ul>
+            <li>あなたが作成者であること（ただし、<a href="#signer">ファイルに署名する</a>ことはできます）</li>
+            <li>内容が正しいこと</li>
+            <li>AIを使わずに書かれたこと</li>
+            <li>ほかの版（互いに矛盾する版も含む）にタイムスタンプを付けていないこと</li>
+          </ul>
+        </div>
+      </div>
+      <p class="tip">学位論文では、重要な版ができるたびにタイムスタンプを付けてください。日付が1つだけあるよりも、いくつも連なっているほうが、研究の歩みをよく伝えます。</p>
+    </div>
+  </section>
+
+  <section class="row" aria-labelledby="t-faq">
+    <h2 id="t-faq">よくある質問</h2>
+    <div>
+      <details>
+        <summary>文書はどこかに送信されますか？</summary>
+        <p><strong>いいえ、決して送信されません。</strong>ブラウザーがその場でファイルを読み込み、指紋を計算します。ファイルの内容も名前も、私たちを含め、誰にも送信されません。</p>
+        <p>ネットワークに送られるのは、乱数を混ぜた指紋だけです。そこから文書を復元することはできません。</p>
+        <p>ご自身で確かめることもできます。タイムスタンプを付けるときに、ブラウザーの開発者ツールで「ネットワーク」タブを開いてみてください。コードは公開されています。また、このページは、必要な3つのサービス以外にデータを送ることをブラウザーに禁じています。</p>
+      </details>
+      <details>
+        <summary>ファイルを変更したり、受領証をなくしたりしたら？</summary>
+        <p>証明は使えなくなり、誰にも復元できません。ファイルの変更していないコピーを、受領証と一緒に、たとえばGitリポジトリやバックアップに保管してください。文書を開いて保存し直すだけでも、ファイルが変わってしまうことがよくあります。ご注意ください。</p>
+        <p>新しい版ができたら、その都度タイムスタンプを付けてください。以前の証明は、以前のファイルに対して引き続き有効です。</p>
+      </details>
+      <details>
+        <summary>自分が作成者であることを示すには？</summary>
+        <div id="signer">
+          <p>タイムスタンプを付ける前に、ファイルに署名してください。たとえば、署名用の自由ソフトウェア<a href="https://gnupg.org">GPG</a>が使えます。</p>
+          <pre>gpg --sign thesis.pdf</pre>
+          <p>次に、できたファイル<code>thesis.pdf.gpg</code>にタイムスタンプを付けます。このファイルには文書と署名の両方が入っています。受領証と一緒に保管してください。</p>
+          <p>必要になったら、相手は次のコマンドで署名を検証し、文書を取り出せます。</p>
+          <pre>gpg --output thesis.pdf --decrypt thesis.pdf.gpg</pre>
+          <p>これにより、あなたの鍵の持ち主が、記録された日付の時点でこの文書を持ち、署名を済ませていたことを証明できます。ただし、絶対的な証明ではありません。他人の成果に署名することもできるからです。それでも、あなたより後に署名した人の日付は、あなたの日付より遅くなります。</p>
+          <p>その鍵があなたのものだと認めてもらうことも必要です。今のうちに、たとえば大学や研究室のご自身のページで公開鍵を公開しておいてください。秘密鍵は決してなくさないでください。</p>
+        </div>
+      </details>
+      <details>
+        <summary>ほかの人には何が見えますか？</summary>
+        <p>指紋と日付だけです。ファイルも、その名前も、あなたの身元も見えません。</p>
+        <p>指紋には乱数が混ぜてあり、その乱数は受領証に保存されています。そのため、ファイルの内容を言い当てた人がいても、タイムスタンプが付けられたかどうかはわかりません。</p>
+      </details>
+      <details>
+        <summary>このサイトがなくなったら？</summary>
+        <p>公開台帳が存在するかぎり、証明は検証できます。<a href="https://github.com/yurug/fermat-margin/blob/main/VERIFY.md">このサイトを使わずに検証する方法</a>をコードとともに公開しています。コピーを受領証と一緒に保管してください。</p>
+      </details>
+      <details>
+        <summary>この証明は裁判でどのような効力がありますか？</summary>
+        <div id="droit">
+          <p>欧州連合（EU）では、電子的なものであること、または認定を受けた事業者によるものでないことだけを理由に、裁判所がこの証明を退けることはできません。それ以外の地域では、その地域の法律をご確認ください。この証明を真剣に受け止めるべき理由は4つあります。</p>
+          <ul>
+            <li><strong>EU法が認めています。</strong>eIDAS規則は、すべての電子タイムスタンプについて（第41条）、また2024年からは<a href="https://data.consilium.europa.eu/doc/document/PE-68-2023-REV-1/en/pdf">電子台帳</a>についても（第45k条）、そのように定めています。</li>
+            <li><strong>フランスの裁判所がすでに認めた例があります。</strong>2025年3月20日、<a href="https://www.legalis.net/jurisprudences/tribunal-judiciaire-de-marseille-1ere-ch-civile-jugement-du-20-mars-2025/">マルセイユ司法裁判所（Tribunal judiciaire de Marseille）</a>は、相手方が争っていたにもかかわらず、「ブロックチェーンのタイムスタンプに関する2件の確認記録」（私たちによる訳）によって著作権が立証されたと判断しました。この事件でも、本サービスと同じように、図面の指紋がブロックチェーンに記録されていました。</li>
+            <li><strong>日付をさかのぼらせることはできません。</strong>日付を決めるのは、Etherlinkネットワークの運営者です。Etherlinkは、Tezosのうち指紋が記録される部分です。あなたもこのサイトも日付を選べず、台帳のプログラムは日付の変更を許しません。</li>
+            <li><strong>専門家がすべてをやり直して確かめられます。</strong>指紋は公開標準のSHA‑256に従っています。同じ指紋を持つ異なる2つのファイルを作る方法は、知られていません。台帳もコードも公開されており、検証に私たちは必要ありません。</li>
+          </ul>
+          <p>限界もあります。証明の価値は、裁判所が自由に評価します。正確であると推定されるのは、認定を受けた事業者が発行する、いわゆる「適格」タイムスタンプだけであり、本サービスのものはこれに当たりません。また、マルセイユの判決は第一審の判断であり、その事件では執行官も記録を公的に確認していました。</p>
+          <p>証拠をより確かなものにするには、<a href="#signer">ファイルに署名し</a>、定期的にタイムスタンプを付け、下書きややり取りを残しておいてください。重大な利害が関わる場合は、執行官または公証人に検証の結果を公的に確認してもらい、弁護士に相談してください。このページは法的助言ではありません。</p>
+        </div>
+      </details>
+      <details id="credits-faq">
+        <summary>費用は誰が払うのですか？</summary>
+        <p>無料で動いているわけではありません。指紋を1件記録するのに、約0.001 tez <span data-tez="0.001">(0.02 ユーロセント)</span>かかります。tezはTezosの通貨です。あなたの負担はありません。寄付で支えられている次の口座が、代わりに支払います。</p>
+        <p><a class="hash" href="https://etherlink.tzkt.io/tz1bEciq2GRNjUXqwuF3XkzhHF3rRV4RVxZH">tz1bEciq2GRNjUXqwuF3XkzhHF3rRV4RVxZH</a></p>
+        <p><strong id="credits">残高を読み込み中…</strong></p>
+        <p>残高がなくなると、サービスは止まります。わずか1 tez <span data-tez="1">(€0.19)</span>で、約千件のタイムスタンプの費用をまかなえます。<a href="financer.html">寄付する（ブロックチェーンの知識がなくても大丈夫です）</a></p>
+        <p>多くの方に使っていただけるよう、1日あたりの記録件数には上限があります。</p>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer class="row">
+  <div class="end">
+    <p>自由ソフトウェアです。<a href="https://github.com/yurug/fermat-margin">ソースコードはGitHubにあります</a>。フランスの国立数学研究機関INSMIの科学評議会による<a href="https://csi.math.cnrs.fr/recommandations/2026-12-14/recommandations_doctorat.pdf">博士課程に関する提言</a>（フランス語、3.4節）に着想を得ていますが、同評議会とは関係ありません。</p>
+    <p>ご質問、誤りのご指摘、翻訳の改善案がありましたら、<a href="https://github.com/yurug/fermat-margin/issues">GitHub で issue を作成</a>するか、<a href="mailto:yann.regisgianas@gmail.com">yann.regisgianas@gmail.com</a> までメールでお知らせください。</p>
+  </div>
+</footer>
+</body>
+</html>

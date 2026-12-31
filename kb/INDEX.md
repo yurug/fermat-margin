@@ -44,6 +44,13 @@ this page is the whole specification. Risks are in [risks.md](risks.md).
 - The service stops when its account is empty. The page shows the balance and `entryCost` in `site/config.js` turns it into entries.
 - Gifts under 1.2 tez wait on layer 1 for the next ones. Leaving Etherlink takes 15 days, so moved gifts stay there.
 
+## Languages
+
+French is the source; ten translations are generated from it by `scripts/translate.mjs`. Choice of languages: OpenAlex,
+840,843 works in mathematics from 2020 to 2025, each country counted in its main language of research. The eleven
+languages cover 81 % (English 31, Chinese 13, French 7, German 6, Arabic 5, Spanish 4, Russian 4, Italian 3,
+Portuguese 3, Japanese 3, Turkish 2). The translations were written by Claude and not reviewed by native speakers.
+
 ## Legal claims on the page (checked 2026-12-31)
 
 - eIDAS art. 41(1) and art. 45 duodecies(1) (regulation 2024/1183): read in the Council's French texts.

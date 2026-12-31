@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Datieren Sie Ihre Forschung, ohne sie offenzulegen.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src https://michelson.etherlink.mainnet.octez.io https://relais.fermat-margin.eu https://api.tzkt.io; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Fermat Margin: Forschungsarbeiten datieren, ohne sie offenzulegen</title>
+<link rel="canonical" href="https://fermat-margin.eu/de/">
+<link rel="alternate" hreflang="fr" href="https://fermat-margin.eu/">
+<link rel="alternate" hreflang="en" href="https://fermat-margin.eu/en/">
+<link rel="alternate" hreflang="de" href="https://fermat-margin.eu/de/">
+<link rel="alternate" hreflang="es" href="https://fermat-margin.eu/es/">
+<link rel="alternate" hreflang="it" href="https://fermat-margin.eu/it/">
+<link rel="alternate" hreflang="pt" href="https://fermat-margin.eu/pt/">
+<link rel="alternate" hreflang="tr" href="https://fermat-margin.eu/tr/">
+<link rel="alternate" hreflang="ru" href="https://fermat-margin.eu/ru/">
+<link rel="alternate" hreflang="ar" href="https://fermat-margin.eu/ar/">
+<link rel="alternate" hreflang="zh" href="https://fermat-margin.eu/zh/">
+<link rel="alternate" hreflang="ja" href="https://fermat-margin.eu/ja/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M5 0v16' stroke='%23c8372d' stroke-width='2'/><path d='M8 5h6M8 9h6' stroke='%231b2a49' stroke-width='1.5'/></svg>">
+<link rel="stylesheet" href="/style.css">
+<script type="module" src="/app.js"></script>
+</head>
+<body>
+<header class="row">
+  <div>
+    <p class="name">Fermat Margin</p>
+    <nav class="langs"><a href="/?fr" lang="fr" hreflang="fr">Français</a> <a href="/en/" lang="en" hreflang="en">English</a> <a href="/de/" lang="de" hreflang="de" aria-current="page">Deutsch</a> <a href="/es/" lang="es" hreflang="es">Español</a> <a href="/it/" lang="it" hreflang="it">Italiano</a> <a href="/pt/" lang="pt" hreflang="pt">Português</a> <a href="/tr/" lang="tr" hreflang="tr">Türkçe</a> <a href="/ru/" lang="ru" hreflang="ru">Русский</a> <a href="/ar/" lang="ar" hreflang="ar">العربية</a> <a href="/zh/" lang="zh" hreflang="zh">中文</a> <a href="/ja/" lang="ja" hreflang="ja">日本語</a></nav>
+  </div>
+  <div>
+    <h1>Beweisen Sie, dass Ihre Arbeit heute existiert, ohne sie zu zeigen.</h1>
+    <p class="lead">Für Forschung und Dissertationen. Sie brauchen kein Konto und zahlen nichts: Der Dienst lebt von Spenden.</p>
+    <p class="promise">Ihr Dokument verlässt niemals Ihren Computer.</p>
+  </div>
+</header>
+
+<main>
+  <section class="row tool" aria-label="Zeitstempel für eine Datei setzen oder prüfen">
+    <aside class="note">
+      <p id="margin-date" class="stamp" hidden></p>
+      <div id="margin-quote">
+        <p><q>Ich habe hierfür einen wahrhaft wunderbaren Beweis gefunden, doch ist der Rand hier zu schmal, um ihn zu fassen.</q></p>
+        <p>Fermat, um 1637. Der Beweis wurde nie gefunden.</p>
+      </div>
+    </aside>
+    <div>
+      <div class="tabs" role="tablist">
+        <button role="tab" id="tab-notarize" aria-controls="p-notarize" aria-selected="true">Zeitstempel setzen</button>
+        <button role="tab" id="tab-verify" aria-controls="p-verify" aria-selected="false" tabindex="-1">Prüfen</button>
+      </div>
+
+      <div role="tabpanel" id="p-notarize" aria-labelledby="tab-notarize">
+        <p>Wählen Sie eine Datei: einen Artikel, Code, einen formalen Beweis, ein Foto Ihrer Notizen. <strong>Sie bleibt auf Ihrem Computer.</strong></p>
+        <label class="drop"><input type="file" id="n-file"><span>Datei auswählen oder hier ablegen</span></label>
+        <button class="go" id="n-go" disabled>Zeitstempel für diese Datei setzen</button>
+        <div id="n-out" class="out" role="status"></div>
+      </div>
+
+      <div role="tabpanel" id="p-verify" aria-labelledby="tab-verify" hidden>
+        <p>Sie brauchen die unveränderte Originaldatei und den zugehörigen Beleg. <strong>Beide bleiben auf Ihrem Computer.</strong></p>
+        <div class="pair">
+          <label class="drop"><input type="file" id="v-file"><span>Die Originaldatei</span></label>
+          <label class="drop"><input type="file" id="v-receipt" accept=".json,application/json"><span>Der zugehörige Beleg mit der Endung .recu.json</span></label>
+        </div>
+        <button class="go" id="v-go" disabled>Nachweis prüfen</button>
+        <div id="v-out" class="out" role="status"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="row" aria-labelledby="t-how">
+    <h2 id="t-how">So funktioniert es</h2>
+    <ol class="steps">
+      <li>
+        <h3>Ihr Browser berechnet den Fingerabdruck der Datei</h3>
+        <p>Ein digitaler Fingerabdruck ist eine Folge von 64 Zeichen, die aus dem Inhalt berechnet wird. Dieselbe Datei ergibt immer denselben Fingerabdruck, aber aus dem Fingerabdruck lässt sich die Datei nicht wiederherstellen.</p>
+        <div class="demo">
+          <label for="d-text">Probieren Sie es aus: Ändern Sie einen einzigen Buchstaben.</label>
+          <input id="d-text" value="Es gibt unendlich viele Primzahlen." autocomplete="off" spellcheck="false">
+          <output id="d-hash" class="hash" for="d-text"></output>
+          <p id="d-diff" role="status">Das ist der Fingerabdruck dieses Satzes.</p>
+        </div>
+      </li>
+      <li>
+        <h3>Der Fingerabdruck wird mit dem Datum in ein öffentliches Register eingetragen</h3>
+        <p>Dieses Register ist eine Blockchain: Tezos. Jeder kann es lesen. Das Programm, das es führt, erlaubt niemandem, einen Eintrag zu ändern oder zu löschen, auch uns nicht.</p>
+      </li>
+      <li>
+        <h3>Sie behalten die Datei und einen Beleg</h3>
+        <p>Wenn es darauf ankommt, übergeben Sie beides der Person, die Sie überzeugen möchten. Diese Person berechnet den Fingerabdruck neu, findet ihn im Register und liest dort das Datum ab. Sie muss sich nicht auf Ihr Wort verlassen.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section class="row" aria-labelledby="t-limits">
+    <h2 id="t-limits">Was der Nachweis wert ist</h2>
+    <div>
+      <div class="pair">
+        <div>
+          <h3>Er beweist,</h3>
+          <p>dass genau diese Datei spätestens zum eingetragenen Datum existierte.</p>
+          <p class="more"><a href="#droit">Was er vor Gericht wert ist</a></p>
+        </div>
+        <div>
+          <h3>Er beweist nicht,</h3>
+          <ul>
+            <li>dass Sie der Urheber oder die Urheberin sind (aber Sie können <a href="#signer">die Datei signieren</a>),</li>
+            <li>dass der Inhalt richtig ist,</li>
+            <li>dass die Datei ohne KI geschrieben wurde,</li>
+            <li>dass Sie nicht auch andere, sogar widersprüchliche Fassungen mit einem Zeitstempel versehen haben.</li>
+          </ul>
+        </div>
+      </div>
+      <p class="tip">Versehen Sie bei einer Dissertation jede wichtige Fassung mit einem Zeitstempel. Eine Reihe von Daten erzählt die Entstehung einer Arbeit besser als ein einzelnes Datum.</p>
+    </div>
+  </section>
+
+  <section class="row" aria-labelledby="t-faq">
+    <h2 id="t-faq">Häufige Fragen</h2>
+    <div>
+      <details>
+        <summary>Wird mein Dokument irgendwohin gesendet?</summary>
+        <p><strong>Nein, niemals.</strong> Ihr Browser liest die Datei und berechnet ihren Fingerabdruck direkt auf Ihrem Computer. Weder der Inhalt noch der Name der Datei wird übertragen, weder an uns noch an andere.</p>
+        <p>Nur ein Fingerabdruck, der mit einer Zufallszahl unkenntlich gemacht wurde, geht über das Netz. Das Dokument lässt sich daraus nicht wiederherstellen.</p>
+        <p>Sie können das selbst nachprüfen: Öffnen Sie die Registerkarte „Netzwerk“ in den Entwicklertools Ihres Browsers, während Sie einen Zeitstempel setzen. Der Code ist öffentlich, und die Seite verbietet dem Browser, Daten an andere Stellen als die drei benötigten Dienste zu senden.</p>
+      </details>
+      <details>
+        <summary>Was passiert, wenn ich die Datei ändere oder den Beleg verliere?</summary>
+        <p>Der Nachweis funktioniert dann nicht mehr, und niemand kann ihn wiederherstellen. Bewahren Sie eine unveränderte Kopie der Datei zusammen mit dem Beleg auf, zum Beispiel in Ihrem Git-Repository oder in Ihren Backups. Vorsicht: Oft genügt es, ein Dokument zu öffnen und erneut zu speichern, um es zu verändern.</p>
+        <p>Versehen Sie jede neue Fassung wieder mit einem Zeitstempel. Der alte Nachweis bleibt mit der alten Datei gültig.</p>
+      </details>
+      <details>
+        <summary>Wie kann ich zeigen, dass die Arbeit von mir stammt?</summary>
+        <div id="signer">
+          <p>Signieren Sie die Datei, bevor Sie den Zeitstempel setzen, zum Beispiel mit <a href="https://gnupg.org">GPG</a>, einer freien Software für digitale Signaturen:</p>
+          <pre>gpg --sign dissertation.pdf</pre>
+          <p>Versehen Sie dann die erzeugte Datei <code>dissertation.pdf.gpg</code> mit einem Zeitstempel. Sie enthält sowohl Ihr Dokument als auch Ihre Signatur: Bewahren Sie sie zusammen mit dem Beleg auf.</p>
+          <p>Wenn es darauf ankommt, prüft Ihr Gegenüber die Signatur und erhält das Dokument zurück:</p>
+          <pre>gpg --output dissertation.pdf --decrypt dissertation.pdf.gpg</pre>
+          <p>Das beweist, dass die Person, die Ihren Schlüssel besitzt, dieses Dokument spätestens zum eingetragenen Datum hatte und signiert hatte. Ein absoluter Beweis ist es nicht: Man kann auch eine fremde Arbeit signieren. Wer sie aber erst nach Ihnen signiert, hätte ein späteres Datum.</p>
+          <p>Außerdem muss Ihr Schlüssel als Ihrer anerkannt sein. Veröffentlichen Sie ihn schon jetzt, zum Beispiel auf Ihrer beruflichen Webseite. Und verlieren Sie Ihren privaten Schlüssel nicht.</p>
+        </div>
+      </details>
+      <details>
+        <summary>Was sehen die anderen?</summary>
+        <p>Einen Fingerabdruck und ein Datum. Nicht die Datei, nicht ihren Namen, nicht Ihre Identität.</p>
+        <p>In den Fingerabdruck wird eine Zufallszahl eingemischt, die im Beleg steht. So kann selbst jemand, der den Inhalt Ihrer Datei errät, nicht feststellen, ob es für sie einen Zeitstempel gibt.</p>
+      </details>
+      <details>
+        <summary>Und wenn diese Website verschwindet?</summary>
+        <p>Ihre Nachweise lassen sich prüfen, solange das öffentliche Register besteht. Die <a href="https://github.com/yurug/fermat-margin/blob/main/VERIFY.md">Anleitung zur Prüfung ohne diese Website</a> ist zusammen mit dem Code veröffentlicht: Bewahren Sie eine Kopie davon bei Ihren Belegen auf.</p>
+      </details>
+      <details>
+        <summary>Was ist dieser Nachweis vor Gericht wert?</summary>
+        <div id="droit">
+          <p>In der Europäischen Union darf ein Gericht ihn nicht allein deshalb ablehnen, weil er elektronisch ist oder nicht von einem zugelassenen Anbieter stammt. Informieren Sie sich anderswo über das dort geltende Recht. Vier Gründe, ihn ernst zu nehmen:</p>
+          <ul>
+            <li><strong>Das europäische Recht lässt ihn zu.</strong> Die eIDAS-Verordnung sagt dies für jeden elektronischen Zeitstempel (Artikel 41) und seit 2024 auch für <a href="https://data.consilium.europa.eu/doc/document/PE-68-2023-REV-1/de/pdf">elektronische Journale</a> (Artikel 45k).</li>
+            <li><strong>Ein französisches Gericht hat einen solchen Nachweis bereits anerkannt.</strong> Am 20. März 2025 entschied das <a href="https://www.legalis.net/jurisprudences/tribunal-judiciaire-de-marseille-1ere-ch-civile-jugement-du-20-mars-2025/">Tribunal judiciaire de Marseille</a>, ein Gericht erster Instanz, dass Urheberrechte durch „die beiden Protokolle des Blockchain-Zeitstempels“ (unsere Übersetzung) belegt waren, obwohl die Gegenseite sie bestritt. Wie hier waren Fingerabdrücke, in jenem Fall von Zeichnungen, in eine Blockchain eingetragen worden.</li>
+            <li><strong>Sie können nicht rückdatieren.</strong> Das Datum setzt der Betreiber des Netzwerks Etherlink, des Teils von Tezos, in dem der Fingerabdruck eingetragen wird. Weder Sie noch diese Website wählen es, und das Programm des Registers lässt keine Änderung zu.</li>
+            <li><strong>Sachverständige können alles nachrechnen.</strong> Der Fingerabdruck folgt einem öffentlichen Standard, SHA‑256: Niemand weiß, wie man zwei verschiedene Dateien mit demselben Fingerabdruck erzeugt. Das Register und der Code sind öffentlich, und die Prüfung hängt nicht von uns ab.</li>
+          </ul>
+          <p>Die Grenzen: Das Gericht würdigt den Beweiswert frei. Nur bei einem „qualifizierten“ Zeitstempel eines zugelassenen Anbieters wird die Richtigkeit vermutet; dieser hier ist nicht qualifiziert. Das Urteil aus Marseille ist eine Entscheidung erster Instanz, und in jenem Fall hatte auch ein Gerichtsvollzieher die Einträge festgestellt.</p>
+          <p>Um Ihre Position zu stärken, <a href="#signer">signieren Sie Ihre Dateien</a>, setzen Sie regelmäßig Zeitstempel und bewahren Sie Entwürfe und Korrespondenz auf. Wenn viel auf dem Spiel steht, lassen Sie die Prüfung durch einen Gerichtsvollzieher oder einen Notar feststellen und holen Sie anwaltlichen Rat ein: Diese Seite ist keine Rechtsberatung.</p>
+        </div>
+      </details>
+      <details id="credits-faq">
+        <summary>Wer bezahlt das?</summary>
+        <p>Kostenlos ist es nicht: Einen Fingerabdruck einzutragen kostet etwa 0,001 tez <span data-tez="0.001">(0,02 Cent)</span>. Der tez ist die Währung von Tezos. Sie zahlen nichts, denn dieses Konto, das aus Spenden gespeist wird, zahlt für Sie:</p>
+        <p><a class="hash" href="https://etherlink.tzkt.io/tz1bEciq2GRNjUXqwuF3XkzhHF3rRV4RVxZH">tz1bEciq2GRNjUXqwuF3XkzhHF3rRV4RVxZH</a></p>
+        <p><strong id="credits">Kontostand wird gelesen…</strong></p>
+        <p>Wenn es leer ist, wird der Dienst eingestellt. Ein einziger tez <span data-tez="1">(0,19 €)</span> reicht für etwa tausend Zeitstempel. <a href="financer.html">Spenden, auch ohne Vorkenntnisse über Blockchains</a></p>
+        <p>Damit alle etwas davon haben, ist die Zahl der Einträge pro Tag begrenzt.</p>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer class="row">
+  <div class="end">
+    <p>Freie Software, <a href="https://github.com/yurug/fermat-margin">Quellcode auf GitHub</a>. Angeregt durch die <a href="https://csi.math.cnrs.fr/recommandations/2026-12-14/recommandations_doctorat.pdf">Empfehlungen zur Promotion</a> (auf Französisch) des wissenschaftlichen Rats des INSMI, des französischen nationalen Instituts für Mathematik (Abschnitt 3.4), ohne Verbindung zu ihm.</p>
+    <p>Eine Frage, ein Fehler, eine Übersetzung, die besser sein könnte? <a href="https://github.com/yurug/fermat-margin/issues">Eröffnen Sie ein Issue auf GitHub</a> oder schreiben Sie an <a href="mailto:yann.regisgianas@gmail.com">yann.regisgianas@gmail.com</a>.</p>
+  </div>
+</footer>
+</body>
+</html>

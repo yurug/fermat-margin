@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="资助Fermat Margin：购买少量tez并发送，每一步都有说明。">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src https://michelson.etherlink.mainnet.octez.io https://api.tzkt.io; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'">
+<title>资助Fermat Margin：分步指南</title>
+<link rel="canonical" href="https://fermat-margin.eu/zh/financer.html">
+<link rel="alternate" hreflang="fr" href="https://fermat-margin.eu/financer.html">
+<link rel="alternate" hreflang="en" href="https://fermat-margin.eu/en/financer.html">
+<link rel="alternate" hreflang="de" href="https://fermat-margin.eu/de/financer.html">
+<link rel="alternate" hreflang="es" href="https://fermat-margin.eu/es/financer.html">
+<link rel="alternate" hreflang="it" href="https://fermat-margin.eu/it/financer.html">
+<link rel="alternate" hreflang="pt" href="https://fermat-margin.eu/pt/financer.html">
+<link rel="alternate" hreflang="tr" href="https://fermat-margin.eu/tr/financer.html">
+<link rel="alternate" hreflang="ru" href="https://fermat-margin.eu/ru/financer.html">
+<link rel="alternate" hreflang="ar" href="https://fermat-margin.eu/ar/financer.html">
+<link rel="alternate" hreflang="zh" href="https://fermat-margin.eu/zh/financer.html">
+<link rel="alternate" hreflang="ja" href="https://fermat-margin.eu/ja/financer.html">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M5 0v16' stroke='%23c8372d' stroke-width='2'/><path d='M8 5h6M8 9h6' stroke='%231b2a49' stroke-width='1.5'/></svg>">
+<link rel="stylesheet" href="/style.css">
+<script type="module" src="/financer.js"></script>
+</head>
+<body>
+<header class="row">
+  <div>
+    <p class="name"><a href="./">Fermat Margin</a></p>
+    <nav class="langs"><a href="/financer.html" lang="fr" hreflang="fr">Français</a> <a href="/en/financer.html" lang="en" hreflang="en">English</a> <a href="/de/financer.html" lang="de" hreflang="de">Deutsch</a> <a href="/es/financer.html" lang="es" hreflang="es">Español</a> <a href="/it/financer.html" lang="it" hreflang="it">Italiano</a> <a href="/pt/financer.html" lang="pt" hreflang="pt">Português</a> <a href="/tr/financer.html" lang="tr" hreflang="tr">Türkçe</a> <a href="/ru/financer.html" lang="ru" hreflang="ru">Русский</a> <a href="/ar/financer.html" lang="ar" hreflang="ar">العربية</a> <a href="/zh/financer.html" lang="zh" hreflang="zh" aria-current="page">中文</a> <a href="/ja/financer.html" lang="ja" hreflang="ja">日本語</a></nav>
+  </div>
+  <div>
+    <h1>资助今后的存证。</h1>
+    <p class="lead">您不需要懂区块链。每一步都有说明。</p>
+  </div>
+</header>
+
+<main>
+  <section class="row tool" aria-label="捐款地址">
+    <aside class="note">
+      <div><p>1 tez可供本服务支付约<strong id="per-tez">1,000</strong>次存证。</p><p id="rate">2026年12月底，1 tez约值0.19欧元。</p></div>
+    </aside>
+    <div>
+      <div class="sheet">
+        <p><strong id="credits">正在读取余额……</strong></p>
+        <p>请通过Tezos网络将捐款发送到以下地址：</p>
+        <p><code id="payer" class="hash">tz1bEciq2GRNjUXqwuF3XkzhHF3rRV4RVxZH</code></p>
+        <button class="go" id="copy">复制地址</button>
+        <p>已经有tez了？从您的钱包发送即可，不需要其他操作。如果还没有，请按下面三个步骤进行。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="row" aria-labelledby="t-words">
+    <h2 id="t-words">先认识三个词</h2>
+    <dl>
+      <dt>Tez</dt>
+      <dd>Tezos的货币，而Tezos就是本网站用作账本的区块链。交易平台把这种货币称为“Tezos”或“XTZ”。</dd>
+      <dt>钱包</dt>
+      <dd>用来保管和发送tez的应用程序。它会给您一个以“tz”开头的地址，作用类似银行账号。</dd>
+      <dt>平台</dt>
+      <dd>出售tez、收取欧元或其他货币的公司。平台通常会核实您的身份，首次使用时可能需要一些时间。</dd>
+    </dl>
+  </section>
+
+  <section class="row" aria-labelledby="t-steps">
+    <h2 id="t-steps">您的第一笔捐款</h2>
+    <ol class="steps">
+      <li>
+        <h3>创建钱包</h3>
+        <p>安装<a href="https://templewallet.com">Temple</a>，这是一款用于Tezos的开源钱包。这里介绍的是它的浏览器扩展程序。请选择最快捷的“Continue with Google”，或选择“创建新钱包”。</p>
+        <p>如果使用Google，您的账户中会保存一份加密备份：请记住您设置的密码。否则，Temple会给您一组由多个单词组成的助记词：请抄写在纸上。密码和助记词都绝不要告诉任何人。然后复制您的Tezos地址，也就是以“tz”开头的那个。</p>
+        <p>为什么不把买到的tez直接发送到我们的地址？因为大多数卖家只向您本人的钱包交付。</p>
+      </li>
+      <li>
+        <h3>购买少量tez</h3>
+        <p>请从以下方式中任选一种。无论哪种方式，都请把tez发送到<strong>您自己的</strong>钱包地址。</p>
+        <div class="ways">
+          <div>
+            <h4>在钱包中用银行卡购买</h4>
+            <p>在Temple中点击“Deposit”，再点击“Buy with Fiat”。选择Tezos (XTZ)和卖家Mt Pelerin（一家瑞士公司）。您的地址已自动填好。</p>
+            <p>这是最短的途径。Mt Pelerin没有标明最低金额；确认之前请先查看手续费。</p>
+          </div>
+          <div>
+            <h4>在Kraken上通过银行转账购买</h4>
+            <p>在<a href="https://www.kraken.com/buy/xtz">Kraken</a>开户，存入欧元，购买Tezos (XTZ)，然后<a href="https://support.kraken.com/articles/360048656092-how-to-withdraw-funds-from-your-kraken-account">提取</a>到您的钱包。</p>
+            <p>提取手续费：0.4 tez <span data-tez="0.4">(€0.08)</span>。用银行卡购买后，提取可能会被冻结72小时。</p>
+          </div>
+          <div>
+            <h4>在Bitvavo上购买</h4>
+            <p>在荷兰平台<a href="https://bitvavo.com/en">Bitvavo</a>上，做法相同：存入欧元，购买，然后提取到您的钱包。</p>
+            <p>最低购买金额为5欧元。提取：手续费1.7 tez <span data-tez="1.7">(€0.32)</span>，最低提取量5.4 tez <span data-tez="5.4">(€1.02)</span>。</p>
+          </div>
+          <div>
+            <h4>在Coinbase上购买</h4>
+            <p>如果您已有该平台的账户，这种方式很方便：<a href="https://www.coinbase.com/how-to-buy/tezos">购买Tezos</a>，然后选择Tezos网络，发送到您的钱包。</p>
+            <p>发送前会显示手续费。</p>
+          </div>
+        </div>
+        <p>以上为2026年12月31日的费用，日后可能变动。我们与这些公司没有任何关联。</p>
+      </li>
+      <li>
+        <h3>发送捐款</h3>
+        <p>在您的钱包中选择“发送”，粘贴在本页顶部复制的地址，并填写金额。请留出一点点tez，用来支付发送手续费。</p>
+        <p>确认之前，请核对地址的开头和结尾：转账无法撤销。</p>
+        <p>不到一分钟，就可以<a href="https://tzkt.io/tz1bEciq2GRNjUXqwuF3XkzhHF3rRV4RVxZH">在Tezos的公共账本中</a>看到您的捐款。收到的捐款累计达到1.2 tez <span data-tez="1.2">(€0.23)</span>后，会在一小时内计入上方的余额。</p>
+      </li>
+    </ol>
+  </section>
+
+  <section class="row" aria-labelledby="t-care">
+    <h2 id="t-care">捐款之前</h2>
+    <ul class="plain">
+      <li>请确认您所在的地方允许购买加密货币，并且卖家在当地提供服务。</li>
+      <li>只购买您打算捐出的数量：tez的价格会波动，而且这不是投资。</li>
+      <li>绝不要透露钱包的密码或助记词。这次捐款中，不会有人向您索要。</li>
+      <li>捐款不予退还，也不附带任何回报或可用于抵税的收据。</li>
+      <li>转账是公开的：任何人都能看到金额和您的钱包地址。</li>
+    </ul>
+  </section>
+</main>
+
+<footer class="row">
+  <div class="end">
+    <p>自由软件，<a href="https://github.com/yurug/fermat-margin">源代码见GitHub</a>。本项目受到法国国家数学科学研究所（INSMI）科学委员会<a href="https://csi.math.cnrs.fr/recommandations/2026-12-14/recommandations_doctorat.pdf">关于博士培养的建议</a>（法文，第3.4节）的启发，但与该委员会没有关联。</p>
+    <p>有疑问、发现错误或想改进译文？请<a href="https://github.com/yurug/fermat-margin/issues">在 GitHub 上提交 issue</a>，或发送邮件至 <a href="mailto:yann.regisgianas@gmail.com">yann.regisgianas@gmail.com</a>。</p>
+  </div>
+</footer>
+</body>
+</html>

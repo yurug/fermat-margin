@@ -6,6 +6,7 @@
   "scripts": {
     "vendor": "esbuild scripts/blake2b-entry.js --bundle --format=esm --minify --outfile=site/vendor/blake2b.js",
     "test": "node --test test/*.test.mjs",
+    "translate": "node scripts/translate.mjs",
     "build:relay": "esbuild relay/server.js --bundle --platform=node --format=cjs --outfile=relay/dist/server.cjs"
   },
   "devDependencies": {

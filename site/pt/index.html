@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Date as suas pesquisas sem revelá-las.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src https://michelson.etherlink.mainnet.octez.io https://relais.fermat-margin.eu https://api.tzkt.io; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Fermat Margin: datar um trabalho de pesquisa sem revelá-lo</title>
+<link rel="canonical" href="https://fermat-margin.eu/pt/">
+<link rel="alternate" hreflang="fr" href="https://fermat-margin.eu/">
+<link rel="alternate" hreflang="en" href="https://fermat-margin.eu/en/">
+<link rel="alternate" hreflang="de" href="https://fermat-margin.eu/de/">
+<link rel="alternate" hreflang="es" href="https://fermat-margin.eu/es/">
+<link rel="alternate" hreflang="it" href="https://fermat-margin.eu/it/">
+<link rel="alternate" hreflang="pt" href="https://fermat-margin.eu/pt/">
+<link rel="alternate" hreflang="tr" href="https://fermat-margin.eu/tr/">
+<link rel="alternate" hreflang="ru" href="https://fermat-margin.eu/ru/">
+<link rel="alternate" hreflang="ar" href="https://fermat-margin.eu/ar/">
+<link rel="alternate" hreflang="zh" href="https://fermat-margin.eu/zh/">
+<link rel="alternate" hreflang="ja" href="https://fermat-margin.eu/ja/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M5 0v16' stroke='%23c8372d' stroke-width='2'/><path d='M8 5h6M8 9h6' stroke='%231b2a49' stroke-width='1.5'/></svg>">
+<link rel="stylesheet" href="/style.css">
+<script type="module" src="/app.js"></script>
+</head>
+<body>
+<header class="row">
+  <div>
+    <p class="name">Fermat Margin</p>
+    <nav class="langs"><a href="/?fr" lang="fr" hreflang="fr">Français</a> <a href="/en/" lang="en" hreflang="en">English</a> <a href="/de/" lang="de" hreflang="de">Deutsch</a> <a href="/es/" lang="es" hreflang="es">Español</a> <a href="/it/" lang="it" hreflang="it">Italiano</a> <a href="/pt/" lang="pt" hreflang="pt" aria-current="page">Português</a> <a href="/tr/" lang="tr" hreflang="tr">Türkçe</a> <a href="/ru/" lang="ru" hreflang="ru">Русский</a> <a href="/ar/" lang="ar" hreflang="ar">العربية</a> <a href="/zh/" lang="zh" hreflang="zh">中文</a> <a href="/ja/" lang="ja" hreflang="ja">日本語</a></nav>
+  </div>
+  <div>
+    <h1>Prove que o seu trabalho existe hoje, sem mostrá-lo.</h1>
+    <p class="lead">Para a pesquisa e as teses. Sem criar conta e sem pagar nada: o serviço vive de doações.</p>
+    <p class="promise">O seu documento nunca sai do seu computador.</p>
+  </div>
+</header>
+
+<main>
+  <section class="row tool" aria-label="Certificar a data de um arquivo ou verificá-la">
+    <aside class="note">
+      <p id="margin-date" class="stamp" hidden></p>
+      <div id="margin-quote">
+        <p><q>Eu tenho uma demonstração realmente maravilhosa para esta proposição, mas esta margem é muito estreita para contê-la.</q></p>
+        <p>Fermat, por volta de 1637. A demonstração nunca foi encontrada.</p>
+      </div>
+    </aside>
+    <div>
+      <div class="tabs" role="tablist">
+        <button role="tab" id="tab-notarize" aria-controls="p-notarize" aria-selected="true">Certificar a data</button>
+        <button role="tab" id="tab-verify" aria-controls="p-verify" aria-selected="false" tabindex="-1">Verificar</button>
+      </div>
+
+      <div role="tabpanel" id="p-notarize" aria-labelledby="tab-notarize">
+        <p>Escolha um arquivo: um artigo, código, uma demonstração formal, uma foto das suas anotações. <strong>Ele fica no seu computador.</strong></p>
+        <label class="drop"><input type="file" id="n-file"><span>Escolha um arquivo ou solte-o aqui</span></label>
+        <button class="go" id="n-go" disabled>Certificar a data deste arquivo</button>
+        <div id="n-out" class="out" role="status"></div>
+      </div>
+
+      <div role="tabpanel" id="p-verify" aria-labelledby="tab-verify" hidden>
+        <p>São necessários o arquivo original, sem alterações, e o seu recibo. <strong>Os dois ficam no seu computador.</strong></p>
+        <div class="pair">
+          <label class="drop"><input type="file" id="v-file"><span>O arquivo original</span></label>
+          <label class="drop"><input type="file" id="v-receipt" accept=".json,application/json"><span>O recibo dele, terminado em .recu.json</span></label>
+        </div>
+        <button class="go" id="v-go" disabled>Verificar a prova</button>
+        <div id="v-out" class="out" role="status"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="row" aria-labelledby="t-how">
+    <h2 id="t-how">Como funciona</h2>
+    <ol class="steps">
+      <li>
+        <h3>O seu navegador calcula a impressão digital do arquivo</h3>
+        <p>Uma impressão digital é uma sequência de 64 caracteres calculada a partir do conteúdo. O mesmo arquivo dá sempre a mesma impressão digital, mas ela não permite reconstituir o arquivo.</p>
+        <div class="demo">
+          <label for="d-text">Experimente: mude uma única letra.</label>
+          <input id="d-text" value="Existem infinitos números primos." autocomplete="off" spellcheck="false">
+          <output id="d-hash" class="hash" for="d-text"></output>
+          <p id="d-diff" role="status">Esta é a impressão digital da frase.</p>
+        </div>
+      </li>
+      <li>
+        <h3>A impressão digital é gravada, com a data, em um registro público</h3>
+        <p>Esse registro é uma blockchain, a Tezos. Qualquer pessoa pode consultá-lo. O programa que o mantém não permite que ninguém altere ou apague uma entrada, nem mesmo nós.</p>
+      </li>
+      <li>
+        <h3>Você guarda o arquivo e um recibo</h3>
+        <p>Quando chegar a hora, entregue os dois à pessoa que precisa convencer. Ela recalcula a impressão digital, encontra-a no registro e lê ali a data. Não precisa acreditar só na sua palavra.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section class="row" aria-labelledby="t-limits">
+    <h2 id="t-limits">O que vale a prova</h2>
+    <div>
+      <div class="pair">
+        <div>
+          <h3>Ela prova</h3>
+          <p>que este exato arquivo existia, no mais tardar, na data gravada.</p>
+          <p class="more"><a href="#droit">O que ela vale perante um juiz</a></p>
+        </div>
+        <div>
+          <h3>Ela não prova</h3>
+          <ul>
+            <li>que você é o autor ou a autora (mas pode <a href="#signer">assinar o arquivo</a>),</li>
+            <li>que o conteúdo está correto,</li>
+            <li>que foi escrito sem IA,</li>
+            <li>que você não certificou a data de outras versões, mesmo contraditórias.</li>
+          </ul>
+        </div>
+      </div>
+      <p class="tip">Para uma tese, certifique a data de cada versão importante. Uma série de datas conta a história de um trabalho melhor do que uma data isolada.</p>
+    </div>
+  </section>
+
+  <section class="row" aria-labelledby="t-faq">
+    <h2 id="t-faq">Perguntas frequentes</h2>
+    <div>
+      <details>
+        <summary>O meu documento é enviado para algum lugar?</summary>
+        <p><strong>Não, nunca.</strong> O seu navegador lê o arquivo e calcula a impressão digital ali mesmo. Nem o conteúdo nem o nome do arquivo são transmitidos, a nós ou a quem quer que seja.</p>
+        <p>Só uma impressão digital, misturada com um número aleatório, passa pela rede. Não é possível recuperar o documento a partir dela.</p>
+        <p>Você mesmo pode conferir: abra a aba “Rede” das ferramentas de desenvolvimento do seu navegador enquanto certifica uma data. O código é público, e a página proíbe o navegador de enviar dados para qualquer lugar além dos três serviços de que ela precisa.</p>
+      </details>
+      <details>
+        <summary>E se eu alterar o arquivo ou perder o recibo?</summary>
+        <p>A prova deixa de funcionar, e ninguém pode reconstituí-la. Guarde uma cópia intacta do arquivo com o seu recibo, por exemplo no seu repositório Git ou nos seus backups. Atenção: muitas vezes, basta abrir um documento e salvá-lo de novo para alterá-lo.</p>
+        <p>Certifique também a data de cada nova versão. A prova antiga continua válida com o arquivo antigo.</p>
+      </details>
+      <details>
+        <summary>Como mostrar que a autoria é minha?</summary>
+        <div id="signer">
+          <p>Assine o arquivo antes de certificar a data, por exemplo com o <a href="https://gnupg.org">GPG</a>, um software livre de assinatura digital:</p>
+          <pre>gpg --sign tese.pdf</pre>
+          <p>Depois, certifique a data do arquivo obtido, <code>tese.pdf.gpg</code>. Ele contém ao mesmo tempo o seu documento e a sua assinatura: guarde-o com o recibo.</p>
+          <p>Quando chegar a hora, quem for ler verifica a assinatura e recupera o documento:</p>
+          <pre>gpg --output tese.pdf --decrypt tese.pdf.gpg</pre>
+          <p>Isso prova que o titular da sua chave tinha este documento, e o havia assinado, no mais tardar na data gravada. Não é uma prova absoluta: é possível assinar o trabalho de outra pessoa. Mas quem o assinasse depois de você teria uma data posterior.</p>
+          <p>Também é preciso que a chave seja reconhecida como sua. Publique-a desde já, por exemplo na sua página profissional. E não perca a sua chave privada.</p>
+        </div>
+      </details>
+      <details>
+        <summary>O que os outros veem?</summary>
+        <p>Uma impressão digital e uma data. Nem o arquivo, nem o nome dele, nem a sua identidade.</p>
+        <p>Um número aleatório, guardado no recibo, é misturado à impressão digital. Assim, mesmo quem adivinhar o conteúdo do seu arquivo não consegue saber se a data dele foi certificada.</p>
+      </details>
+      <details>
+        <summary>E se este site desaparecer?</summary>
+        <p>As suas provas podem ser verificadas enquanto o registro público existir. O <a href="https://github.com/yurug/fermat-margin/blob/main/VERIFY.md">método para verificar sem este site</a> está publicado com o código: guarde uma cópia dele com os seus recibos.</p>
+      </details>
+      <details>
+        <summary>O que vale esta prova perante um juiz?</summary>
+        <div id="droit">
+          <p>Na União Europeia, um juiz não pode rejeitá-la só por ser eletrônica ou por não vir de um prestador autorizado. Em outros lugares, veja o que diz a legislação local. Quatro razões para levá-la a sério:</p>
+          <ul>
+            <li><strong>O direito europeu a admite.</strong> O Regulamento eIDAS diz isso de todo selo temporal eletrônico, ou carimbo do tempo (artigo 41.º), e, desde 2024, dos <a href="https://data.consilium.europa.eu/doc/document/PE-68-2023-REV-1/pt/pdf">livros-razão eletrônicos</a> (artigo 45.º-K).</li>
+            <li><strong>Um tribunal francês já a aceitou.</strong> Em 20 de março de 2025, o <a href="https://www.legalis.net/jurisprudences/tribunal-judiciaire-de-marseille-1ere-ch-civile-jugement-du-20-mars-2025/">Tribunal judiciaire de Marselha</a> (primeira instância) considerou que direitos autorais estavam comprovados pelas “duas constatações do selo temporal blockchain” (tradução nossa), embora a parte contrária contestasse isso. Impressões digitais de desenhos tinham sido gravadas em uma blockchain, como aqui.</li>
+            <li><strong>Não é possível antedatar.</strong> A data é definida pelo operador da rede Etherlink, a parte da Tezos onde a impressão digital é gravada. Nem você nem este site a escolhem, e o programa do registro não permite alterá-la.</li>
+            <li><strong>Um perito pode refazer tudo.</strong> A impressão digital segue um padrão público, SHA‑256: ninguém sabe criar dois arquivos diferentes que tenham a mesma. O registro e o código são públicos, e a verificação não depende de nós.</li>
+          </ul>
+          <p>Os limites: o juiz aprecia livremente o valor da prova. Só um selo temporal dito “qualificado”, emitido por um prestador autorizado, é presumido exato; este não é. A decisão de Marselha é de primeira instância, em um caso no qual um huissier (oficial de justiça francês) também havia atestado as entradas.</p>
+          <p>Para reforçar o seu caso, <a href="#signer">assine os seus arquivos</a>, certifique datas regularmente e guarde os seus rascunhos e a sua correspondência. Se houver muito em jogo, peça a um tabelião ou notário que ateste a verificação e consulte um advogado: esta página não constitui aconselhamento jurídico.</p>
+        </div>
+      </details>
+      <details id="credits-faq">
+        <summary>Quem paga?</summary>
+        <p>Não é de graça: gravar uma impressão digital custa cerca de 0,001 tez <span data-tez="0.001">(0,02 centavo de euro)</span>. O tez é a moeda da Tezos. Você não paga nada, porque esta conta, mantida por doações, paga por você:</p>
+        <p><a class="hash" href="https://etherlink.tzkt.io/tz1bEciq2GRNjUXqwuF3XkzhHF3rRV4RVxZH">tz1bEciq2GRNjUXqwuF3XkzhHF3rRV4RVxZH</a></p>
+        <p><strong id="credits">Consultando o saldo…</strong></p>
+        <p>Quando ela se esgotar, o serviço vai parar. Um único tez <span data-tez="1">(€ 0,19)</span> paga cerca de mil certificações. <a href="financer.html">Fazer uma doação, mesmo sem saber nada de blockchains</a></p>
+        <p>Para que todos possam aproveitar, o número de entradas gravadas por dia é limitado.</p>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer class="row">
+  <div class="end">
+    <p>Software livre, <a href="https://github.com/yurug/fermat-margin">código-fonte no GitHub</a>. Inspirado nas <a href="https://csi.math.cnrs.fr/recommandations/2026-12-14/recommandations_doctorat.pdf">recomendações sobre o doutorado</a> (em francês) do conselho científico do INSMI, o instituto nacional francês de matemática (seção 3.4), sem vínculo com ele.</p>
+    <p>Uma pergunta, um erro, uma tradução a melhorar? <a href="https://github.com/yurug/fermat-margin/issues">Abra uma issue no GitHub</a> ou escreva para <a href="mailto:yann.regisgianas@gmail.com">yann.regisgianas@gmail.com</a>.</p>
+  </div>
+</footer>
+</body>
+</html>

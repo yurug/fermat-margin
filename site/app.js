@@ -1,10 +1,11 @@
 import config from './config.js';
+import { lang, t } from './i18n.js';
 import { showCredits } from './credits.js';
 import { showEuros } from './euros.js';
 import { commit, hashFile, lookup, toHex, verify } from './core.js';
 
 const $ = (id) => document.getElementById(id);
-const when = (d) => d.toLocaleString('fr-FR', { dateStyle: 'long', timeStyle: 'long' });
+const when = (d) => d.toLocaleString(lang, { dateStyle: 'long', timeStyle: 'long' });
 
 function show(out, kind, ...lines) {
   out.className = `out ${kind}`;
@@ -41,15 +42,15 @@ function picker(id, onChange) {
 // Before the contract is deployed, explain the page but keep the actions closed.
 if (!config.contract) {
   for (const id of ['n-file', 'v-file', 'v-receipt']) $(id).disabled = true;
-  for (const id of ['n-out', 'v-out']) show($(id), '', 'Le service n’est pas encore ouvert. Revenez bientôt.');
+  for (const id of ['n-out', 'v-out']) show($(id), '', t.closed);
 }
 
 // The operation as TzKT, an independent index of the chain, shows it. The hash may come from a receipt: check its form.
 function operationLink(hash) {
   const valid = typeof hash === 'string' && /^o[1-9A-HJ-NP-Za-km-z]{50}$/.test(hash);
   const a = valid
-    ? link('Voir l’opération sur TzKT, un explorateur public de la blockchain', `${config.explorer}/${hash}`)
-    : link('Voir le registre sur TzKT, un explorateur public de la blockchain', `${config.explorer}/${config.contract}`);
+    ? link(t.seeOperation, `${config.explorer}/${hash}`)
+    : link(t.seeRegister, `${config.explorer}/${config.contract}`);
   a.target = '_blank'; // leaving the page would lose the receipt and the chosen files
   a.rel = 'noopener';
   return a;
@@ -70,7 +71,7 @@ async function busy(button, out, message, action) {
     await action();
   } catch (e) {
     console.error(e);
-    show(out, 'bad', e.userMessage ?? 'Le réseau ne répond pas. Réessayez dans un instant.');
+    show(out, 'bad', e.userMessage ?? t.network);
   }
   button.disabled = false;
 }
@@ -83,7 +84,7 @@ showEuros();
 showCredits($('credits')).then((c) => {
   if (c?.entries !== 0 || !config.contract) return;
   $('n-file').disabled = true;
-  show($('n-out'), 'bad', 'La caisse du service est vide : il ne peut plus payer d’inscription.', link('Faire un don', 'financer.html'));
+  show($('n-out'), 'bad', t.noCredits, link(t.give, 'financer.html'));
 });
 
 // Live demonstration: count how much of the fingerprint one edit changes.
@@ -94,8 +95,8 @@ async function demo() {
   first ??= hash;
   const changed = [...hash].filter((c, i) => c !== first[i]).length;
   $('d-diff').textContent = changed
-    ? `${changed} caractères sur 64 ont changé.`
-    : 'Voici l’empreinte de cette phrase.';
+    ? t.changed(changed)
+    : t.unchanged;
 }
 $('d-text').addEventListener('input', demo);
 demo();
@@ -124,7 +125,7 @@ for (const t of tabs) {
 function inMargin(date) {
   $('margin-date').hidden = !date;
   $('margin-quote').hidden = Boolean(date);
-  if (date) $('margin-date').textContent = date.toLocaleString('fr-FR', { dateStyle: 'long', timeStyle: 'short' });
+  if (date) $('margin-date').textContent = date.toLocaleString(lang, { dateStyle: 'long', timeStyle: 'short' });
 }
 
 // Ask the relay, then read the date on chain: the relay is not trusted.
@@ -134,7 +135,7 @@ async function inscribe(commitment) {
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ commitment: toHex(commitment) }),
   });
-  if (res.status === 429) throw failure('Limite d’utilisation atteinte. Réessayez plus tard.');
+  if (res.status === 429) throw failure(t.limit);
   const { operation = null } = await res.json();
   const date = await lookup(config, commitment);
   if (!date) throw new Error(`Not recorded (relay: ${res.status})`);
@@ -146,7 +147,7 @@ async function persist(action, attempts = 4) {
   for (let n = 1; ; n++) {
     try { return await action(); } catch (e) {
       if (e.userMessage) throw e;
-      if (n === attempts) throw failure('Le réseau ne répond pas. Laissez cette page ouverte et cliquez de nouveau : votre inscription sera reprise là où elle en était.');
+      if (n === attempts) throw failure(t.resume);
       console.warn(`Attempt ${n} failed:`, e);
       await new Promise((r) => setTimeout(r, 2000));
     }
@@ -157,7 +158,7 @@ async function persist(action, attempts = 4) {
 let salt;
 const nFile = picker('n-file', () => { salt = null; $('n-go').disabled = !nFile.files[0]; $('n-out').replaceChildren(); inMargin(null); });
 
-$('n-go').addEventListener('click', () => busy($('n-go'), $('n-out'), 'Inscription en cours, quelques secondes…', async () => {
+$('n-go').addEventListener('click', () => busy($('n-go'), $('n-out'), t.recording, async () => {
   const file = nFile.files[0];
   salt ??= crypto.getRandomValues(new Uint8Array(32));
   const fileHash = await hashFile(file);
@@ -169,11 +170,11 @@ $('n-go').addEventListener('click', () => busy($('n-go'), $('n-out'), 'Inscripti
     date: date.toISOString(), network: config.network, contract: config.contract, operation,
   };
   const url = URL.createObjectURL(new Blob([JSON.stringify(receipt, null, 2)], { type: 'application/json' }));
-  const download = link('Télécharger le reçu', url, `${file.name}.recu.json`);
+  const download = link(t.download, url, `${file.name}.recu.json`);
   inMargin(date);
-  show($('n-out'), 'ok', `Notarisé le ${when(date)}.`,
-    'Rangez maintenant le reçu avec ce fichier exact. Sans l’un ou l’autre, la preuve est perdue.',
-    download, 'Seule cette empreinte a été publiée :', fingerprint(receipt.commitment),
+  show($('n-out'), 'ok', t.notarized(when(date)),
+    t.keep,
+    download, t.published, fingerprint(receipt.commitment),
     operationLink(operation));
   download.click();
 }));
@@ -183,18 +184,18 @@ const vFile = picker('v-file', ready);
 const vReceipt = picker('v-receipt', ready);
 
 const PROBLEMS = {
-  'bad-receipt': 'Ce reçu est illisible ou incomplet.',
-  'other-contract': 'Ce reçu renvoie à un autre registre que celui de ce site. Nous ne pouvons pas le confirmer.',
-  'file-mismatch': 'Le fichier et le reçu ne correspondent pas : soit le fichier a été modifié depuis, soit ce n’est pas le bon reçu.',
-  absent: 'Aucune inscription trouvée sur la blockchain pour ce reçu.',
+  'bad-receipt': t.badReceipt,
+  'other-contract': t.otherContract,
+  'file-mismatch': t.mismatch,
+  absent: t.absent,
 };
 
-$('v-go').addEventListener('click', () => busy($('v-go'), $('v-out'), 'Vérification…', async () => {
+$('v-go').addEventListener('click', () => busy($('v-go'), $('v-out'), t.checking, async () => {
   const receipt = await vReceipt.files[0].text().then(JSON.parse).catch(() => null);
   const r = await verify(config, vFile.files[0], receipt);
   if (r.status !== 'ok') return show($('v-out'), 'bad', PROBLEMS[r.status]);
   inMargin(r.date);
-  show($('v-out'), 'ok', `Preuve valide : ce fichier existait le ${when(r.date)}.`,
-    'La date a été lue à l’instant dans le registre public, pas dans le reçu.',
+  show($('v-out'), 'ok', t.valid(when(r.date)),
+    t.source,
     operationLink(receipt.operation));
 }));

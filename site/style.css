@@ -3,6 +3,10 @@
 @font-face { font-family: Stix; src: url(fonts/stix-Italic.woff2); font-style: italic; font-display: swap; }
 @font-face { font-family: Stix; src: url(fonts/stix-SemiBold.woff2); font-weight: 600; font-display: swap; }
 
+@font-face { font-family: Stix; src: url(fonts/stix-ext-Regular.woff2); font-display: swap; unicode-range: U+11E-11F, U+130-131, U+15E-15F, U+400-45F, U+2116; }
+@font-face { font-family: Stix; src: url(fonts/stix-ext-Italic.woff2); font-style: italic; font-display: swap; unicode-range: U+11E-11F, U+130-131, U+15E-15F, U+400-45F, U+2116; }
+@font-face { font-family: Stix; src: url(fonts/stix-ext-SemiBold.woff2); font-weight: 600; font-display: swap; unicode-range: U+11E-11F, U+130-131, U+15E-15F, U+400-45F, U+2116; }
+
 :root {
   color-scheme: light dark;
   --page: light-dark(#ffffff, #171733);
@@ -13,6 +17,7 @@
   --red: light-dark(#c2264b, #ff8aa0);
   --ok: light-dark(#14653f, #7fd8a8);
   --cell: 2rem;
+  --start: left; /* side of the red margin */
   --margin: clamp(12rem, 24vw, 19rem);
 }
 
@@ -21,7 +26,7 @@
 body {
   color: var(--ink); font: 1.1875rem/1.6 Stix, 'STIX Two Text', Cambria, serif;
   min-height: 100vh;
-  background: linear-gradient(var(--red), var(--red)) var(--margin) 0 / 2px 100% no-repeat var(--page);
+  background: linear-gradient(var(--red), var(--red)) var(--start) var(--margin) top 0 / 2px 100% no-repeat var(--page);
 }
 h1, h2, h3, strong, summary, button { font-weight: 600; }
 h1 { font-size: clamp(1.9rem, 1.2rem + 2.4vw, 2.75rem); line-height: 1.15; letter-spacing: -.01em; text-wrap: balance; }
@@ -32,26 +37,31 @@ a { color: inherit; text-underline-offset: .15em; }
 
 /* Every row: the margin, then the page. */
 .row { display: grid; grid-template-columns: var(--margin) minmax(0, 42rem); padding-block: 2.5rem; }
-.row > :first-child:not(:only-child) { padding: 0 1.5rem; text-align: right; }
-.row > :last-child { padding: 0 1.5rem 0 2rem; }
+.row > :first-child:not(:only-child) { padding: 0 1.5rem; text-align: end; }
+.row > :last-child { padding-inline: 2rem 1.5rem; }
 .end { grid-column: 2; }
 header.row { padding-block: 3rem 2rem; }
 .name { font-size: 1.375rem; font-style: italic; line-height: 2.2; }
+.langs { display: flex; flex-wrap: wrap; justify-content: end; gap: 0 .75rem; margin-top: .25rem; font-size: 1rem; line-height: 1.75; }
+.langs a { color: var(--soft); text-decoration: none; font-style: normal; }
+.langs [aria-current] { color: var(--ink); font-weight: 600; }
+.langs a:hover { text-decoration: underline; }
+.promise { margin-top: .5rem; font-weight: 600; }
 .lead { margin-top: .75rem; color: var(--soft); }
 
 /* The tool sits on Séyès ruling. */
 .tool {
   padding-block: var(--cell);
   background:
-    linear-gradient(var(--red), var(--red)) var(--margin) 0 / 2px 100% no-repeat,
+    linear-gradient(var(--red), var(--red)) var(--start) var(--margin) top 0 / 2px 100% no-repeat,
     linear-gradient(var(--line) 1px, transparent 1px) 0 0 / 100% var(--cell),
     linear-gradient(var(--rule) 1px, transparent 1px) 0 0 / 100% calc(var(--cell) / 4),
-    linear-gradient(90deg, var(--line) 1px, transparent 1px) var(--margin) 0 / var(--cell) 100%;
+    linear-gradient(90deg, var(--line) 1px, transparent 1px) var(--start) var(--margin) top 0 / var(--cell) 100%;
 }
 .note { font-size: 1.0625rem; line-height: 1.5; color: var(--soft); }
 .note { text-wrap: pretty; }
 .note > * { background: var(--page); padding: .75rem; border-radius: 4px; }
-.note q { quotes: '«\202F' '\202F»'; font-style: italic; color: var(--ink); }
+.note q { font-style: italic; color: var(--ink); }
 .note div p + p { margin-top: .5rem; font-size: 1rem; }
 .stamp { color: var(--red); font-size: 1.5rem; font-style: italic; line-height: 1.25; animation: write .7s ease-out; }
 @keyframes write { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
@@ -80,14 +90,15 @@ header.row { padding-block: 3rem 2rem; }
 .pair:has(.drop) { margin: 1rem 0; }
 .pair .drop { margin: 0; }
 .steps { list-style-position: outside; }
-.steps > li { margin-left: 1.25rem; padding-left: .5rem; }
+.steps { padding: 0; }
+.steps > li { margin-inline-start: 1.25rem; padding-inline-start: .5rem; }
 .steps > li + li { margin-top: 2rem; }
 .steps > li::marker { color: var(--red); font-weight: 600; }
 .steps p { margin-top: .35rem; }
-.demo { margin-top: 1rem; padding-left: 1.25rem; border-left: 3px solid var(--line); }
+.demo { margin-top: 1rem; padding-inline-start: 1.25rem; border-inline-start: 3px solid var(--line); }
 .demo input { display: block; width: 100%; margin: .4rem 0 .75rem; padding: .5rem .75rem; font: inherit; color: inherit; background: none; border: 1px solid var(--soft); border-radius: 6px; }
 .demo p { color: var(--soft); }
-.pair ul { padding-left: 1.1rem; }
+.pair ul { padding: 0; padding-inline-start: 1.1rem; }
 details pre { margin-top: .5rem; padding: .5rem .75rem; font: 1rem/1.5 ui-monospace, 'DejaVu Sans Mono', monospace; background: var(--rule); border-radius: 6px; overflow-x: auto; }
 code { font: .9em ui-monospace, 'DejaVu Sans Mono', monospace; }
 code.hash { font-size: 1rem; }
@@ -96,7 +107,7 @@ details { border-bottom: 1px solid var(--line); padding: .75rem 0; }
 details:first-child { padding-top: 0; }
 summary { cursor: pointer; }
 details p { margin-top: .5rem; }
-details ul { margin-top: .5rem; padding-left: 1.25rem; }
+details ul { margin-top: .5rem; padding: 0; padding-inline-start: 1.25rem; }
 details li + li { margin-top: .5rem; }
 .more { margin-top: .5rem; }
 h4 { font-size: 1.125rem; font-weight: 600; line-height: 1.4; }
@@ -106,19 +117,33 @@ h4 { font-size: 1.125rem; font-weight: 600; line-height: 1.4; }
 dt { font-weight: 600; }
 dd + dt, .plain li + li { margin-top: .75rem; }
 .plain { list-style-position: outside; }
-.plain li { margin-left: 1.25rem; padding-left: .25rem; }
-.ways { display: grid; gap: 1.25rem; margin: 1.25rem 0; padding-left: 1.25rem; border-left: 3px solid var(--line); }
+.plain li { margin-inline-start: 1.25rem; padding-inline-start: .25rem; }
+.ways { display: grid; gap: 1.25rem; margin: 1.25rem 0; padding-inline-start: 1.25rem; border-inline-start: 3px solid var(--line); }
 footer { font-size: 1rem; color: var(--soft); }
+footer p + p { margin-top: .5rem; }
 
 /* Narrow screens: the margin becomes a red edge and its notes join the text. */
 @media (max-width: 48rem) {
   :root { --margin: .5rem; }
   body { font-size: 1.125rem; }
-  .row { display: block; padding: 1.5rem 1rem 1.5rem 1.5rem; }
+  .row { display: block; padding: 1.5rem 1rem; padding-inline-start: 1.5rem; }
   header.row { padding-top: 1.25rem; }
-  .row > :first-child:not(:only-child) { padding: 0; text-align: left; margin-bottom: .75rem; }
+  .row > :first-child:not(:only-child) { padding: 0; text-align: start; margin-bottom: .75rem; }
   .row > :last-child { padding: 0; }
   .name { line-height: 1.6; }
+  .langs { justify-content: start; margin-top: 0; }
   #margin-quote { display: none; }
   [role=tabpanel], .sheet { padding: 1rem; }
 }
+
+/* Scripts that STIX does not cover, and right-to-left pages. */
+:lang(zh) { font-family: Stix, 'Songti SC', 'Noto Serif CJK SC', 'Noto Serif SC', SimSun, serif; }
+:lang(ja) { font-family: Stix, 'Hiragino Mincho ProN', 'Yu Mincho', 'Noto Serif CJK JP', 'Noto Serif JP', serif; }
+:lang(ar) { font-family: Stix, 'Noto Naskh Arabic', 'Geeza Pro', 'Traditional Arabic', serif; letter-spacing: 0; }
+:is(:lang(zh), :lang(ja), :lang(ar)) :is(.name, .stamp, q, em) { font-style: normal; }
+:is(:lang(zh), :lang(ja)) :is(h1, .drop, p, li) { word-break: normal; line-break: strict; }
+:is(pre, .hash, code) { font-family: ui-monospace, 'DejaVu Sans Mono', monospace; }
+[dir=rtl] { --start: right; }
+[dir=rtl] :is(pre, .hash, code, #payer) { direction: ltr; text-align: left; }
+[dir=rtl] .hash { margin-inline-start: 0; margin-inline-end: auto; }
+[dir=rtl] [role=tabpanel] { border-radius: 6px 0 6px 6px; }

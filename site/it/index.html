@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Registri la data delle sue ricerche senza rivelarle.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src https://michelson.etherlink.mainnet.octez.io https://relais.fermat-margin.eu https://api.tzkt.io; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Fermat Margin: datare un lavoro di ricerca senza rivelarlo</title>
+<link rel="canonical" href="https://fermat-margin.eu/it/">
+<link rel="alternate" hreflang="fr" href="https://fermat-margin.eu/">
+<link rel="alternate" hreflang="en" href="https://fermat-margin.eu/en/">
+<link rel="alternate" hreflang="de" href="https://fermat-margin.eu/de/">
+<link rel="alternate" hreflang="es" href="https://fermat-margin.eu/es/">
+<link rel="alternate" hreflang="it" href="https://fermat-margin.eu/it/">
+<link rel="alternate" hreflang="pt" href="https://fermat-margin.eu/pt/">
+<link rel="alternate" hreflang="tr" href="https://fermat-margin.eu/tr/">
+<link rel="alternate" hreflang="ru" href="https://fermat-margin.eu/ru/">
+<link rel="alternate" hreflang="ar" href="https://fermat-margin.eu/ar/">
+<link rel="alternate" hreflang="zh" href="https://fermat-margin.eu/zh/">
+<link rel="alternate" hreflang="ja" href="https://fermat-margin.eu/ja/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M5 0v16' stroke='%23c8372d' stroke-width='2'/><path d='M8 5h6M8 9h6' stroke='%231b2a49' stroke-width='1.5'/></svg>">
+<link rel="stylesheet" href="/style.css">
+<script type="module" src="/app.js"></script>
+</head>
+<body>
+<header class="row">
+  <div>
+    <p class="name">Fermat Margin</p>
+    <nav class="langs"><a href="/?fr" lang="fr" hreflang="fr">Français</a> <a href="/en/" lang="en" hreflang="en">English</a> <a href="/de/" lang="de" hreflang="de">Deutsch</a> <a href="/es/" lang="es" hreflang="es">Español</a> <a href="/it/" lang="it" hreflang="it" aria-current="page">Italiano</a> <a href="/pt/" lang="pt" hreflang="pt">Português</a> <a href="/tr/" lang="tr" hreflang="tr">Türkçe</a> <a href="/ru/" lang="ru" hreflang="ru">Русский</a> <a href="/ar/" lang="ar" hreflang="ar">العربية</a> <a href="/zh/" lang="zh" hreflang="zh">中文</a> <a href="/ja/" lang="ja" hreflang="ja">日本語</a></nav>
+  </div>
+  <div>
+    <h1>Dimostri che il suo lavoro esiste oggi, senza mostrarlo.</h1>
+    <p class="lead">Per la ricerca e le tesi. Nessun account da creare, niente da pagare: il servizio vive di donazioni.</p>
+    <p class="promise">Il suo documento non lascia mai il suo computer.</p>
+  </div>
+</header>
+
+<main>
+  <section class="row tool" aria-label="Registra o verifica la data di un file">
+    <aside class="note">
+      <p id="margin-date" class="stamp" hidden></p>
+      <div id="margin-quote">
+        <p><q>Dispongo di una meravigliosa dimostrazione di questo teorema, che non può essere contenuta nel margine troppo stretto della pagina.</q></p>
+        <p>Fermat, verso il 1637. La dimostrazione non è mai stata ritrovata.</p>
+      </div>
+    </aside>
+    <div>
+      <div class="tabs" role="tablist">
+        <button role="tab" id="tab-notarize" aria-controls="p-notarize" aria-selected="true">Registra la data</button>
+        <button role="tab" id="tab-verify" aria-controls="p-verify" aria-selected="false" tabindex="-1">Verifica</button>
+      </div>
+
+      <div role="tabpanel" id="p-notarize" aria-labelledby="tab-notarize">
+        <p>Scelga un file: un articolo, del codice, una dimostrazione formale, una foto dei suoi appunti. <strong>Resta sul suo computer.</strong></p>
+        <label class="drop"><input type="file" id="n-file"><span>Scegli un file o trascinalo qui</span></label>
+        <button class="go" id="n-go" disabled>Registra la data di questo file</button>
+        <div id="n-out" class="out" role="status"></div>
+      </div>
+
+      <div role="tabpanel" id="p-verify" aria-labelledby="tab-verify" hidden>
+        <p>Servono il file originale, non modificato, e la sua ricevuta. <strong>Entrambi restano sul suo computer.</strong></p>
+        <div class="pair">
+          <label class="drop"><input type="file" id="v-file"><span>Il file originale</span></label>
+          <label class="drop"><input type="file" id="v-receipt" accept=".json,application/json"><span>La sua ricevuta, che termina in .recu.json</span></label>
+        </div>
+        <button class="go" id="v-go" disabled>Verifica la prova</button>
+        <div id="v-out" class="out" role="status"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="row" aria-labelledby="t-how">
+    <h2 id="t-how">Come funziona</h2>
+    <ol class="steps">
+      <li>
+        <h3>Il browser calcola l’impronta del file</h3>
+        <p>Un’impronta digitale è una sequenza di 64 caratteri calcolata a partire dal contenuto. Lo stesso file dà sempre la stessa impronta, ma dall’impronta non si può risalire al file.</p>
+        <div class="demo">
+          <label for="d-text">Provi: cambi una sola lettera.</label>
+          <input id="d-text" value="Esistono infiniti numeri primi." autocomplete="off" spellcheck="false">
+          <output id="d-hash" class="hash" for="d-text"></output>
+          <p id="d-diff" role="status">Questa è l’impronta della frase.</p>
+        </div>
+      </li>
+      <li>
+        <h3>L’impronta viene iscritta, con la data, in un registro pubblico</h3>
+        <p>Questo registro è una blockchain, Tezos. Chiunque può leggerlo. Il programma che lo gestisce non permette a nessuno di modificare o cancellare un’iscrizione, nemmeno a noi.</p>
+      </li>
+      <li>
+        <h3>Lei conserva il file e una ricevuta</h3>
+        <p>Al momento opportuno, li consegna alla persona da convincere. Questa ricalcola l’impronta, la ritrova nel registro e vi legge la data. Non deve crederle sulla parola.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section class="row" aria-labelledby="t-limits">
+    <h2 id="t-limits">Quanto vale la prova</h2>
+    <div>
+      <div class="pair">
+        <div>
+          <h3>Dimostra</h3>
+          <p>che questo preciso file esisteva al più tardi alla data iscritta.</p>
+          <p class="more"><a href="#droit">Quanto vale in tribunale</a></p>
+        </div>
+        <div>
+          <h3>Non dimostra</h3>
+          <ul>
+            <li>che lei ne è l’autore o l’autrice (ma può <a href="#signer">firmare il file</a>),</li>
+            <li>che il contenuto è corretto,</li>
+            <li>che è stato scritto senza IA,</li>
+            <li>che lei non ha registrato la data di altre versioni, magari contraddittorie.</li>
+          </ul>
+        </div>
+      </div>
+      <p class="tip">Per una tesi, registri la data di ogni versione importante. Una serie di date racconta un lavoro meglio di una data isolata.</p>
+    </div>
+  </section>
+
+  <section class="row" aria-labelledby="t-faq">
+    <h2 id="t-faq">Domande frequenti</h2>
+    <div>
+      <details>
+        <summary>Il mio documento viene inviato da qualche parte?</summary>
+        <p><strong>No, mai.</strong> Il browser legge il file e ne calcola l’impronta direttamente sul suo computer. Né il contenuto né il nome del file vengono trasmessi, a noi o a chiunque altro.</p>
+        <p>In rete passa solo un’impronta, mescolata con un numero casuale. Da questa non si può risalire al documento.</p>
+        <p>Può constatarlo di persona: apra la scheda «Rete» degli strumenti di sviluppo del browser mentre registra una data. Il codice è pubblico, e la pagina vieta al browser di inviare dati a servizi diversi dai tre di cui ha bisogno.</p>
+      </details>
+      <details>
+        <summary>E se modifico il file o perdo la ricevuta?</summary>
+        <p>La prova non funziona più e nessuno può ricostruirla. Conservi una copia intatta del file insieme alla ricevuta, per esempio nel suo repository Git o nei suoi backup. Attenzione: spesso basta aprire un documento e salvarlo di nuovo per modificarlo.</p>
+        <p>Registri la data di ogni nuova versione, una dopo l’altra. La vecchia prova resta valida con il vecchio file.</p>
+      </details>
+      <details>
+        <summary>Come posso mostrare che il lavoro è mio?</summary>
+        <div id="signer">
+          <p>Firmi il file prima di registrarne la data, per esempio con <a href="https://gnupg.org">GPG</a>, un software libero per la firma digitale:</p>
+          <pre>gpg --sign tesi.pdf</pre>
+          <p>Registri poi la data del file ottenuto, <code>tesi.pdf.gpg</code>. Contiene sia il documento sia la sua firma: lo conservi insieme alla ricevuta.</p>
+          <p>Al momento opportuno, chi lo riceve verifica la firma e recupera il documento:</p>
+          <pre>gpg --output tesi.pdf --decrypt tesi.pdf.gpg</pre>
+          <p>Questo dimostra che chi detiene la sua chiave aveva questo documento, e lo aveva firmato, al più tardi alla data iscritta. Non è una prova assoluta: si può firmare il lavoro di un altro. Ma chi lo firmasse dopo di lei avrebbe una data successiva.</p>
+          <p>Occorre anche che la chiave sia riconosciuta come sua. La pubblichi fin da ora, per esempio sulla sua pagina web professionale. E non perda la chiave privata.</p>
+        </div>
+      </details>
+      <details>
+        <summary>Che cosa vedono gli altri?</summary>
+        <p>Un’impronta e una data. Non il file, né il suo nome, né la sua identità.</p>
+        <p>Un numero casuale, conservato nella ricevuta, viene mescolato all’impronta. Così, anche chi indovinasse il contenuto del file non potrebbe sapere se la sua data è stata registrata.</p>
+      </details>
+      <details>
+        <summary>E se questo sito scompare?</summary>
+        <p>Le sue prove restano verificabili finché esiste il registro pubblico. Il <a href="https://github.com/yurug/fermat-margin/blob/main/VERIFY.md">metodo di verifica senza questo sito</a> è pubblicato insieme al codice: ne conservi una copia con le sue ricevute.</p>
+      </details>
+      <details>
+        <summary>Quanto vale questa prova in tribunale?</summary>
+        <div id="droit">
+          <p>Nell’Unione europea, un giudice non può respingerla per il solo motivo che è elettronica o che non proviene da un prestatore autorizzato. Altrove, si informi su ciò che prevede la legge. Quattro motivi per prenderla sul serio:</p>
+          <ul>
+            <li><strong>Il diritto europeo la ammette.</strong> Il regolamento eIDAS lo afferma per ogni validazione temporale elettronica (articolo 41) e, dal 2024, per i <a href="https://data.consilium.europa.eu/doc/document/PE-68-2023-REV-1/it/pdf">registri elettronici</a> (articolo 45 duodecies).</li>
+            <li><strong>Un tribunale francese l’ha già accettata.</strong> Il 20 marzo 2025 il <a href="https://www.legalis.net/jurisprudences/tribunal-judiciaire-de-marseille-1ere-ch-civile-jugement-du-20-mars-2025/">Tribunal judiciaire de Marseille</a>, giudice di primo grado, ha ritenuto che i diritti d’autore fossero dimostrati dai «due verbali della validazione temporale blockchain» (nostra traduzione), benché la controparte li contestasse. Come qui, su una blockchain erano state iscritte delle impronte, in quel caso di disegni.</li>
+            <li><strong>Non è possibile retrodatare.</strong> La data è fissata dall’operatore della rete Etherlink, la parte di Tezos in cui viene iscritta l’impronta. Né lei né questo sito la scelgono, e il programma del registro non permette di modificarla.</li>
+            <li><strong>Un perito può rifare tutto.</strong> L’impronta segue uno standard pubblico, SHA‑256: nessuno sa come creare due file diversi con la stessa impronta. Il registro e il codice sono pubblici, e la verifica non dipende da noi.</li>
+          </ul>
+          <p>I suoi limiti: il giudice ne valuta liberamente il valore. Solo una validazione temporale detta «qualificata», rilasciata da un prestatore autorizzato, si presume esatta; questa non lo è. La sentenza di Marsiglia è una decisione di primo grado, in una causa in cui anche un ufficiale giudiziario aveva constatato le iscrizioni.</p>
+          <p>Per rafforzare la sua posizione, <a href="#signer">firmi i suoi file</a>, registri regolarmente le date e conservi bozze e corrispondenza. Se la posta in gioco è alta, faccia constatare la verifica da un ufficiale giudiziario o da un notaio e consulti un avvocato: questa pagina non è una consulenza legale.</p>
+        </div>
+      </details>
+      <details id="credits-faq">
+        <summary>Chi paga?</summary>
+        <p>Non è gratis: iscrivere un’impronta costa circa 0,001 tez <span data-tez="0.001">(0,02 centesimi)</span>. Il tez è la moneta di Tezos. Lei non paga nulla, perché questo conto, alimentato dalle donazioni, paga per lei:</p>
+        <p><a class="hash" href="https://etherlink.tzkt.io/tz1bEciq2GRNjUXqwuF3XkzhHF3rRV4RVxZH">tz1bEciq2GRNjUXqwuF3XkzhHF3rRV4RVxZH</a></p>
+        <p><strong id="credits">Lettura del saldo…</strong></p>
+        <p>Quando sarà vuoto, il servizio si fermerà. Un solo tez <span data-tez="1">(0,19 €)</span> basta per registrare circa mille date. <a href="financer.html">Fare una donazione, anche senza sapere nulla di blockchain</a></p>
+        <p>Perché tutti possano usufruirne, il numero di iscrizioni al giorno è limitato.</p>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer class="row">
+  <div class="end">
+    <p>Software libero, <a href="https://github.com/yurug/fermat-margin">codice sorgente su GitHub</a>. Ispirato alle <a href="https://csi.math.cnrs.fr/recommandations/2026-12-14/recommandations_doctorat.pdf">raccomandazioni sul dottorato</a> (in francese) del Consiglio scientifico dell’INSMI, l’istituto nazionale francese per la matematica (sezione 3.4), senza alcun legame con esso.</p>
+    <p>Una domanda, un errore, una traduzione da migliorare? <a href="https://github.com/yurug/fermat-margin/issues">Apra una issue su GitHub</a> o scriva a <a href="mailto:yann.regisgianas@gmail.com">yann.regisgianas@gmail.com</a>.</p>
+  </div>
+</footer>
+</body>
+</html>

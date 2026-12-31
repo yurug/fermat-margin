@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="تمويل Fermat Margin: شراء بعض tez وإرسالها، خطوة بخطوة.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src https://michelson.etherlink.mainnet.octez.io https://api.tzkt.io; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'">
+<title>تمويل Fermat Margin، خطوة بخطوة</title>
+<link rel="canonical" href="https://fermat-margin.eu/ar/financer.html">
+<link rel="alternate" hreflang="fr" href="https://fermat-margin.eu/financer.html">
+<link rel="alternate" hreflang="en" href="https://fermat-margin.eu/en/financer.html">
+<link rel="alternate" hreflang="de" href="https://fermat-margin.eu/de/financer.html">
+<link rel="alternate" hreflang="es" href="https://fermat-margin.eu/es/financer.html">
+<link rel="alternate" hreflang="it" href="https://fermat-margin.eu/it/financer.html">
+<link rel="alternate" hreflang="pt" href="https://fermat-margin.eu/pt/financer.html">
+<link rel="alternate" hreflang="tr" href="https://fermat-margin.eu/tr/financer.html">
+<link rel="alternate" hreflang="ru" href="https://fermat-margin.eu/ru/financer.html">
+<link rel="alternate" hreflang="ar" href="https://fermat-margin.eu/ar/financer.html">
+<link rel="alternate" hreflang="zh" href="https://fermat-margin.eu/zh/financer.html">
+<link rel="alternate" hreflang="ja" href="https://fermat-margin.eu/ja/financer.html">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M5 0v16' stroke='%23c8372d' stroke-width='2'/><path d='M8 5h6M8 9h6' stroke='%231b2a49' stroke-width='1.5'/></svg>">
+<link rel="stylesheet" href="/style.css">
+<script type="module" src="/financer.js"></script>
+</head>
+<body>
+<header class="row">
+  <div>
+    <p class="name"><a href="./">Fermat Margin</a></p>
+    <nav class="langs"><a href="/financer.html" lang="fr" hreflang="fr">Français</a> <a href="/en/financer.html" lang="en" hreflang="en">English</a> <a href="/de/financer.html" lang="de" hreflang="de">Deutsch</a> <a href="/es/financer.html" lang="es" hreflang="es">Español</a> <a href="/it/financer.html" lang="it" hreflang="it">Italiano</a> <a href="/pt/financer.html" lang="pt" hreflang="pt">Português</a> <a href="/tr/financer.html" lang="tr" hreflang="tr">Türkçe</a> <a href="/ru/financer.html" lang="ru" hreflang="ru">Русский</a> <a href="/ar/financer.html" lang="ar" hreflang="ar" aria-current="page">العربية</a> <a href="/zh/financer.html" lang="zh" hreflang="zh">中文</a> <a href="/ja/financer.html" lang="ja" hreflang="ja">日本語</a></nav>
+  </div>
+  <div>
+    <h1>موّل عمليات الختم الزمني القادمة.</h1>
+    <p class="lead">لا تحتاج إلى أي معرفة بالبلوكتشين. كل شيء مشروح خطوة بخطوة.</p>
+  </div>
+</header>
+
+<main>
+  <section class="row tool" aria-label="عنوان التبرّع">
+    <aside class="note">
+      <div><p>بمبلغ 1 tez، تدفع الخدمة تكلفة نحو <strong id="per-tez">1,000</strong> عملية ختم زمني.</p><p id="rate">في نهاية ديسمبر 2026، كان 1 tez يساوي نحو 0.19 يورو.</p></div>
+    </aside>
+    <div>
+      <div class="sheet">
+        <p><strong id="credits">جارٍ قراءة الرصيد…</strong></p>
+        <p>تُرسَل التبرعات إلى هذا العنوان، على شبكة Tezos:</p>
+        <p><code id="payer" class="hash">tz1bEciq2GRNjUXqwuF3XkzhHF3rRV4RVxZH</code></p>
+        <button class="go" id="copy">انسخ العنوان</button>
+        <p>لديك tez بالفعل؟ أرسلها من محفظتك، وهذا كل شيء. وإلا فاتبع الخطوات الثلاث أدناه.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="row" aria-labelledby="t-words">
+    <h2 id="t-words">ثلاث كلمات ينبغي معرفتها</h2>
+    <dl>
+      <dt>Tez</dt>
+      <dd>عملة Tezos، وهي البلوكتشين التي يستخدمها هذا الموقع سجلًّا. تسمّيها منصّات التداول «Tezos» أو «XTZ».</dd>
+      <dt>المحفظة</dt>
+      <dd>تطبيق يحفظ ما لديك من tez ويتيح لك إرسالها. ويعطيك عنوانًا يشبه رقم الحساب المصرفي، ويبدأ بـ «tz».</dd>
+      <dt>المنصّة</dt>
+      <dd>شركة تبيع tez مقابل اليورو أو عملات أخرى. وتتحقّق عادةً من هويتك، وقد يستغرق ذلك وقتًا في المرة الأولى.</dd>
+    </dl>
+  </section>
+
+  <section class="row" aria-labelledby="t-steps">
+    <h2 id="t-steps">تبرّعك الأول</h2>
+    <ol class="steps">
+      <li>
+        <h3>أنشئ محفظتك</h3>
+        <p>ثبّت <a href="https://templewallet.com">Temple</a>، وهي محفظة مفتوحة المصدر لشبكة Tezos. نصف هنا إضافتها الخاصة بالمتصفّح. اختر «Continue with Google»، وهي الطريقة الأسرع، أو «Create a new Wallet».</p>
+        <p>عند استخدام Google، تُحفظ نسخة احتياطية مشفّرة في حسابك: تذكّر جيدًا كلمة المرور التي تختارها. وإلا فستعطيك Temple عبارة سرّية من عدة كلمات: اكتبها على ورقة. لا تعطِ أيًّا منهما لأحد أبدًا. ثم انسخ عنوانك على Tezos، وهو الذي يبدأ بـ «tz».</p>
+        <p>لماذا لا تُرسَل tez التي تشتريها إلى عنواننا مباشرة؟ لأن معظم البائعين لا يسلّمونها إلا إلى محفظة تملكها أنت.</p>
+      </li>
+      <li>
+        <h3>اشترِ بعض tez</h3>
+        <p>اختر إحدى هذه الطرق. وفي جميع الحالات، اطلب تسليم tez إلى عنوان محفظتك <strong>أنت</strong>.</p>
+        <div class="ways">
+          <div>
+            <h4>بالبطاقة المصرفية، من المحفظة</h4>
+            <p>في Temple، انقر على «Deposit» ثم على «Buy with Fiat». اختر Tezos (XTZ) والبائع Mt Pelerin، وهو شركة سويسرية. ستجد عنوانك مُدخلًا مسبقًا.</p>
+            <p>أقصر الطرق. لا تذكر Mt Pelerin أي حدّ أدنى للمبلغ؛ تحقّق من الرسوم قبل التأكيد.</p>
+          </div>
+          <div>
+            <h4>بتحويل مصرفي، على Kraken</h4>
+            <p>افتح حسابًا على <a href="https://www.kraken.com/buy/xtz">Kraken</a>، وأودع مبلغًا باليورو، واشترِ Tezos (XTZ)، ثم <a href="https://support.kraken.com/articles/360048656092-how-to-withdraw-funds-from-your-kraken-account">اسحبها</a> إلى محفظتك.</p>
+            <p>رسوم السحب: 0.4 tez <span data-tez="0.4">(‏0.08 €)</span>. وبعد الشراء بالبطاقة، قد يُمنع السحب لمدة 72 ساعة.</p>
+          </div>
+          <div>
+            <h4>على Bitvavo</h4>
+            <p>المبدأ نفسه على <a href="https://bitvavo.com/en">Bitvavo</a>، وهي منصّة هولندية: أودع مبلغًا باليورو، ثم اشترِ، ثم اسحب إلى محفظتك.</p>
+            <p>الشراء ابتداءً من 5 يورو. السحب: الرسوم 1.7 tez <span data-tez="1.7">(‏0.32 €)</span>، والحدّ الأدنى 5.4 tez <span data-tez="5.4">(‏1.02 €)</span>.</p>
+          </div>
+          <div>
+            <h4>على Coinbase</h4>
+            <p>خيار عملي إن كان لديك حساب فيها: <a href="https://www.coinbase.com/how-to-buy/tezos">اشترِ Tezos</a>، ثم أرسلها إلى محفظتك مع اختيار شبكة Tezos.</p>
+            <p>تظهر الرسوم قبل الإرسال.</p>
+          </div>
+        </div>
+        <p>الرسوم كما كانت في 31 ديسمبر 2026، وهي تتغيّر. لا تربطنا أي صلة بهذه الشركات.</p>
+      </li>
+      <li>
+        <h3>أرسل تبرّعك</h3>
+        <p>في محفظتك، اختر «Send»، والصق العنوان المنسوخ من أعلى هذه الصفحة، وأدخل المبلغ. واحتفظ بجزء صغير من tez لرسوم الإرسال.</p>
+        <p>قبل التأكيد، قارن بداية العنوان ونهايته: لا يمكن التراجع عن التحويل.</p>
+        <p>يظهر تبرّعك في أقل من دقيقة <a href="https://tzkt.io/tz1bEciq2GRNjUXqwuF3XkzhHF3rRV4RVxZH">في سجلّ Tezos العام</a>. وحين يبلغ مجموع التبرعات الواردة 1.2 tez <span data-tez="1.2">(‏0.23 €)</span>، يُضاف إلى الرصيد أعلاه في غضون ساعة.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section class="row" aria-labelledby="t-care">
+    <h2 id="t-care">قبل أن تتبرّع</h2>
+    <ul class="plain">
+      <li>تأكّد من أن شراء العملات المشفّرة مسموح به حيث تعيش، ومن أن البائع يعمل هناك.</li>
+      <li>لا تشترِ إلا ما تريد التبرّع به: سعر tez متقلّب، وهذا ليس استثمارًا.</li>
+      <li>لا تُفصح أبدًا عن كلمة مرور محفظتك ولا عن عبارتها السرّية. لن يطلبهما منك أحد من أجل هذا التبرّع.</li>
+      <li>التبرّع غير قابل للاسترداد. ولا يمنح الحق في أي مقابل، ولا في إيصال ضريبي.</li>
+      <li>التحويلات علنية: يستطيع أي شخص رؤية المبلغ وعنوان محفظتك.</li>
+    </ul>
+  </section>
+</main>
+
+<footer class="row">
+  <div class="end">
+    <p>برنامج حرّ، <a href="https://github.com/yurug/fermat-margin">شيفرته المصدرية على GitHub</a>. استُلهم من <a href="https://csi.math.cnrs.fr/recommandations/2026-12-14/recommandations_doctorat.pdf">التوصيات بشأن الدكتوراه</a> (بالفرنسية) الصادرة عن المجلس العلمي لمعهد INSMI، المعهد الوطني الفرنسي للرياضيات (القسم 3.4)، دون أي صلة به.</p>
+    <p>هل لديك سؤال، أو وجدت خطأ، أو ترجمة تحتاج إلى تحسين؟ <a href="https://github.com/yurug/fermat-margin/issues">افتح issue على GitHub</a> أو راسلنا على <a href="mailto:yann.regisgianas@gmail.com">yann.regisgianas@gmail.com</a>.</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -12,6 +12,8 @@ La preuve établit que le fichier existait au plus tard à cette date. Elle n’
 paternité, ni l’absence de recours à l’IA. Pour lier le fichier à une clé, le signer avant
 de le notariser : `gpg --sign these.pdf`, puis notariser `these.pdf.gpg`.
 
+*[How to verify a proof without the site, in English](VERIFY.md)*
+
 ## Vérifier sans ce site
 
 Il faut le fichier, son reçu, et un nœud Etherlink qui expose l’interface Michelson.
@@ -47,6 +49,13 @@ le relais les transfère chaque heure à la même adresse sur Etherlink (`relay/
 | `site/` | La page statique, sans étape de build |
 | `relay/` | Le serveur qui signe et paie. Il ne reçoit que l’empreinte |
 | `kb/` | Spécification, propriétés et risques |
+
+## Traduire
+
+Le français fait foi : `site/index.html`, `site/financer.html` et `site/messages/fr.js`. Chaque langue a son dictionnaire
+`i18n/<langue>.json` et ses messages `site/messages/<langue>.js`. `npm run translate` écrit `site/<langue>/` et échoue
+s’il manque une traduction. Ne pas modifier `site/<langue>/` à la main. Ces traductions n’ont pas été relues par des locuteurs natifs :
+les corrections sont bienvenues.
 
 ## Développer
 

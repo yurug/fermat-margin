@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Date your research without revealing it.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src https://michelson.etherlink.mainnet.octez.io https://relais.fermat-margin.eu https://api.tzkt.io; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Fermat Margin: date a piece of research without revealing it</title>
+<link rel="canonical" href="https://fermat-margin.eu/en/">
+<link rel="alternate" hreflang="fr" href="https://fermat-margin.eu/">
+<link rel="alternate" hreflang="en" href="https://fermat-margin.eu/en/">
+<link rel="alternate" hreflang="de" href="https://fermat-margin.eu/de/">
+<link rel="alternate" hreflang="es" href="https://fermat-margin.eu/es/">
+<link rel="alternate" hreflang="it" href="https://fermat-margin.eu/it/">
+<link rel="alternate" hreflang="pt" href="https://fermat-margin.eu/pt/">
+<link rel="alternate" hreflang="tr" href="https://fermat-margin.eu/tr/">
+<link rel="alternate" hreflang="ru" href="https://fermat-margin.eu/ru/">
+<link rel="alternate" hreflang="ar" href="https://fermat-margin.eu/ar/">
+<link rel="alternate" hreflang="zh" href="https://fermat-margin.eu/zh/">
+<link rel="alternate" hreflang="ja" href="https://fermat-margin.eu/ja/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M5 0v16' stroke='%23c8372d' stroke-width='2'/><path d='M8 5h6M8 9h6' stroke='%231b2a49' stroke-width='1.5'/></svg>">
+<link rel="stylesheet" href="/style.css">
+<script type="module" src="/app.js"></script>
+</head>
+<body>
+<header class="row">
+  <div>
+    <p class="name">Fermat Margin</p>
+    <nav class="langs"><a href="/?fr" lang="fr" hreflang="fr">Français</a> <a href="/en/" lang="en" hreflang="en" aria-current="page">English</a> <a href="/de/" lang="de" hreflang="de">Deutsch</a> <a href="/es/" lang="es" hreflang="es">Español</a> <a href="/it/" lang="it" hreflang="it">Italiano</a> <a href="/pt/" lang="pt" hreflang="pt">Português</a> <a href="/tr/" lang="tr" hreflang="tr">Türkçe</a> <a href="/ru/" lang="ru" hreflang="ru">Русский</a> <a href="/ar/" lang="ar" hreflang="ar">العربية</a> <a href="/zh/" lang="zh" hreflang="zh">中文</a> <a href="/ja/" lang="ja" hreflang="ja">日本語</a></nav>
+  </div>
+  <div>
+    <h1>Prove that your work exists today, without showing it.</h1>
+    <p class="lead">For research and theses. No account to create, nothing to pay: the service runs on donations.</p>
+    <p class="promise">Your document never leaves your computer.</p>
+  </div>
+</header>
+
+<main>
+  <section class="row tool" aria-label="Notarize or verify a file">
+    <aside class="note">
+      <p id="margin-date" class="stamp" hidden></p>
+      <div id="margin-quote">
+        <p><q>I have discovered a truly marvellous proof of this, which this margin is too narrow to contain.</q></p>
+        <p>Fermat, around 1637. The proof was never found.</p>
+      </div>
+    </aside>
+    <div>
+      <div class="tabs" role="tablist">
+        <button role="tab" id="tab-notarize" aria-controls="p-notarize" aria-selected="true">Notarize</button>
+        <button role="tab" id="tab-verify" aria-controls="p-verify" aria-selected="false" tabindex="-1">Verify</button>
+      </div>
+
+      <div role="tabpanel" id="p-notarize" aria-labelledby="tab-notarize">
+        <p>Choose a file: a paper, code, a formal proof, a photo of your notes. <strong>It stays on your computer.</strong></p>
+        <label class="drop"><input type="file" id="n-file"><span>Choose a file or drop it here</span></label>
+        <button class="go" id="n-go" disabled>Notarize this file</button>
+        <div id="n-out" class="out" role="status"></div>
+      </div>
+
+      <div role="tabpanel" id="p-verify" aria-labelledby="tab-verify" hidden>
+        <p>You need the original file, unchanged, and its receipt. <strong>Both stay on your computer.</strong></p>
+        <div class="pair">
+          <label class="drop"><input type="file" id="v-file"><span>The original file</span></label>
+          <label class="drop"><input type="file" id="v-receipt" accept=".json,application/json"><span>Its receipt, ending in .recu.json</span></label>
+        </div>
+        <button class="go" id="v-go" disabled>Verify the proof</button>
+        <div id="v-out" class="out" role="status"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="row" aria-labelledby="t-how">
+    <h2 id="t-how">How it works</h2>
+    <ol class="steps">
+      <li>
+        <h3>Your browser computes the file’s fingerprint</h3>
+        <p>A fingerprint is a string of 64 characters computed from the content. The same file always gives the same fingerprint, but the fingerprint cannot be turned back into the file.</p>
+        <div class="demo">
+          <label for="d-text">Try it: change a single letter.</label>
+          <input id="d-text" value="There are infinitely many prime numbers." autocomplete="off" spellcheck="false">
+          <output id="d-hash" class="hash" for="d-text"></output>
+          <p id="d-diff" role="status">This is the fingerprint of the sentence.</p>
+        </div>
+      </li>
+      <li>
+        <h3>The fingerprint is recorded, with the date, in a public register</h3>
+        <p>This register is a blockchain, Tezos. Anyone can read it. The program that keeps it lets nobody change or erase an entry, not even us.</p>
+      </li>
+      <li>
+        <h3>You keep the file and a receipt</h3>
+        <p>When the time comes, you hand both to the person you need to convince. They compute the fingerprint again, find it in the register and read the date there. They do not have to take your word for it.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section class="row" aria-labelledby="t-limits">
+    <h2 id="t-limits">What the proof is worth</h2>
+    <div>
+      <div class="pair">
+        <div>
+          <h3>It proves</h3>
+          <p>that this exact file existed no later than the recorded date.</p>
+          <p class="more"><a href="#droit">What it is worth in court</a></p>
+        </div>
+        <div>
+          <h3>It does not prove</h3>
+          <ul>
+            <li>that you are its author (but you can <a href="#signer">sign the file</a>),</li>
+            <li>that its content is correct,</li>
+            <li>that it was written without AI,</li>
+            <li>that you have not notarized other versions, even contradictory ones.</li>
+          </ul>
+        </div>
+      </div>
+      <p class="tip">For a thesis, notarize every important version. A series of dates tells the story of a work better than a single one.</p>
+    </div>
+  </section>
+
+  <section class="row" aria-labelledby="t-faq">
+    <h2 id="t-faq">Frequently asked questions</h2>
+    <div>
+      <details>
+        <summary>Is my document sent anywhere?</summary>
+        <p><strong>No, never.</strong> Your browser reads the file and computes its fingerprint on the spot. Neither the content nor the name of the file is transmitted, to us or to anyone else.</p>
+        <p>Only a fingerprint, scrambled with a random number, goes over the network. The document cannot be recovered from it.</p>
+        <p>You can see this for yourself: open the “Network” tab of your browser’s developer tools while you notarize. The code is public, and the page forbids the browser to send data anywhere except to the three services it needs.</p>
+      </details>
+      <details>
+        <summary>What if I change the file, or lose the receipt?</summary>
+        <p>The proof no longer works, and nobody can rebuild it. Keep an untouched copy of the file with its receipt, for example in your Git repository or your backups. Beware: opening a document and saving it again is often enough to change it.</p>
+        <p>Notarize each new version in turn. The old proof remains valid with the old file.</p>
+      </details>
+      <details>
+        <summary>How can I show that I am the author?</summary>
+        <div id="signer">
+          <p>Sign the file before notarizing it, for example with <a href="https://gnupg.org">GPG</a>, free software for signatures:</p>
+          <pre>gpg --sign thesis.pdf</pre>
+          <p>Then notarize the resulting file, <code>thesis.pdf.gpg</code>. It holds both your document and your signature: keep it with its receipt.</p>
+          <p>When the time comes, your reader checks the signature and recovers the document:</p>
+          <pre>gpg --output thesis.pdf --decrypt thesis.pdf.gpg</pre>
+          <p>This proves that the holder of your key had this document, and had signed it, no later than the recorded date. It is not absolute proof: one can sign someone else’s work. But anyone who signed it after you would have a later date.</p>
+          <p>Your key must also be recognized as yours. Publish it now, for example on your professional web page. And do not lose your private key.</p>
+        </div>
+      </details>
+      <details>
+        <summary>What do others see?</summary>
+        <p>A fingerprint and a date. Not the file, not its name, not your identity.</p>
+        <p>A random number, kept in the receipt, is mixed into the fingerprint. So even someone who guesses the content of your file cannot tell whether it was notarized.</p>
+      </details>
+      <details>
+        <summary>What if this site disappears?</summary>
+        <p>Your proofs can be verified for as long as the public register exists. The <a href="https://github.com/yurug/fermat-margin/blob/main/VERIFY.md">method for verifying without this site</a> is published with the code: keep a copy of it with your receipts.</p>
+      </details>
+      <details>
+        <summary>What is this proof worth in court?</summary>
+        <div id="droit">
+          <p>In the European Union, a court cannot reject it merely because it is electronic, or because it does not come from an approved provider. Elsewhere, ask what your law says. Four reasons to take it seriously:</p>
+          <ul>
+            <li><strong>European law admits it.</strong> The eIDAS Regulation says so of every electronic time stamp (Article 41) and, since 2024, of <a href="https://data.consilium.europa.eu/doc/document/PE-68-2023-REV-1/en/pdf">electronic ledgers</a> (Article 45k).</li>
+            <li><strong>A French court has already accepted it.</strong> On 20 March 2025, the <a href="https://www.legalis.net/jurisprudences/tribunal-judiciaire-de-marseille-1ere-ch-civile-jugement-du-20-mars-2025/">Marseille court of first instance</a> held that copyright was established by “the two records of the blockchain time stamp” (our translation), although the opposing party disputed it. Fingerprints of drawings had been recorded on a blockchain, as here.</li>
+            <li><strong>You cannot backdate.</strong> The date is set by the operator of the Etherlink network, the part of Tezos where the fingerprint is recorded. Neither you nor this site chooses it, and the register’s program does not allow it to be changed.</li>
+            <li><strong>An expert can redo everything.</strong> The fingerprint follows a public standard, SHA‑256: nobody knows how to make two different files with the same one. The register and the code are public, and verification does not depend on us.</li>
+          </ul>
+          <p>Its limits: the court freely assesses its value. Only a so-called “qualified” time stamp, issued by an approved provider, is presumed accurate; this one is not. The Marseille ruling is a first-instance decision, in a case where a bailiff had also certified the entries.</p>
+          <p>To strengthen your case, <a href="#signer">sign your files</a>, notarize regularly and keep your drafts and correspondence. If the stakes are high, have the verification certified by a bailiff or a notary and consult a lawyer: this page is not legal advice.</p>
+        </div>
+      </details>
+      <details id="credits-faq">
+        <summary>Who pays?</summary>
+        <p>It is not free: recording a fingerprint costs about 0.001 tez <span data-tez="0.001">(0.02 cent)</span>. The tez is the currency of Tezos. You pay nothing, because this account, funded by donations, pays for you:</p>
+        <p><a class="hash" href="https://etherlink.tzkt.io/tz1bEciq2GRNjUXqwuF3XkzhHF3rRV4RVxZH">tz1bEciq2GRNjUXqwuF3XkzhHF3rRV4RVxZH</a></p>
+        <p><strong id="credits">Reading the balance…</strong></p>
+        <p>When it runs dry, the service will stop. A single tez <span data-tez="1">(€0.19)</span> pays for about a thousand notarizations. <a href="financer.html">Donate, even if you know nothing about blockchains</a></p>
+        <p>So that everyone can benefit, the number of entries per day is limited.</p>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer class="row">
+  <div class="end">
+    <p>Free software, <a href="https://github.com/yurug/fermat-margin">source code on GitHub</a>. Inspired by the <a href="https://csi.math.cnrs.fr/recommandations/2026-12-14/recommandations_doctorat.pdf">recommendations on doctoral studies</a> (in French) of the scientific council of INSMI, the French national institute for mathematics (section 3.4), with no link to it.</p>
+    <p>A question, a mistake, a translation to improve? <a href="https://github.com/yurug/fermat-margin/issues">Open an issue on GitHub</a> or write to <a href="mailto:yann.regisgianas@gmail.com">yann.regisgianas@gmail.com</a>.</p>
+  </div>
+</footer>
+</body>
+</html>

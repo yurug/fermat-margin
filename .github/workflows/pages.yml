@@ -13,6 +13,7 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run build:relay
+      - run: npm run translate && git diff --exit-code site && test -z "$(git status --porcelain site)"
       - run: npm run vendor && git diff --exit-code site/vendor
   publish:
     needs: test
