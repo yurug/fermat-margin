@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Financer Fermat Margin : acheter quelques tez et les envoyer, pas à pas.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src https://michelson.etherlink.mainnet.octez.io; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Financer Fermat Margin, pas à pas</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M5 0v16' stroke='%23c8372d' stroke-width='2'/><path d='M8 5h6M8 9h6' stroke='%231b2a49' stroke-width='1.5'/></svg>">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="financer.js"></script>
+</head>
+<body>
+<header class="row">
+  <p class="name"><a href="./">Fermat Margin</a></p>
+  <div>
+    <h1>Financez les prochaines notarisations.</h1>
+    <p class="lead">Aucune connaissance des blockchains n’est nécessaire. Tout est expliqué pas à pas.</p>
+  </div>
+</header>
+
+<main>
+  <section class="row tool" aria-label="Adresse du don">
+    <aside class="note">
+      <div><p>Avec 1 tez, le service paie environ <strong id="per-tez">120</strong> notarisations.</p><p>Fin décembre 2026, 1 tez valait à peu près 0,19 €.</p></div>
+    </aside>
+    <div>
+      <div class="sheet">
+        <p><strong id="credits">Lecture du solde…</strong></p>
+        <p>Les dons s’envoient à cette adresse, sur le réseau Tezos :</p>
+        <p><code id="payer" class="hash">tz1bEciq2GRNjUXqwuF3XkzhHF3rRV4RVxZH</code></p>
+        <button class="go" id="copy">Copier l’adresse</button>
+        <p>Vous avez déjà des tez ? Envoyez-les depuis votre portefeuille : c’est tout. Sinon, suivez les trois étapes ci-dessous.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="row" aria-labelledby="t-words">
+    <h2 id="t-words">Trois mots à connaître</h2>
+    <dl>
+      <dt>Le tez</dt>
+      <dd>La monnaie de Tezos, la blockchain qui sert de registre à ce site. Les plateformes l’appellent « Tezos » ou « XTZ ».</dd>
+      <dt>Le portefeuille</dt>
+      <dd>Une application qui garde vos tez et vous permet d’en envoyer. Elle vous donne une adresse, l’équivalent d’un IBAN, qui commence par « tz ».</dd>
+      <dt>La plateforme</dt>
+      <dd>Une entreprise qui vend des tez contre des euros. La loi l’oblige à vérifier votre identité, ce qui peut prendre du temps la première fois.</dd>
+    </dl>
+  </section>
+
+  <section class="row" aria-labelledby="t-steps">
+    <h2 id="t-steps">Votre premier don</h2>
+    <ol class="steps">
+      <li>
+        <h3>Créez votre portefeuille</h3>
+        <p>Le plus simple est <a href="https://wallet.kukai.app">Kukai</a> : il s’ouvre dans le navigateur, avec un compte Google, Apple ou une adresse électronique. Copiez l’adresse qu’il vous donne.</p>
+        <p>Pourquoi ne pas envoyer directement les tez achetés à notre adresse ? Parce que la plupart des vendeurs n’acceptent de les livrer qu’à un portefeuille qui vous appartient.</p>
+      </li>
+      <li>
+        <h3>Achetez quelques tez</h3>
+        <p>Choisissez l’une de ces façons. Dans tous les cas, faites livrer les tez à l’adresse de <strong>votre</strong> portefeuille.</p>
+        <div class="ways">
+          <div>
+            <h4>Par carte, depuis le portefeuille</h4>
+            <p>Dans Kukai, demandez à obtenir des tez (« Get Tez ») et choisissez Transak. Votre adresse est déjà remplie.</p>
+            <p>Le chemin le plus court. Achat à partir de 5 € environ ; regardez les frais avant de valider.</p>
+          </div>
+          <div>
+            <h4>Par virement, sur Kraken</h4>
+            <p>Ouvrez un compte sur <a href="https://www.kraken.com/fr/buy/xtz">Kraken</a>, déposez des euros, achetez du Tezos (XTZ), puis <a href="https://support.kraken.com/articles/360048656092-how-to-withdraw-funds-from-your-kraken-account">retirez-le</a> vers votre portefeuille.</p>
+            <p>Retrait : 0,4 tez de frais. Après un achat par carte, il peut être bloqué 72 heures.</p>
+          </div>
+          <div>
+            <h4>Sur Bitvavo</h4>
+            <p>Même principe sur <a href="https://bitvavo.com/fr">Bitvavo</a>, une plateforme néerlandaise : dépôt en euros, achat, retrait vers votre portefeuille.</p>
+            <p>Achat à partir de 5 €. Retrait : 1,7 tez de frais, 5,4 tez au minimum.</p>
+          </div>
+          <div>
+            <h4>Sur Coinbase</h4>
+            <p>Pratique si vous y avez déjà un compte : <a href="https://www.coinbase.com/fr/how-to-buy/tezos">achetez du Tezos</a>, puis envoyez-le vers votre portefeuille en choisissant le réseau Tezos.</p>
+            <p>Les frais s’affichent avant l’envoi.</p>
+          </div>
+        </div>
+        <p>Tarifs relevés le 31 décembre 2026 ; ils changent. Nous n’avons aucun lien avec ces entreprises.</p>
+      </li>
+      <li>
+        <h3>Envoyez votre don</h3>
+        <p>Dans votre portefeuille, choisissez « Envoyer », collez l’adresse copiée en haut de cette page et indiquez le montant. Gardez une petite fraction de tez pour les frais d’envoi.</p>
+        <p>Avant de valider, comparez le début et la fin de l’adresse : un envoi ne peut pas être annulé.</p>
+        <p>Le don est visible en moins d’une minute <a href="https://tzkt.io/tz1bEciq2GRNjUXqwuF3XkzhHF3rRV4RVxZH">dans le registre public de Tezos</a>. Dès que les dons reçus atteignent un tez, ils s’ajoutent au solde ci-dessus, dans l’heure.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section class="row" aria-labelledby="t-care">
+    <h2 id="t-care">Avant de donner</h2>
+    <ul class="plain">
+      <li>N’achetez que ce que vous voulez donner : le cours du tez varie, et ceci n’est pas un placement.</li>
+      <li>Ne communiquez jamais le mot de passe ni la phrase secrète de votre portefeuille. Personne ne vous les demandera pour ce don.</li>
+      <li>Un don n’est pas remboursable et n’ouvre droit ni à une contrepartie, ni à un reçu fiscal.</li>
+      <li>Les envois sont publics : tout le monde peut voir le montant et l’adresse de votre portefeuille.</li>
+    </ul>
+  </section>
+</main>
+
+<footer class="row">
+  <div class="end">
+    <p>Logiciel libre, <a href="https://github.com/yurug/fermat-margin">code source sur GitHub</a>. Inspiré par les <a href="https://csi.math.cnrs.fr/recommandations/2026-12-14/recommandations_doctorat.pdf">recommandations sur le doctorat</a> du Conseil scientifique de l’INSMI (section 3.4), sans lien avec lui.</p>
+  </div>
+</footer>
+</body>
+</html>

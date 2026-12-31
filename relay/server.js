@@ -3,9 +3,10 @@ import { createServer } from 'node:http';
 import { readFileSync, writeFileSync, renameSync } from 'node:fs';
 import { TezosToolkit } from '@taquito/taquito';
 import { InMemorySigner } from '@taquito/signer';
+import { topUp } from './topup.js';
 import { createNotary, handle } from './notary.js';
 
-const env = { PORT: '8080', FEE_MUTEZ: '8000', HOURLY_PER_IP: '20', DAILY_LIMIT: '500', ...process.env };
+const env = { PORT: '8080', FEE_MUTEZ: '8000', HOURLY_PER_IP: '20', DAILY_LIMIT: '500', L1_RPC: 'https://rpc.tzkt.io/mainnet', ...process.env };
 for (const k of ['RPC', 'CONTRACT', 'BIG_MAP', 'ORIGIN', 'KEY_FILE', 'STATE_FILE'])
   if (!env[k]) throw new Error(`Missing ${k}`);
 
@@ -43,3 +44,21 @@ createServer(async (req, res) => {
     res.end();
   }
 }).listen(Number(env.PORT), () => console.log(`relay on :${env.PORT}, contract ${env.CONTRACT}`));
+
+// Gifts arrive on Tezos layer 1: make them usable. Set L1_RPC empty to turn this off.
+if (env.L1_RPC) {
+  const l1 = new TezosToolkit(env.L1_RPC);
+  l1.setProvider({ signer: tezos.signer });
+  let moving = false;
+  const move = async () => {
+    if (moving) return;
+    moving = true;
+    try {
+      const hash = await topUp(l1);
+      if (hash) console.log('gifts moved to Etherlink:', hash);
+    } catch (e) { console.error('top-up failed:', e?.message); }
+    moving = false;
+  };
+  move();
+  setInterval(move, 3_600_000);
+}

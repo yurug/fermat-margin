@@ -15,7 +15,7 @@
   <p class="name">Fermat Margin</p>
   <div>
     <h1>Prouvez que votre travail existe aujourd’hui, sans le montrer.</h1>
-    <p class="lead">Pour la recherche et les thèses. Gratuit et sans compte.</p>
+    <p class="lead">Pour la recherche et les thèses. Sans compte à créer, et rien à payer : le service vit de dons.</p>
   </div>
 </header>
 
@@ -35,7 +35,7 @@
       </div>
 
       <div role="tabpanel" id="p-notarize" aria-labelledby="tab-notarize">
-        <p>Choisissez un fichier : article, code, preuve formelle, photo de vos notes. <strong>Il reste sur votre ordinateur.</strong></p>
+        <p>Choisissez un fichier : article, code, preuve formelle, photo de vos notes. <strong>Il reste sur votre ordinateur.</strong></p>
         <label class="drop"><input type="file" id="n-file"><span>Choisir un fichier ou le déposer ici</span></label>
         <button class="go" id="n-go" disabled>Notariser ce fichier</button>
         <div id="n-out" class="out" role="status"></div>
@@ -60,7 +60,7 @@
         <h3>Votre navigateur calcule l’empreinte du fichier</h3>
         <p>Une empreinte est une suite de 64 caractères, calculée à partir du contenu. Le même fichier donne toujours la même empreinte, mais l’empreinte ne permet pas de retrouver le fichier.</p>
         <div class="demo">
-          <label for="d-text">Essayez : modifiez une seule lettre.</label>
+          <label for="d-text">Essayez : modifiez une seule lettre.</label>
           <input id="d-text" value="Il existe une infinité de nombres premiers." autocomplete="off" spellcheck="false">
           <output id="d-hash" class="hash" for="d-text"></output>
           <p id="d-diff" role="status">Voici l’empreinte de cette phrase.</p>
@@ -103,26 +103,30 @@
     <h2 id="t-faq">Questions fréquentes</h2>
     <div>
       <details>
-        <summary>Et si je modifie le fichier, ou si je perds le reçu ?</summary>
-        <p>La preuve ne fonctionne plus, et personne ne peut la reconstituer. Gardez une copie intacte du fichier avec son reçu, par exemple dans votre dépôt Git ou vos sauvegardes. Attention : ouvrir puis réenregistrer un document suffit souvent à le modifier.</p>
+        <summary>Et si je modifie le fichier, ou si je perds le reçu ?</summary>
+        <p>La preuve ne fonctionne plus, et personne ne peut la reconstituer. Gardez une copie intacte du fichier avec son reçu, par exemple dans votre dépôt Git ou vos sauvegardes. Attention : ouvrir puis réenregistrer un document suffit souvent à le modifier.</p>
         <p>Notarisez chaque nouvelle version à son tour. L’ancienne preuve reste valable avec l’ancien fichier.</p>
       </details>
       <details>
-        <summary>Que voient les autres ?</summary>
+        <summary>Que voient les autres ?</summary>
         <p>Une empreinte et une date. Ni le fichier, ni son nom, ni votre identité.</p>
         <p>Un nombre aléatoire, gardé dans le reçu, est mélangé à l’empreinte. Ainsi, même quelqu’un qui devine le contenu de votre fichier ne peut pas savoir s’il a été notarisé.</p>
       </details>
       <details>
-        <summary>Et si ce site disparaît ?</summary>
-        <p>Vos preuves restent vérifiables tant que le registre public existe. La <a href="https://github.com/yurug/fermat-margin#vérifier-sans-ce-site">méthode de vérification sans ce site</a> est publiée avec le code : gardez-en une copie avec vos reçus.</p>
+        <summary>Et si ce site disparaît ?</summary>
+        <p>Vos preuves restent vérifiables tant que le registre public existe. La <a href="https://github.com/yurug/fermat-margin#vérifier-sans-ce-site">méthode de vérification sans ce site</a> est publiée avec le code : gardez-en une copie avec vos reçus.</p>
       </details>
       <details>
-        <summary>D’où vient la date, et quelle est sa valeur juridique ?</summary>
-        <p>Elle est fixée par l’opérateur du réseau Etherlink, la partie de Tezos où l’empreinte est inscrite, et non par ce site. Ce n’est pas un horodatage qualifié au sens du règlement européen eIDAS : un tribunal en apprécierait librement la valeur.</p>
+        <summary>D’où vient la date, et quelle est sa valeur juridique ?</summary>
+        <p>Elle est fixée par l’opérateur du réseau Etherlink, la partie de Tezos où l’empreinte est inscrite, et non par ce site. Ce n’est pas un horodatage qualifié au sens du règlement européen eIDAS : un tribunal en apprécierait librement la valeur.</p>
       </details>
-      <details>
-        <summary>Pourquoi est-ce gratuit ?</summary>
-        <p>Une inscription coûte une fraction de centime, que le service paie pour vous. En contrepartie, le nombre d’inscriptions par jour est limité.</p>
+      <details id="credits-faq">
+        <summary>Qui paie ?</summary>
+        <p>Ce n’est pas gratuit : inscrire une empreinte coûte environ 0,008 tez, soit une fraction de centime. Le tez est la monnaie de Tezos. Vous ne payez rien, car ce compte, alimenté par des dons, paie pour vous :</p>
+        <p><a class="hash" href="https://etherlink.tzkt.io/tz1bEciq2GRNjUXqwuF3XkzhHF3rRV4RVxZH">tz1bEciq2GRNjUXqwuF3XkzhHF3rRV4RVxZH</a></p>
+        <p><strong id="credits">Lecture du solde…</strong></p>
+        <p>Quand il sera vide, le service s’arrêtera. Un seul tez finance plus de cent notarisations. <a href="financer.html">Faire un don, même sans rien connaître aux blockchains</a></p>
+        <p>Pour que chacun en profite, le nombre d’inscriptions par jour est limité.</p>
       </details>
     </div>
   </section>

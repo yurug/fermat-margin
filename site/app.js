@@ -1,4 +1,5 @@
 import config from './config.js';
+import { showCredits } from './credits.js';
 import { commit, hashFile, lookup, toHex, verify } from './core.js';
 
 const $ = (id) => document.getElementById(id);
@@ -63,6 +64,13 @@ async function busy(button, out, message, action) {
 }
 
 const failure = (userMessage) => Object.assign(new Error(userMessage), { userMessage });
+
+// Without credits, say so before the user picks a file.
+showCredits($('credits')).then((c) => {
+  if (c?.entries !== 0 || !config.contract) return;
+  $('n-file').disabled = true;
+  show($('n-out'), 'bad', 'La caisse du service est vide : il ne peut plus payer d’inscription.', link('Faire un don', 'financer.html'));
+});
 
 // Live demonstration: count how much of the fingerprint one edit changes.
 let first;

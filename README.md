@@ -4,7 +4,7 @@ Prouver qu’un travail de recherche existait à une date donnée, sans le dévo
 
 **Site : https://yurug.github.io/fermat-margin/**
 
-Le navigateur calcule une empreinte salée du fichier. Un relais l’inscrit, à ses frais, dans un
+Le navigateur calcule une empreinte salée du fichier. Un relais l’inscrit, grâce à des dons, dans un
 contrat Michelson sur Tezos X (Etherlink mainnet). Le chercheur garde le fichier et un reçu.
 Il n’a besoin ni de compte, ni de wallet.
 
@@ -31,6 +31,12 @@ Il faut le fichier, son reçu, et un nœud Etherlink qui expose l’interface Mi
    ```
 
    La réponse est la date d’inscription.
+
+## Financement
+
+Chaque inscription coûte environ 0,008 tez, payés par `tz1bEciq2GRNjUXqwuF3XkzhHF3rRV4RVxZH`.
+[Faire un don](https://yurug.github.io/fermat-margin/financer.html). Les dons arrivent sur Tezos (layer 1) ;
+le relais les transfère chaque heure à la même adresse sur Etherlink (`relay/topup.js`).
 
 ## Organisation
 

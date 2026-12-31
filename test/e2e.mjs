@@ -7,9 +7,9 @@ import { tmpdir } from 'node:os';
 import { chromium } from 'playwright';
 import config from '../site/config.js';
 
-const { SANDBOX, CONTRACT, BIG_MAP, SHOTS } = process.env;
+const { SANDBOX, CONTRACT, BIG_MAP, PAYER, SHOTS } = process.env;
 const dir = mkdtempSync(`${tmpdir()}/fm-e2e-`);
-const relay = spawn('node', ['relay/dist/server.cjs'], { stdio: 'inherit', env: { ...process.env, PORT: '18080', RPC: SANDBOX, ORIGIN: 'https://site.test', STATE_FILE: `${dir}/state.json` } });
+const relay = spawn('node', ['relay/dist/server.cjs'], { stdio: 'inherit', env: { ...process.env, PORT: '18080', L1_RPC: '', RPC: SANDBOX, ORIGIN: 'https://site.test', STATE_FILE: `${dir}/state.json` } });
 const browser = await chromium.launch({ channel: 'chrome' });
 try {
   const page = await (await browser.newContext({ acceptDownloads: true, viewport: { width: 1100, height: 900 } })).newPage();
@@ -26,18 +26,40 @@ try {
   };
   await page.route(`${config.rpc}/**`, forward(SANDBOX, config.rpc));
   await page.route(`${config.relay}**`, forward('http://localhost:18080/', config.relay));
-  await page.route('https://site.test/**', (route) => {
+  const serve = (route) => {
     const path = new URL(route.request().url()).pathname.replace(/\/$/, '/index.html');
     let body = readFileSync(`site${path}`, path.endsWith('.woff2') ? undefined : 'utf8');
+    if (path === '/config.js' && PAYER) body = body.replace(/payer: '.*?'/, `payer: '${PAYER}'`);
     if (path === '/config.js') body = body.replace(/contract: '.*'/, `contract: '${CONTRACT}'`).replace(/bigMap: '.*'/, `bigMap: '${BIG_MAP}'`);
     route.fulfill({ body, contentType: { html: 'text/html', js: 'text/javascript', css: 'text/css', woff2: 'font/woff2' }[path.split('.').pop()] });
-  });
+  };
+  await page.route('https://site.test/**', serve);
 
   await page.goto('https://site.test/');
   await page.waitForFunction(() => document.getElementById('d-hash').textContent.length === 64);
   if (SHOTS) await page.screenshot({ path: `${SHOTS}/home.png`, fullPage: true });
   await page.fill('#d-text', 'Il existe une infinité de nombres premiers !');
   await page.locator('#d-diff', { hasText: 'ont changé' }).waitFor();
+
+  // The balance is read on chain; the help page works and copies the address.
+  await page.locator('#credits', { hasText: /Il reste|caisse est vide/ }).waitFor({ state: 'attached' });
+  const help = await page.context().newPage();
+  help.on('pageerror', (e) => errors.push(e.message));
+  help.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
+  await help.route('https://site.test/**', serve);
+  await help.route(`${config.rpc}/**`, (r) => r.fulfill({ json: '29792700', headers: { 'Access-Control-Allow-Origin': '*' } }));
+  await help.goto('https://site.test/financer.html');
+  await help.locator('#credits', { hasText: /29,8 tez.*3\s678 notarisations/ }).waitFor();
+  await help.click('#copy');
+  await help.locator('#copy', { hasText: /copi/ }).waitFor();
+  assert.equal(await help.textContent('#payer'), config.payer);
+  if (SHOTS) await help.screenshot({ path: `${SHOTS}/financer.png`, fullPage: true });
+  await help.setViewportSize({ width: 375, height: 800 });
+  assert.ok(await help.evaluate(() => document.documentElement.scrollWidth <= 375), 'horizontal scroll on mobile (help)');
+  if (SHOTS) await help.screenshot({ path: `${SHOTS}/financer-mobile.png`, fullPage: true });
+  await help.close();
+  await page.click('#credits-faq summary');
+  if (SHOTS) await page.locator('#credits-faq').screenshot({ path: `${SHOTS}/faq.png` });
 
   const secret = 'SECRET lemma ' + Date.now();
   writeFileSync(`${dir}/preuve secrète.tex`, secret);

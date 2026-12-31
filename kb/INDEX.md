@@ -28,6 +28,7 @@ this page is the whole specification. Risks are in [risks.md](risks.md).
 | P6 | Verification needs neither the relay nor an indexer, only a Michelson RPC | end-to-end test |
 | P7 | The relay sends one operation at a time and stops at its daily limit | `test/relay.test.mjs` |
 | P8 | A flood of refused requests does not delay other users. At most 20 requests wait | `test/relay.test.mjs` |
+| P9 | Gifts received on layer 1 only ever go to the relay's own address on Etherlink, by the published bridge | `test/topup.test.mjs` |
 
 ## Limits (stated to the user)
 
@@ -38,6 +39,9 @@ this page is the whole specification. Risks are in [risks.md](risks.md).
 - One person can notarize many versions, even contradictory ones, and show only one.
 - Many IP addresses together can use up the daily limit: the service then stops until the next day.
 - Whoever controls the page, its GitHub account or the RPC can show a false result. The manual check in the README avoids the page.
+
+- The service stops when its account is empty. The page shows the balance and `entryCost` in `site/config.js` turns it into entries.
+- Gifts under 1.2 tez wait on layer 1 for the next ones. Leaving Etherlink takes 15 days, so moved gifts stay there.
 
 ## Out of scope for v1
 

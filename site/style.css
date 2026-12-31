@@ -60,7 +60,7 @@ header.row { padding-block: 3rem 2rem; }
 .tabs { display: flex; gap: .25rem; }
 .tabs button { font: inherit; font-weight: 600; padding: .5rem 1.25rem; color: var(--soft); background: var(--page); border: 1px solid var(--soft); border-bottom: 0; border-radius: 6px 6px 0 0; cursor: pointer; }
 .tabs [aria-selected=true] { color: var(--page); background: var(--ink); border-color: var(--ink); }
-[role=tabpanel] { background: var(--page); border: 2px solid var(--ink); border-radius: 0 6px 6px 6px; padding: 1.5rem; }
+[role=tabpanel], .sheet { background: var(--page); border: 2px solid var(--ink); border-radius: 0 6px 6px 6px; padding: 1.5rem; }
 .drop { position: relative; display: grid; place-items: center; min-height: 6rem; margin: 1rem 0; padding: 1rem; text-align: center; overflow-wrap: anywhere; border: 2px dashed var(--soft); border-radius: 6px; }
 .drop:hover, .drop.over { border-color: var(--red); }
 .drop.set { border-style: solid; border-color: var(--ink); font-weight: 600; }
@@ -74,7 +74,7 @@ header.row { padding-block: 3rem 2rem; }
 .out p + p { margin-top: .75rem; }
 .out.ok p:first-child { color: var(--ok); font-weight: 600; }
 .out.bad { color: var(--red); font-weight: 600; }
-.hash { display: block; max-width: 32ch; font: 1rem/1.5 ui-monospace, 'DejaVu Sans Mono', monospace; word-break: break-all; }
+.hash { display: block; max-width: 36ch; font: 1rem/1.5 ui-monospace, 'DejaVu Sans Mono', monospace; word-break: break-all; }
 
 .pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1rem 1.5rem; }
 .pair:has(.drop) { margin: 1rem 0; }
@@ -93,6 +93,15 @@ details { border-bottom: 1px solid var(--line); padding: .75rem 0; }
 details:first-child { padding-top: 0; }
 summary { cursor: pointer; }
 details p { margin-top: .5rem; }
+h4 { font-size: 1.125rem; font-weight: 600; line-height: 1.4; }
+.sheet { border-radius: 6px; }
+.sheet > * + * { margin-top: 1rem; }
+.name a { text-decoration: none; }
+dt { font-weight: 600; }
+dd + dt, .plain li + li { margin-top: .75rem; }
+.plain { list-style-position: outside; }
+.plain li { margin-left: 1.25rem; padding-left: .25rem; }
+.ways { display: grid; gap: 1.25rem; margin: 1.25rem 0; padding-left: 1.25rem; border-left: 3px solid var(--line); }
 footer { font-size: 1rem; color: var(--soft); }
 
 /* Narrow screens: the margin becomes a red edge and its notes join the text. */
@@ -105,5 +114,5 @@ footer { font-size: 1rem; color: var(--soft); }
   .row > :last-child { padding: 0; }
   .name { line-height: 1.6; }
   #margin-quote { display: none; }
-  [role=tabpanel] { padding: 1rem; }
+  [role=tabpanel], .sheet { padding: 1rem; }
 }

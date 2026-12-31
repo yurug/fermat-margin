@@ -3,7 +3,9 @@ export default {
   network: 'NetXohUVN5QWR4f', // Etherlink mainnet, Michelson interface
   rpc: 'https://michelson.etherlink.mainnet.octez.io',
   explorer: 'https://etherlink.tzkt.io',
-  contract: '',
-  bigMap: '',
+  contract: 'KT1Q1VUWPzfjY5H6qw43VyUXGttdBtabfHHW',
+  bigMap: '86',
   relay: 'https://fermat-margin.137-74-40-211.sslip.io/',
+  payer: 'tz1bEciq2GRNjUXqwuF3XkzhHF3rRV4RVxZH', // pays every entry
+  entryCost: 8100, // mutez per entry: fee and storage
 };
