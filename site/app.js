@@ -44,6 +44,17 @@ if (!config.contract) {
   for (const id of ['n-out', 'v-out']) show($(id), '', 'Le service n’est pas encore ouvert. Revenez bientôt.');
 }
 
+// The operation as TzKT, an independent index of the chain, shows it. The hash may come from a receipt: check its form.
+function operationLink(hash) {
+  const valid = typeof hash === 'string' && /^o[1-9A-HJ-NP-Za-km-z]{50}$/.test(hash);
+  const a = valid
+    ? link('Voir l’opération sur TzKT, un explorateur public de la blockchain', `${config.explorer}/${hash}`)
+    : link('Voir le registre sur TzKT, un explorateur public de la blockchain', `${config.explorer}/${config.contract}`);
+  a.target = '_blank'; // leaving the page would lose the receipt and the chosen files
+  a.rel = 'noopener';
+  return a;
+}
+
 function fingerprint(hex) {
   const span = document.createElement('span');
   span.className = 'hash';
@@ -162,7 +173,8 @@ $('n-go').addEventListener('click', () => busy($('n-go'), $('n-out'), 'Inscripti
   inMargin(date);
   show($('n-out'), 'ok', `Notarisé le ${when(date)}.`,
     'Rangez maintenant le reçu avec ce fichier exact. Sans l’un ou l’autre, la preuve est perdue.',
-    download, 'Seule cette empreinte a été publiée :', fingerprint(receipt.commitment));
+    download, 'Seule cette empreinte a été publiée :', fingerprint(receipt.commitment),
+    operationLink(operation));
   download.click();
 }));
 
@@ -184,5 +196,5 @@ $('v-go').addEventListener('click', () => busy($('v-go'), $('v-out'), 'Vérifica
   inMargin(r.date);
   show($('v-out'), 'ok', `Preuve valide : ce fichier existait le ${when(r.date)}.`,
     'La date a été lue à l’instant dans le registre public, pas dans le reçu.',
-    link('Voir le registre sur la blockchain', `${config.explorer}/${config.contract}`));
+    operationLink(receipt.operation));
 }));

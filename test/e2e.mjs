@@ -81,6 +81,10 @@ try {
   if (SHOTS) await page.waitForTimeout(800); // end of the margin animation
   if (SHOTS) await page.screenshot({ path: `${SHOTS}/notarized.png` });
 
+  // The dropped read above makes the relay answer without an operation: the link falls back to the contract.
+  const target = (out) => page.locator(`${out} a[target=_blank]`).getAttribute('href');
+  assert.equal(await target('#n-out'), `${config.explorer}/${receipt.operation ?? CONTRACT}`);
+
   // P3: only the commitment left the page
   const only = JSON.stringify({ commitment: receipt.commitment });
   assert.deepEqual(sent, [only, only]);
@@ -95,6 +99,12 @@ try {
     await page.locator('#v-out', { hasText: expected }).waitFor({ timeout: 8000 });
   };
   await check(`${dir}/preuve secrète.tex`, `${dir}/recu.json`, 'Preuve valide');
+  const op = 'oo8RXGZyKMCEfNn2w2Bjat6LMBhEhzyMTGEpLDXTzGaijqJ8wGb';
+  for (const [operation, end] of [[op, op], ['../evil', CONTRACT]]) {
+    writeFileSync(`${dir}/op.json`, JSON.stringify({ ...receipt, operation }));
+    await check(`${dir}/preuve secrète.tex`, `${dir}/op.json`, 'Preuve valide');
+    assert.equal(await target('#v-out'), `${config.explorer}/${end}`);
+  }
   if (SHOTS) await page.screenshot({ path: `${SHOTS}/done.png` });
   assert.deepEqual(errors, []);
   await check(`${dir}/changed.tex`, `${dir}/recu.json`, 'ne correspondent pas');
