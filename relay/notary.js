@@ -60,8 +60,12 @@ export function createNotary({ env, tezos, storage, now = Date.now, wait = sleep
 }
 
 export async function handle(request, env, notarize, ip = 'local') {
+  // ORIGIN is a comma-separated list; browsers expect the single one that matches.
+  const allowed = env.ORIGIN.split(',');
+  const origin = request.headers.get('origin');
   const headers = {
-    'Access-Control-Allow-Origin': env.ORIGIN,
+    Vary: 'Origin',
+    'Access-Control-Allow-Origin': allowed.includes(origin) ? origin : allowed[0],
     'Access-Control-Allow-Headers': 'Content-Type',
     'Access-Control-Allow-Methods': 'POST',
   };

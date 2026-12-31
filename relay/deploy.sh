@@ -16,7 +16,7 @@ sudo docker rm -f fermat-relay >/dev/null 2>&1 || true
 sudo docker run -d --name fermat-relay --restart unless-stopped --network matrix-for-agents_matrix \
   --user \$(id -u):\$(id -g) --read-only --cap-drop ALL --security-opt no-new-privileges --memory 256m \
   -v ~/fermat-margin/app:/app:ro -v ~/fermat-margin/data:/data \
-  -e RPC=$rpc -e CONTRACT=$contract -e BIG_MAP=$bigmap -e ORIGIN=https://yurug.github.io \
+  -e RPC=$rpc -e CONTRACT=$contract -e BIG_MAP=$bigmap -e ORIGIN=https://fermat-margin.eu,https://yurug.github.io \
   -e KEY_FILE=/app/relay.key -e STATE_FILE=/data/state.json \
   node:20-alpine node /app/server.cjs
 sleep 3; sudo docker logs fermat-relay"

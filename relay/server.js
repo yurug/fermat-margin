@@ -36,7 +36,7 @@ createServer(async (req, res) => {
     // Caddy appends the real client address last.
     const ip = (req.headers['x-forwarded-for'] ?? 'local').split(',').at(-1).trim();
     const hasBody = !['GET', 'HEAD'].includes(req.method);
-    const out = await handle(new Request('http://relay/', { method: req.method, body: hasBody ? body : undefined }), env, notarize, ip);
+    const out = await handle(new Request('http://relay/', { method: req.method, headers: { origin: req.headers.origin ?? '' }, body: hasBody ? body : undefined }), env, notarize, ip);
     res.writeHead(out.status, Object.fromEntries(out.headers)).end(await out.text());
   } catch (e) {
     console.error('request failed:', e?.message);

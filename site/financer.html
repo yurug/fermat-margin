@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Financer Fermat Margin : acheter quelques tez et les envoyer, pas à pas.">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src https://michelson.etherlink.mainnet.octez.io; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src https://michelson.etherlink.mainnet.octez.io https://api.tzkt.io; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Financer Fermat Margin, pas à pas</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M5 0v16' stroke='%23c8372d' stroke-width='2'/><path d='M8 5h6M8 9h6' stroke='%231b2a49' stroke-width='1.5'/></svg>">
 <link rel="stylesheet" href="style.css">
@@ -22,7 +22,7 @@
 <main>
   <section class="row tool" aria-label="Adresse du don">
     <aside class="note">
-      <div><p>Avec 1 tez, le service paie environ <strong id="per-tez">1 000</strong> notarisations.</p><p>Fin décembre 2026, 1 tez valait à peu près 0,19 €.</p></div>
+      <div><p>Avec 1 tez, le service paie environ <strong id="per-tez">1 000</strong> notarisations.</p><p id="rate">Fin décembre 2026, 1 tez valait à peu près 0,19 €.</p></div>
     </aside>
     <div>
       <div class="sheet">
@@ -68,12 +68,12 @@
           <div>
             <h4>Par virement, sur Kraken</h4>
             <p>Ouvrez un compte sur <a href="https://www.kraken.com/fr/buy/xtz">Kraken</a>, déposez des euros, achetez du Tezos (XTZ), puis <a href="https://support.kraken.com/articles/360048656092-how-to-withdraw-funds-from-your-kraken-account">retirez-le</a> vers votre portefeuille.</p>
-            <p>Retrait : 0,4 tez de frais. Après un achat par carte, il peut être bloqué 72 heures.</p>
+            <p>Retrait : 0,4 tez <span data-tez="0.4">(0,08 €)</span> de frais. Après un achat par carte, il peut être bloqué 72 heures.</p>
           </div>
           <div>
             <h4>Sur Bitvavo</h4>
             <p>Même principe sur <a href="https://bitvavo.com/fr">Bitvavo</a>, une plateforme néerlandaise : dépôt en euros, achat, retrait vers votre portefeuille.</p>
-            <p>Achat à partir de 5 €. Retrait : 1,7 tez de frais, 5,4 tez au minimum.</p>
+            <p>Achat à partir de 5 €. Retrait : 1,7 tez <span data-tez="1.7">(0,32 €)</span> de frais, 5,4 tez <span data-tez="5.4">(1,02 €)</span> au minimum.</p>
           </div>
           <div>
             <h4>Sur Coinbase</h4>
@@ -87,7 +87,7 @@
         <h3>Envoyez votre don</h3>
         <p>Dans votre portefeuille, choisissez « Envoyer », collez l’adresse copiée en haut de cette page et indiquez le montant. Gardez une petite fraction de tez pour les frais d’envoi.</p>
         <p>Avant de valider, comparez le début et la fin de l’adresse : un envoi ne peut pas être annulé.</p>
-        <p>Le don est visible en moins d’une minute <a href="https://tzkt.io/tz1bEciq2GRNjUXqwuF3XkzhHF3rRV4RVxZH">dans le registre public de Tezos</a>. Dès que les dons reçus atteignent 1,2 tez, ils s’ajoutent au solde ci-dessus, dans l’heure.</p>
+        <p>Le don est visible en moins d’une minute <a href="https://tzkt.io/tz1bEciq2GRNjUXqwuF3XkzhHF3rRV4RVxZH">dans le registre public de Tezos</a>. Dès que les dons reçus atteignent 1,2 tez <span data-tez="1.2">(0,23 €)</span>, ils s’ajoutent au solde ci-dessus, dans l’heure.</p>
       </li>
     </ol>
   </section>

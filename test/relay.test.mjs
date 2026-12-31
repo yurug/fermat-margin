@@ -70,3 +70,10 @@ test('HTTP: only a POST with a 32-byte hex commitment reaches the chain', async 
   assert.equal(ok.status, 200);
   assert.equal(ok.headers.get('Access-Control-Allow-Origin'), 'https://o');
 });
+test('CORS: each listed origin is accepted, any other is not', async () => {
+  const s = setup();
+  s.env.ORIGIN = 'https://a,https://b';
+  const allow = async (origin) => (await handle(new Request('http://relay/', { method: 'OPTIONS', headers: { origin } }), s.env, s.notarize)).headers.get('Access-Control-Allow-Origin');
+  assert.equal(await allow('https://b'), 'https://b');
+  assert.equal(await allow('https://evil'), 'https://a');
+});

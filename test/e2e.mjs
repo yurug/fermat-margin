@@ -36,6 +36,8 @@ try {
   };
   await page.route('https://site.test/**', serve);
 
+  const quote = (r) => r.fulfill({ json: { eur: 0.25 }, headers: { 'Access-Control-Allow-Origin': '*' } });
+  await page.route(config.quotes, quote);
   await page.goto('https://site.test/');
   await page.waitForFunction(() => document.getElementById('d-hash').textContent.length === 64);
   if (SHOTS) await page.screenshot({ path: `${SHOTS}/home.png`, fullPage: true });
@@ -49,8 +51,11 @@ try {
   help.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
   await help.route('https://site.test/**', serve);
   await help.route(`${config.rpc}/**`, (r) => r.fulfill({ json: '29792700', headers: { 'Access-Control-Allow-Origin': '*' } }));
+  await help.route(`${config.quotes}`, quote);
   await help.goto('https://site.test/financer.html');
   await help.locator('#credits', { hasText: /29,8 tez.*31\s360 notarisations/ }).waitFor();
+  await help.locator('#rate', { hasText: '0,25' }).waitFor();
+  await help.locator('[data-tez="0.4"]', { hasText: '0,10' }).waitFor();
   await help.click('#copy');
   await help.locator('#copy', { hasText: /copi/ }).waitFor();
   assert.equal(await help.textContent('#payer'), config.payer);

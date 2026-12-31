@@ -1,5 +1,6 @@
 import config from './config.js';
 import { showCredits } from './credits.js';
+import { showEuros } from './euros.js';
 import { commit, hashFile, lookup, toHex, verify } from './core.js';
 
 const $ = (id) => document.getElementById(id);
@@ -64,6 +65,8 @@ async function busy(button, out, message, action) {
 }
 
 const failure = (userMessage) => Object.assign(new Error(userMessage), { userMessage });
+
+showEuros();
 
 // Without credits, say so before the user picks a file.
 showCredits($('credits')).then((c) => {

@@ -8,4 +8,6 @@ export default {
   relay: 'https://fermat-margin.137-74-40-211.sslip.io/',
   payer: 'tz1bEciq2GRNjUXqwuF3XkzhHF3rRV4RVxZH', // pays every entry
   entryCost: 950, // mutez per entry, fee and storage: 941 measured on 2026-12-31
+  quotes: 'https://api.tzkt.io/v1/quotes/last', // current price of tez
+  eurPerTez: 0.188, // used when the current price cannot be read: 2026-12-31
 };

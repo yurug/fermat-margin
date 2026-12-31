@@ -31,3 +31,10 @@ test('the pages show the address that pays', async () => {
   const { readFileSync } = await import('node:fs');
   for (const f of ['index', 'financer']) assert.ok(readFileSync(new URL(`../site/${f}.html`, import.meta.url), 'utf8').includes(config.payer));
 });
+test('euro values are readable, and a missing quote falls back to the dated rate', async () => {
+  const { euros, rate } = await import('../site/euros.js');
+  assert.deepEqual([euros(0.001, 0.188), euros(0.4, 0.188), euros(1000, 0.188)], ['0,02\u00a0centime', '0,08\u00a0€', '188\u00a0€']);
+  assert.deepEqual(await rate(async () => Response.json({ eur: 0.2 })), { eur: 0.2, live: true });
+  for (const bad of [async () => Response.json({ eur: 0 }), async () => { throw new Error('down'); }, async () => new Response('x', { status: 500 })])
+    assert.deepEqual(await rate(bad), { eur: config.eurPerTez, live: false });
+});
