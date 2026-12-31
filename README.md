@@ -22,6 +22,11 @@ Each entry costs about 0.001 tez, paid by `tz1bEciq2GRNjUXqwuF3XkzhHF3rRV4RVxZH`
 [Make a donation](https://fermat-margin.eu/en/financer.html). Donations arrive on Tezos (layer 1). Every hour,
 the relay moves them to the same address on Etherlink, once they reach 1.2 tez (`relay/topup.js`).
 
+## Usage counts
+
+The page reports three things to the relay: a page was opened, in which language, and a proof was verified. The relay
+keeps daily totals only (`relay/counts.js`): no cookie, no identifier, no IP address. `relay/stats.sh` prints them.
+
 ## Layout
 
 | Folder | Role |

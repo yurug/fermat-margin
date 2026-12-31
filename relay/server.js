@@ -5,8 +5,9 @@ import { TezosToolkit } from '@taquito/taquito';
 import { InMemorySigner } from '@taquito/signer';
 import { topUp } from './topup.js';
 import { createNotary, handle } from './notary.js';
+import { createCounts } from './counts.js';
 
-const env = { PORT: '8080', FEE_MUTEZ: '8000', HOURLY_PER_IP: '20', DAILY_LIMIT: '500', L1_RPC: 'https://rpc.tzkt.io/mainnet', ...process.env };
+const env = { PORT: '8080', FEE_MUTEZ: '8000', HOURLY_PER_IP: '20', DAILY_LIMIT: '500', COUNTS_FILE: '', L1_RPC: 'https://rpc.tzkt.io/mainnet', ...process.env };
 for (const k of ['RPC', 'CONTRACT', 'BIG_MAP', 'ORIGIN', 'KEY_FILE', 'STATE_FILE'])
   if (!env[k]) throw new Error(`Missing ${k}`);
 
@@ -25,6 +26,8 @@ const storage = {
   },
 };
 const notarize = createNotary({ env, tezos, storage });
+const counts = env.COUNTS_FILE ? createCounts(env.COUNTS_FILE) : null;
+if (counts) setInterval(() => { try { counts.save(); } catch (e) { console.error('counts not saved:', e?.message); } }, 5000);
 
 createServer(async (req, res) => {
   try {
@@ -36,7 +39,7 @@ createServer(async (req, res) => {
     // Caddy appends the real client address last.
     const ip = (req.headers['x-forwarded-for'] ?? 'local').split(',').at(-1).trim();
     const hasBody = !['GET', 'HEAD'].includes(req.method);
-    const out = await handle(new Request('http://relay/', { method: req.method, headers: { origin: req.headers.origin ?? '' }, body: hasBody ? body : undefined }), env, notarize, ip);
+    const out = await handle(new Request('http://relay/', { method: req.method, headers: { origin: req.headers.origin ?? '' }, body: hasBody ? body : undefined }), env, notarize, ip, counts?.add);
     res.writeHead(out.status, Object.fromEntries(out.headers)).end(await out.text());
   } catch (e) {
     console.error('request failed:', e?.message);

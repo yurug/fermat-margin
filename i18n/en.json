@@ -123,5 +123,6 @@
  "Seule l’empreinte sort de votre ordinateur.": "Only the fingerprint leaves your computer.",
  "<q>J’en ai découvert une démonstration véritablement merveilleuse que cette marge est trop étroite pour contenir.</q> Fermat, vers 1637. On n’a jamais retrouvé cette démonstration.": "<q>I have discovered a truly marvellous proof of this, which this margin is too narrow to contain.</q> Fermat, around 1637. The proof was never found.",
  "these.pdf": "thesis.pdf",
- "these.pdf.recu.json": "thesis.pdf.recu.json"
+ "these.pdf.recu.json": "thesis.pdf.recu.json",
+ "La page compte aussi ses visites : elle nous signale qu’elle est ouverte, dans quelle langue, et si une preuve vient d’être vérifiée. Nous n’en gardons que des totaux par jour, sans cookie, sans identifiant et sans adresse IP.": "The page also counts its visits: it tells us that it was opened, in which language, and whether a proof has just been verified. We keep only daily totals, with no cookie, no identifier and no IP address."
 }

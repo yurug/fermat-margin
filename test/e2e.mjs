@@ -79,13 +79,17 @@ try {
   // A first visit goes to the browser's language; a choice of French is respected.
   const de = await (await browser.newContext({ locale: 'de-AT' })).newPage();
   await de.route('https://site.test/**', serve);
-  await de.route(/^https:\/\/(?!site\.test)/, (r) => r.abort());
+  const counted = [];
+  await de.addInitScript(() => Object.defineProperty(navigator, 'webdriver', { get: () => false })); // robots are not counted
+  await de.route(/^https:\/\/(?!site\.test)/, (r) => { if (r.request().method() === 'POST') counted.push(r.request().postData()); return r.abort(); });
   await de.goto('https://site.test/#signer');
   await de.waitForURL('https://site.test/de/#signer');
   await de.click('.lang');
   await de.click('.langs a[hreflang=fr]');
   await de.waitForURL('https://site.test/?fr');
   assert.equal(await de.getAttribute('html', 'lang'), 'fr');
+  await de.waitForTimeout(500);
+  assert.deepEqual(counted, ['{"count":"home:de"}', '{"count":"home:fr"}']); // P11: the redirected visit counts once
   await de.context().close();
   const nl = await (await browser.newContext({ locale: 'nl-NL' })).newPage();
   await nl.route('https://site.test/**', serve);

@@ -59,7 +59,7 @@ export function createNotary({ env, tezos, storage, now = Date.now, wait = sleep
   };
 }
 
-export async function handle(request, env, notarize, ip = 'local') {
+export async function handle(request, env, notarize, ip = 'local', count = () => false) {
   // ORIGIN is a comma-separated list; browsers expect the single one that matches.
   const allowed = env.ORIGIN.split(',');
   const origin = request.headers.get('origin');
@@ -73,7 +73,9 @@ export async function handle(request, env, notarize, ip = 'local') {
   if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers });
   if (request.method !== 'POST') return reply(405, { error: 'method' });
   const body = await request.json().catch(() => null);
+  if (body?.count !== undefined) return reply(allowed.includes(origin) && count(body.count) ? 200 : 400, {});
   if (!isHex32(body?.commitment)) return reply(400, { error: 'bad-commitment' });
   const r = await notarize(body.commitment, ip);
+  if (r.body.operation && r.status === 200) count('notarized');
   return reply(r.status, r.body);
 }

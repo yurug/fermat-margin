@@ -1,5 +1,6 @@
 import config from './config.js';
 import { lang, t } from './i18n.js';
+import { count } from './count.js';
 import { showCredits } from './credits.js';
 import { showEuros } from './euros.js';
 import { commit, hashFile, lookup, toHex, verify } from './core.js';
@@ -80,6 +81,7 @@ async function busy(button, out, message, action) {
 const failure = (userMessage) => Object.assign(new Error(userMessage), { userMessage });
 
 showEuros();
+count(`home:${document.documentElement.lang}`);
 
 // Without credits, say so before the user picks a file.
 showCredits($('credits')).then((c) => {
@@ -199,6 +201,7 @@ $('v-go').addEventListener('click', () => busy($('v-go'), $('v-out'), t.checking
   const r = await verify(config, vFile.files[0], receipt);
   if (r.status !== 'ok') return show($('v-out'), 'bad', PROBLEMS[r.status]);
   inMargin(r.date);
+  count('verified');
   show($('v-out'), 'ok', t.valid(when(r.date)),
     t.source,
     operationLink(receipt.operation));

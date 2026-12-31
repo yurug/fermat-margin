@@ -1,8 +1,10 @@
 import config from './config.js';
 import { lang, t } from './i18n.js';
+import { count } from './count.js';
 import { showCredits } from './credits.js';
 import { euros, showEuros } from './euros.js';
 
+count(`give:${document.documentElement.lang}`);
 showCredits(document.getElementById('credits'));
 showEuros().then((r) => {
   if (r.live) document.getElementById('rate').textContent = t.rate(euros(1, r.eur));

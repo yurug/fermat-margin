@@ -123,5 +123,6 @@
  "Seule l’empreinte sort de votre ordinateur.": "只有指纹会离开您的电脑。",
  "<q>J’en ai découvert une démonstration véritablement merveilleuse que cette marge est trop étroite pour contenir.</q> Fermat, vers 1637. On n’a jamais retrouvé cette démonstration.": "<q>我确信已发现了一种美妙的证法，可惜这里空白的地方太小，写不下。</q>费马，约1637年。这个证明从未被找到。",
  "these.pdf": "thesis.pdf",
- "these.pdf.recu.json": "thesis.pdf.recu.json"
+ "these.pdf.recu.json": "thesis.pdf.recu.json",
+ "La page compte aussi ses visites : elle nous signale qu’elle est ouverte, dans quelle langue, et si une preuve vient d’être vérifiée. Nous n’en gardons que des totaux par jour, sans cookie, sans identifiant et sans adresse IP.": "本页面也会统计访问量：它会告诉我们页面已被打开、使用哪种语言，以及是否刚刚验证了一份证明。我们只保留每日总数，不使用Cookie，不记录标识符或IP地址。"
 }

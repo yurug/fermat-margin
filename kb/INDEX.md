@@ -22,7 +22,7 @@ this page is the whole specification. Risks are in [risks.md](risks.md).
 |---|---|---|
 | P1 | An entry is never changed or removed. A second call with the same commitment fails | `test/contract.test.mjs` |
 | P2 | The contract accepts only 32-byte commitments, from anyone. It has no admin | `test/contract.test.mjs` |
-| P3 | The file, its name and its plain hash never leave the browser. Only the commitment does | `test/core.test.mjs`, end-to-end test |
+| P3 | The file, its name and its plain hash never leave the browser. Only the commitment does, and the anonymous events of P11 | `test/core.test.mjs`, end-to-end test |
 | P4 | Verification uses the date on chain and the contract in `site/config.js`, never those in the receipt | `test/core.test.mjs` |
 | P5 | A changed file or receipt never verifies | `test/core.test.mjs` |
 | P6 | Verification needs neither the relay nor an indexer, only a Michelson RPC | end-to-end test |
@@ -30,6 +30,7 @@ this page is the whole specification. Risks are in [risks.md](risks.md).
 | P8 | A flood of refused requests does not delay other users. At most 20 requests wait | `test/relay.test.mjs` |
 | P9 | Gifts received on layer 1 only ever go to the relay's own address on Etherlink, by the published bridge | `test/topup.test.mjs` |
 | P10 | A network failure after the entry does not lose the receipt: a new attempt reuses the same commitment | end-to-end test |
+| P11 | Visits are kept only as daily totals: page and language, proofs verified, entries paid. No IP, cookie or identifier is stored | `test/counts.test.mjs`, end-to-end test |
 
 ## Limits (stated to the user)
 
