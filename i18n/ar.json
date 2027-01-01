@@ -129,5 +129,7 @@
  "Dans les deux cas, vous lisez vous-même la date dans le registre, et votre reçu se vérifie aussi sur ce site.": "في الحالتين، تقرأ التاريخ في السجلّ بنفسك، ويمكن أيضًا التحقّق من إيصالك على هذا الموقع.",
  "Ce registre est une blockchain, Tezos. Tout le monde peut le lire. Le programme qui le tient n’autorise personne à modifier ou à effacer une inscription.": "هذا السجلّ بلوكتشين (سلسلة كتل) اسمها Tezos. يستطيع أي شخص قراءته. والبرنامج الذي يديره لا يسمح لأحد بتعديل قيد أو محوه.",
  "Ajouter une note (facultatif)": "أضف ملاحظة (اختياري)",
- "Par exemple « chapitre 3, version envoyée à mon directeur ». Elle est datée avec le fichier et gardée dans le reçu, sur votre ordinateur.": "مثلًا: «الفصل 3، النسخة المرسلة إلى المشرف». تُؤرَّخ مع الملف وتُحفظ في الإيصال على حاسوبك."
+ "Par exemple « chapitre 3, version envoyée à mon directeur ». Elle est datée avec le fichier et gardée dans le reçu, sur votre ordinateur.": "مثلًا: «الفصل 3، النسخة المرسلة إلى المشرف». تُؤرَّخ مع الملف وتُحفظ في الإيصال على حاسوبك.",
+ "<a href=\"https://etherlink.tzkt.io/KT1Q1VUWPzfjY5H6qw43VyUXGttdBtabfHHW\" target=\"_blank\" rel=\"noopener\">Voir toutes les inscriptions sur TzKT</a>": "<a href=\"https://etherlink.tzkt.io/KT1Q1VUWPzfjY5H6qw43VyUXGttdBtabfHHW\" target=\"_blank\" rel=\"noopener\">عرض جميع القيود على TzKT</a>",
+ "Toutes les inscriptions sont publiques. Le registre est un contrat, c’est-à-dire un programme de la blockchain. Voici son adresse, avec son activité sur TzKT, un explorateur indépendant :": "جميع القيود علنية. السجلّ عقد، أي برنامج على البلوكتشين. هذا عنوانه، مع نشاطه على TzKT، وهو مستكشف مستقل:"
 }

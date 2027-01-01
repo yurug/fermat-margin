@@ -129,5 +129,7 @@
  "Dans les deux cas, vous lisez vous-même la date dans le registre, et votre reçu se vérifie aussi sur ce site.": "无论采用哪种方式，您都亲自从账本中读取日期，您的回执也可以在本网站上验证。",
  "Ce registre est une blockchain, Tezos. Tout le monde peut le lire. Le programme qui le tient n’autorise personne à modifier ou à effacer une inscription.": "这个账本是一条区块链，名为Tezos，任何人都可以查阅。管理账本的程序不允许任何人修改或删除记录。",
  "Ajouter une note (facultatif)": "添加备注（可选）",
- "Par exemple « chapitre 3, version envoyée à mon directeur ». Elle est datée avec le fichier et gardée dans le reçu, sur votre ordinateur.": "例如“第3章，发给导师的版本”。备注会与文件一同标注日期，并保存在您电脑上的回执中。"
+ "Par exemple « chapitre 3, version envoyée à mon directeur ». Elle est datée avec le fichier et gardée dans le reçu, sur votre ordinateur.": "例如“第3章，发给导师的版本”。备注会与文件一同标注日期，并保存在您电脑上的回执中。",
+ "<a href=\"https://etherlink.tzkt.io/KT1Q1VUWPzfjY5H6qw43VyUXGttdBtabfHHW\" target=\"_blank\" rel=\"noopener\">Voir toutes les inscriptions sur TzKT</a>": "<a href=\"https://etherlink.tzkt.io/KT1Q1VUWPzfjY5H6qw43VyUXGttdBtabfHHW\" target=\"_blank\" rel=\"noopener\">在TzKT上查看所有记录</a>",
+ "Toutes les inscriptions sont publiques. Le registre est un contrat, c’est-à-dire un programme de la blockchain. Voici son adresse, avec son activité sur TzKT, un explorateur indépendant :": "所有记录都是公开的。账本是一个合约，即区块链上的一个程序。以下是它的地址，点击可在独立的区块链浏览器TzKT上查看其活动："
 }

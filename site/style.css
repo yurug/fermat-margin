@@ -142,6 +142,7 @@ q:lang(fr) { quotes: '«\202F' '\202F»'; }
 .entry i:last-child { width: 5rem; }
 .entry .hash { font-size: 1rem; }
 .entry .day { color: var(--red); font-style: italic; }
+.all { margin-top: .9rem; font-size: 1.0625rem; }
 .files { display: grid; gap: .6rem; }
 .files > div { display: flex; align-items: center; gap: .6rem; overflow-wrap: anywhere; }
 .files svg { flex: none; width: 1.75rem; height: 1.75rem; }

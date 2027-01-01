@@ -11,3 +11,7 @@ test('the guides match the site and each other', () => {
   for (const v of [`contract=${config.contract}\n`, `bigmap=${config.bigMap}\n`, `rpc=${config.rpc}\n`, config.relay, config.network]) assert.ok(en.includes(v), v);
   assert.deepEqual(commands('NOTARISER.md'), commands('NOTARIZE.md'));
 });
+test('every page links to the contract that verification trusts', () => {
+  const links = read('site/index.html').match(/etherlink\.tzkt\.io\/KT1\w+/g);
+  assert.deepEqual(new Set(links), new Set([`etherlink.tzkt.io/${config.contract}`]));
+});
